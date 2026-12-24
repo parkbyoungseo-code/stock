@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>자산시장 인사이트 · Market Radar</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #121b2f;
+    --surface-2: #17223a;
+    --line: rgba(148, 163, 184, 0.16);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --gold: #eab308;
+    --up: #34d399;
+    --down: #fb7185;
+    --blue: #38bdf8;
+    --purple: #a78bfa;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    align-items: flex-end; justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .badge {
+    font-size: 11px; font-weight: 700;
+    padding: 3px 8px; border-radius: 999px;
+    background: rgba(234, 179, 8, 0.14);
+    color: var(--gold);
+    border: 1px solid rgba(234, 179, 8, 0.35);
+  }
+  .meta-line {
+    margin-top: 6px;
+    font-size: 13px; color: var(--muted);
+  }
+  .disclaimer {
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    font-size: 12.5px; color: #cbd5e1;
+  }
+  nav.tabs {
+    display: flex; gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 16px;
+  }
+  nav.tabs button {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 14px; font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s ease;
+  }
+  nav.tabs button.active {
+    background: var(--gold);
+    color: #0b1120;
+    border-color: var(--gold);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h2, .card h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .kpi-label { font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
+  .kpi-value { font-size: 23px; font-weight: 700; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+  .kpi-chg { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .up { color: var(--up); }
+  .down { color: var(--down); }
+  .flat { color: var(--muted); }
+  .kpi-sub { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+  .section-title {
+    margin: 22px 0 10px;
+    font-size: 16px; font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 600;
+    background: var(--surface-2); color: var(--muted);
+    border: 1px solid var(--line);
+  }
+  .tag.fact { color: #7dd3fc; border-color: rgba(56,189,248,.35); background: rgba(56,189,248,.1); }
+  .tag.interp { color: #fcd34d; border-color: rgba(234,179,8,.35); background: rgba(234,179,8,.1); }
+  .tag.overbought { color: #fb7185; border-color: rgba(251,113,133,.35); background: rgba(251,113,133,.12); }
+  .tag.oversold { color: #34d399; border-color: rgba(52,211,153,.35); background: rgba(52,211,153,.12); }
+  ul.clean { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; color: #cbd5e1; }
+  ul.clean li { margin-bottom: 6px; }
+  .rsi-row {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .rsi-row:last-child { border-bottom: none; }
+  .rsi-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 14px; }
+  .rsi-bar {
+    position: relative; height: 10px; border-radius: 999px;
+    background: linear-gradient(90deg, rgba(52,211,153,0.35) 0%, rgba(148,163,184,0.22) 30%, rgba(148,163,184,0.22) 70%, rgba(251,113,133,0.38) 100%);
+    overflow: hidden;
+  }
+  .rsi-pin {
+    position: absolute; top: -2px; width: 4px; height: 14px;
+    background: #fff; border-radius: 2px;
+    transform: translateX(-50%);
+    box-shadow: 0 0 8px rgba(255,255,255,0.8);
+  }
+  .rsi-meta { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  .rebal-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  .rebal-table th, .rebal-table td {
+    padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right;
+  }
+  .rebal-table th:first-child, .rebal-table td:first-child { text-align: left; }
+  .rebal-table input {
+    width: 68px; padding: 6px 8px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    text-align: right; font-size: 13px;
+  }
+  .action-box {
+    display: grid; gap: 10px;
+  }
+  .action-item {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    font-size: 13.5px;
+  }
+  .media-card {
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 14px; border-radius: 12px;
+    background: var(--surface-2); border: 1px solid var(--line);
+  }
+  .media-card strong { font-size: 14.5px; color: var(--text); }
+  .media-meta { font-size: 12px; color: var(--muted); }
+  .hidden { display: none !important; }
+  footer {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 12px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>📊 Market Radar <span class="badge" id="edition-badge">LOADING</span></h1>
+      <div class="meta-line" id="meta-line">데이터 불러오는 중...</div>
+    </div>
+    <button id="refresh-btn" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;cursor:pointer;">↻ 새로고침</button>
+  </header>
+
+  <div class="disclaimer" id="disclaimer-box">
+    본 대시보드는 투자 권유가 아닌 시황·리서치 정리 목적의 참고 도구입니다. 사실(공시·시세·발표)과 기사 기반 해석을 구분해 표시합니다.
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="active" data-tab="overview">종합 · 전망</button>
+    <button data-tab="drivers">자산별 변동 이유</button>
+    <button data-tab="rsi">RSI · 리밸런싱</button>
+    <button data-tab="research">뉴스 · SOD · 리서치</button>
+  </nav>
+
+  <section id="tab-overview">
+    <div class="section-title">🎯 고점 대비 할인 · 매수 기회 레이더</div>
+    <div class="grid" id="value-radar-grid" style="margin-bottom:8px;"></div>
+
+    <div class="section-title">핵심 자산 한눈에</div>
+    <div class="grid" id="kpi-grid"></div>
+
+    <div class="section-title">금리 · 매크로 스냅샷</div>
+    <div class="grid" id="rates-grid"></div>
+
+    <div class="section-title">현재 시장 국면 &amp; 대응 체크리스트</div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>🧭 오늘의 핵심 체크포인트</h3>
+        <div class="action-box" id="action-points"></div>
+      </div>
+      <div class="card">
+        <h3>⚠️ 미확인 · 일정 메모</h3>
+        <ul class="clean" id="unverified-list"></ul>
+        <div class="kpi-sub" id="holiday-note" style="margin-top:10px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-drivers" class="hidden">
+    <div class="grid-2" id="drivers-grid"></div>
+  </section>
+
+  <section id="tab-rsi" class="hidden">
+    <div class="grid-2">
+      <div class="card">
+        <h3>📈 14일 RSI 현황</h3>
+        <div class="kpi-sub" id="rsi-note" style="margin-bottom:8px;"></div>
+        <div id="rsi-list"></div>
+      </div>
+      <div class="card">
+        <h3>⚖️ 나의 자산 리밸런싱 계산기</h3>
+        <div class="kpi-sub">목표 비중 대비 현재 비중 차이를 자동으로 계산해요. 입력값은 이 브라우저(`localStorage`)에만 저장됩니다.</div>
+        <div style="margin-top:10px;display:flex;align-items:center;gap:8px;font-size:13px;">
+          <label for="total-amt">총 운용자산(만원):</label>
+          <input id="total-amt" type="number" min="0" step="100" style="width:120px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);text-align:right;" />
+        </div>
+        <table class="rebal-table">
+          <thead>
+            <tr><th>자산군</th><th>현재(%)</th><th>목표(%)</th><th>차이</th><th>조정(만원)</th></tr>
+          </thead>
+          <tbody id="rebal-body"></tbody>
+        </table>
+        <div class="kpi-sub" id="rebal-summary" style="margin-top:10px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-research" class="hidden">
+    <div class="section-title">🎬 유튜브 에스오디(SOD) 최근 공개 영상</div>
+    <div class="grid-2" id="sod-grid"></div>
+
+    <div class="section-title">🔬 하이젠버그 공개 콘텐츠</div>
+    <div class="grid-2" id="heisenberg-grid"></div>
+    <div class="kpi-sub" id="heisenberg-scope" style="margin-top:6px;"></div>
+
+    <div class="section-title">📰 주요 시장 뉴스</div>
+    <div class="grid-2" id="news-grid"></div>
+  </section>
+
+  <footer>
+    데이터 출처: 각 항목의 공식 시세·보도 링크 참조 · 정적 JSON(`public/data.json`) 기반 자동 배포 구조 (GitHub + Cloudflare Workers Static Assets)
+  </footer>
+</div>
+
+<script id="seed" type="application/json">{
+  "meta": {
+    "title": "자산시장 인사이트 대시보드 — 2026-12-24(목) 에디션",
+    "edition_date": "2026-12-24",
+    "timezone": "Asia/Seoul (KST)",
+    "collected_at_kst": "2026-12-24T13:48:00+09:00",
+    "data_cutoff_note": "국내 증시는 2026-12-24 13:48~13:50 KST 장중 스냅샷(정규장 15:30 마감 전)이며, 종가가 아니다. 미국 증시의 최신 확정 종가는 2026-12-23(수) 종가다(12-24은 성탄 전날 반일장으로 13:00 ET 폐장 예정, 한국시간 12-25 03:00).",
+    "purpose": "투자 권유가 아닌 리서치·시황 정리 목적. 확인된 사실(facts)과 기사 기반 시장 해석(interpretation)을 분리해 기록.",
+    "disclaimer": "모든 수치는 공개 시세·기사에서 확인된 값이며 투자 판단의 근거로 사용하지 말 것.",
+    "holiday_schedule": [
+      "한국거래소: 2026-12-25(금) 성탄절 휴장, 다음 거래일 12-28(월). 2026년 마지막 거래일은 12-30(수). 배당락일 12-29(화) 예상.",
+      "미국 증시: 2026-12-24(목) 반일장(13:00 ET 폐장), 12-25(금) 성탄절 휴장. (MarketWatch·CNBC)"
+    ]
+  },
+  "indices": {
+    "kospi": {
+      "name": "코스피 (KOSPI)",
+      "market": "KRX 유가증권시장",
+      "session_status": "장중 (13:48:50 KST 스냅샷, 미확정)",
+      "value": 5243.01,
+      "change": 19.57,
+      "change_pct": 0.37,
+      "previous_close": 5223.44,
+      "previous_close_date": "2026-12-23",
+      "day_open": 5293.32,
+      "day_high": 5297.60,
+      "day_low": 5236.93,
+      "as_of_kst": "2026-12-24T13:48:50+09:00",
+      "source": "Investing.com 코스피 기술분석 페이지 실시간 데이터",
+      "source_url": "https://kr.investing.com/indices/kospi-technical",
+      "cross_check": [
+        {"value": 5247.39, "as_of_kst": "2026-12-24T13:33:57+09:00", "source": "KOSPIMAP", "url": "https://kospimap.com/kospi"}
+      ],
+      "previous_session_close": {
+        "date": "2026-12-23",
+        "close": 5223.44,
+        "change": 50.03,
+        "change_pct": 0.97,
+        "note": "기관 +9,596억 순매수, 외국인 +59억(14거래일 만에 순매수), 개인 -9,839억. 미래대응기금 여유자금 운용 개시.",
+        "source_url": "https://www.yna.co.kr/market-plus/domestic-stock"
+      },
+      "why_it_moved": {
+        "facts": [
+          "간밤 미국 필라델피아 반도체지수 +1.75%, 엔비디아 +4.36%, 브로드컴 +2.75%, AMD +2.52%로 반도체주가 반등했다.",
+          "미·중이 2027-01-10 만료 예정이던 무역 휴전을 2027-07-10까지 6개월 연장하기로 합의했다.",
+          "트럼프 미국 대통령이 대중국 반도체 수출통제 강화 법안에 강한 반대 입장을 보이며 서명을 보류했다.",
+          "12-24 장중 기관은 1조원 이상 순매수, 개인·외국인은 순매도(12:24 기준 기관 +1조544억, 개인 -6,399억, 외국인 -4,175억).",
+          "지수는 5,293.32(+1.34%)로 고점 출발 후 5,297.60까지 올랐으나 상승폭을 반납하며 5,240~5,250선에서 등락."
+        ],
+        "interpretation": [
+          "미국 반도체주 반등과 미·중 무역휴전 연장이 투자심리를 지지했으나, 외국인이 하루 만에 순매도로 돌아서고 반도체 대형주 상승폭이 제한되며 강보합에 머물렀다는 평가 (신한투자증권 김기백, 이투데이).",
+          "성탄절 휴장을 앞두고 거래가 위축된 가운데, 미국 반도체주 반등이 국내 반도체 대형주 외국인 매수로 이어지는지가 관건 (키움증권 최재원, 머니투데이)."
+        ],
+        "source_urls": [
+          "https://www.etoday.co.kr/news/view/2665084",
+          "https://www.mt.co.kr/stock/2026/12/24/2026122410231163671",
+          "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224072606087"
+        ]
+      }
+    },
+    "kosdaq": {
+      "name": "코스닥 (KOSDAQ)",
+      "market": "KRX 코스닥시장",
+      "session_status": "장중 (13:49:50 KST 스냅샷, 미확정)",
+      "value": 735.21,
+      "change": -5.32,
+      "change_pct": -0.72,
+      "previous_close": 740.53,
+      "previous_close_date": "2026-12-23",
+      "day_open": 746.56,
+      "day_high": 748.84,
+      "day_low": 734.80,
+      "as_of_kst": "2026-12-24T13:49:50+09:00",
+      "source": "Investing.com 코스닥 기술분석 페이지 실시간 데이터",
+      "source_url": "https://kr.investing.com/indices/kosdaq-technical",
+      "cross_check": [
+        {"value": 736.10, "change_pct": -0.60, "as_of_kst": "2026-12-24T13:30:01+09:00", "source": "KOSPIMAP", "url": "https://kospimap.com/kosdaq"}
+      ],
+      "previous_session_close": {
+        "date": "2026-12-23",
+        "close": 740.53,
+        "change": -3.74,
+        "change_pct": -0.50
+      },
+      "why_it_moved": {
+        "facts": [
+          "장 초반 746.56에 상승 출발해 748.84까지 올랐다가 하락 전환, 오후 1시 49분 현재 735.21(-0.72%).",
+          "개인 순매수, 외국인·기관 순매도 (13:30 기준 개인 +1,074억, 외국인 -225억, 기관 -419억).",
+          "시총 상위 알테오젠 -1.39%, 에코프로 -1.85% 등 바이오·2차전지 약세, 레인보우로보틱스 +1.14%, 로보티즈 +1.15% 등 로봇주는 강세."
+        ],
+        "interpretation": [
+          "미국 반도체 강세가 코스피 대형주에 집중되며 코스닥은 차익 실현과 수급 부재로 하락 전환했다는 시장 설명 (이투데이)."
+        ],
+        "source_urls": [
+          "https://www.etoday.co.kr/news/view/2665084",
+          "https://kospimap.com/kosdaq"
+        ]
+      }
+    },
+    "sp500": {
+      "name": "S&P 500",
+      "market": "US (NYSE/Nasdaq)",
+      "session_status": "확정 종가 (2026-12-23 수)",
+      "value": 7378.44,
+      "change": 60.37,
+      "change_pct": 0.82,
+      "previous_close": 7318.07,
+      "as_of_kst": "2026-12-24T06:00:00+09:00 (2026-12-23 16:00 ET)",
+      "source": "CNBC / MarketWatch (Yahoo Finance 종가 데이터 인용)",
+      "source_url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
+      "extra": {
+        "record_close": 7818.93,
+        "record_date": "2026-10-06",
+        "pct_below_record": -5.63,
+        "52week_high": 7844.52,
+        "52week_low": 6316.91,
+        "source_url": "https://portfolio-terminal.com/markets/stock-market-close/december-23-2026"
+      },
+      "why_it_moved": {
+        "facts": [
+          "12-23 S&P 500 +0.82%, 다우 +0.65%(50,106.46), 나스닥 종합 +1.14%(25,028.96).",
+          "엔비디아 +4.36%, 브로드컴 +2.75%, AMD +2.52%, 인텔 +1.99%, 앤트로픽 +10.92%.",
+          "미·중 무역휴전 6개월 연장 합의, 트럼프의 대중 반도체 수출통제 법안 서명 보류.",
+          "11월 근원 PCE +3.4% y/y(예상 3.3%, 2023년 이후 최고), 헤드라인 PCE +3.8%, 3분기 GDP 확정치 +4.3% 연율.",
+          "10년물 미 국채금리 5%대, CME FedWatch 1월 25bp 인상 확률 85%."
+        ],
+        "interpretation": [
+          "연준 긴축·물가 부담은 있으나 AI·반도체 낙폭 과대 인식과 미·중 긴장 완화로 위험선호가 회복됐다는 평가 (CNBC, MarketWatch).",
+          "전일(12-22) 반도체 수출통제 법안 통과와 엔비디아 신용등급 강등으로 SOX가 4.57% 급락한 뒤의 반발 매수 성격."
+        ],
+        "source_urls": [
+          "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
+          "https://www.marketwatch.com/story/u-s-stocks-rise-as-ai-optimism-returns-07c67517",
+          "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224072606087"
+        ]
+      }
+    },
+    "nasdaq_composite": {
+      "name": "나스닥 종합 (NASDAQ Composite)",
+      "market": "US (Nasdaq)",
+      "session_status": "확정 종가 (2026-12-23 수)",
+      "value": 25028.96,
+      "change": 282.98,
+      "change_pct": 1.14,
+      "previous_close": 24746.00,
+      "as_of_kst": "2026-12-24T06:00:00+09:00 (2026-12-23 16:00 ET)",
+      "source": "CNBC",
+      "source_url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
+      "extra": {
+        "nasdaq_100": 27865.04,
+        "nasdaq_100_change_pct": 1.22,
+        "nasdaq_100_source_url": "https://morningstar.in/webcontrols/indexreturns/indexreturncomponentdata.aspx?id=us&period=D1"
+      },
+      "why_it_moved": "S&P 500과 동일: 반도체·AI 대형주 반등, 미·중 무역휴전 연장, 트럼프의 대중 반도체 수출통제 법안 서명 보류. (기사 근거: CNBC, MarketWatch)"
+    },
+    "sox": {
+      "name": "필라델피아 반도체지수 (PHLX Semiconductor, SOX)",
+      "market": "US (Nasdaq)",
+      "session_status": "확정 종가 (2026-12-23 수)",
+      "value": 9831.26,
+      "change": 168.63,
+      "change_pct": 1.75,
+      "previous_close": 9662.64,
+      "day_open": 9559.72,
+      "day_high": 9857.63,
+      "day_low": 9499.32,
+      "as_of_kst": "2026-12-24T06:00:00+09:00 (2026-12-23 16:00 ET)",
+      "source": "Nasdaq Indexes 공식 (indexes.nasdaqomx.com) / Yahoo Finance",
+      "source_url": "https://indexes.nasdaqomx.com/Index/ExportHistory/SOX?endDate=2026-12-23T00%3A00%3A00.000&startDate=2025-12-23T00%3A00%3A00.000&timeOfDay=EOD",
+      "cross_check": [
+        {"value": 9831.27, "as_of_et": "2026-12-23 16:00 EST", "source": "MSN Money", "url": "https://www.msn.com/en-us/money/indexdetails/sox-us-index/fi-a3k6mw"}
+      ],
+      "previous_session": {
+        "date": "2026-12-22",
+        "close": 9662.64,
+        "change": -462.98,
+        "change_pct": -4.57,
+        "reason": "미 의회의 대중국 반도체 수출통제 강화 법안 통과, 엔비디아 신용등급 강등"
+      },
+      "why_it_moved": {
+        "facts": [
+          "12-22 -4.57% 급락했던 SOX가 12-23 +1.75% 반등.",
+          "엔비디아 +4.36%, 브로드컴 +2.75%, AMD +2.52%, 인텔 +1.99%.",
+          "트럼프 대통령의 대중 반도체 수출통제 법안 거부권 가능성, 스페이스X의 엔비디아 칩 대규모 구매 보도, 미·중 무역휴전 6개월 연장."
+        ],
+        "interpretation": [
+          "반도체 수출규제 불확실성은 완전히 해소되지 않았다는 진단(상·하원 만장일치 통과, 중국의 희토류 수출 금지 검토 보도) — 키움증권 최재원 (이데일리)."
+        ],
+        "source_urls": [
+          "https://indexes.nasdaqomx.com/Index/ExportHistory/SOX?endDate=2026-12-23T00%3A00%3A00.000&startDate=2025-12-23T00%3A00%3A00.000&timeOfDay=EOD",
+          "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02568246645681800"
+        ]
+      }
+    },
+    "dow_jones": {
+      "name": "다우존스 산업평균 (참고)",
+      "value": 50106.46,
+      "change": 325.23,
+      "change_pct": 0.65,
+      "previous_close": 49781.20,
+      "as_of_kst": "2026-12-24T06:00:00+09:00 (2026-12-23 16:00 ET)",
+      "source": "CNBC",
+      "source_url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html"
+    }
+  },
+  "gold": {
+    "international_spot_xauusd": {
+      "price_usd_per_oz": 3638.74,
+      "change_usd": 32.47,
+      "change_pct": 0.90,
+      "previous_close_usd": 3606.27,
+      "as_of_kst": "2026-12-24T13:48:00+09:00 (04:48 UTC)",
+      "source": "exa.ai Gold minute price (XAU/USD)",
+      "source_url": "https://exa.ai/library/markets/commodity/gold",
+      "per_gram_usd": 116.99,
+      "cross_check": [
+        {"price_usd_per_oz": 3638.34, "change_pct": 0.53, "previous_close_usd": 3619.13, "as_of_kst": "2026-12-24T13:37:00+09:00 (04:37 UTC)", "source": "Gold- PriceX", "url": "https://gold-pricex.com/gold-price.html"},
+        {"price_usd_per_oz": 3638.33, "change_pct_24h": 0.35, "as_of": "2026-12-24 05:47 CET(유럽장 마감)", "source": "GoldBroker", "url": "https://goldbroker.com/charts/gold-price/usd"}
+      ],
+      "note": "거래소·피드별 전일 종가 기준이 달라 변동률이 +0.35%~+0.90%로 다르게 표시된다. 가격 수준은 3,638달러대로 일치."
+    },
+    "comex_futures": {
+      "contract": "COMEX 금 2027년 2월물",
+      "settle_usd_per_oz": 3618.60,
+      "change_usd": 11.30,
+      "change_pct": 0.31,
+      "as_of_kst": "2026-12-24T07:47:00+09:00 기사 기준 (2026-12-23 ET 정산)",
+      "source": "이투데이",
+      "source_url": "https://www.etoday.co.kr/news/view/2664866",
+      "note": "4거래일 만에 반등."
+    },
+    "domestic_krx": {
+      "product": "KRX 금시장 금현물 99.99% 1g",
+      "price_krw_per_g": 157040,
+      "as_of_kst": "2026-12-24T13:29:00+09:00",
+      "source": "meltvalue.com (KRX 금시장 고시 인용)",
+      "source_url": "https://meltvalue.com/kr/geum-sise",
+      "cross_check": [
+        {"price_krw_per_g": 156830, "as_of": "2026-12-24", "source": "pflowmoney.com", "url": "https://pflowmoney.com/gold/gram"}
+      ]
+    },
+    "domestic_reference": {
+      "international_converted_krw_per_g": 156298,
+      "international_converted_krw_per_don_3_75g": 586118,
+      "retail_24k_per_don_buy": 677000,
+      "retail_24k_per_don_sell": 615000,
+      "retail_source": "금시세닷컴 2026-12-24 고시 (meltvalue 인용)",
+      "retail_source_url": "https://meltvalue.com/kr/geum-sise",
+      "retail_avg_9dealers_per_g_sell": 161496,
+      "retail_avg_9dealers_per_don_sell": 605611,
+      "retail_avg_source": "시세보다 (9개 고시처 평균, 2026-12-24 11:30 KST)",
+      "retail_avg_source_url": "https://siseboda.com/gold",
+      "note": "국내 소매 고시가에는 부가세 10%·유통마진이 포함되어 국제시세 환산가보다 높다. KRX 금시장은 부가세가 면제되며 실물 인출 시 10% 부과."
+    },
+    "why_it_moved": {
+      "facts": [
+        "12-23 COMEX 2월물 금은 +0.31% 오른 $3,618.60에 정산, 4거래일 만에 반등.",
+        "트럼프 대통령이 이란에 대한 추가 공격 계획이 없다고 밝히며 국제유가가 3% 이상 급락(WTI -3.62% $81.29, 브렌트 -3.46% $90.65) → 인플레이션 우려 완화.",
+        "11월 근원 PCE +3.4% y/y로 3년 만의 최고치, CME FedWatch 1월 25bp 인상 확률 85%로 상승.",
+        "달러인덱스 106.3~106.4, 미 10년물 국채금리 5.0%대.",
+        "12-24 아시아장에서 달러가 소폭 약세로 돌아서며 금은 3,600달러 초반까지 밀렸다가 3,638달러대로 반등."
+      ],
+      "interpretation": [
+        "유가 급락에 따른 물가 부담 완화가 금에 긍정적이었으나, 예상보다 높은 물가지표와 연준 추가 금리 인상 가능성이 이자를 지급하지 않는 금의 매력을 떨어뜨려 상승폭이 제한됐다는 평가 (이투데이).",
+        "금은 2026년 1월 사상 최고 $5,594.82/oz 대비 36% 이상 하락, 최근 4주 최저 부근. ANZ는 2027년 말 $4,800 가능성을 제시 (VietnamPlus, Reuters 인용)."
+      ],
+      "source_urls": [
+        "https://www.etoday.co.kr/news/view/2664866",
+        "https://www.samsunggold.co.kr/bbs/board.php?bo_table=daily_news&wr_id=88",
+        "https://www.vietnamplus.vn/gia-vang-the-gioi-nhich-tang-nhung-van-gan-day-4-tuan-do-suc-ep-tu-fed-post1156476.vnp"
+      ]
+    }
+  },
+  "bitcoin": {
+    "btc_usd": {
+      "price_usd": 47121,
+      "change_pct_24h": -0.12,
+      "day_low_usd": 46073,
+      "day_high_usd": 47444,
+      "as_of_kst": "2026-12-24T13:48:00+09:00 (04:48 UTC)",
+      "source": "Corgano (Coinbase/Kraken/CoinGecko 기반)",
+      "source_url": "https://bitcoinprice.corgano.com/",
+      "cross_check": [
+        {"price_usd": 47164.70, "change_pct_24h": 0.22, "as_of_kst": "2026-12-24T13:25:00+09:00", "source": "CoinMarketCap", "url": "https://coinmarketcap.com/ko/converter/bitcoin/krw/"},
+        {"price_usd": 47215, "change_pct_24h": -0.22, "as_of_kst": "2026-12-24T13:41:00+09:00", "source": "코인대장 (바이낸스 USDT)", "url": "https://www.coincap.co.kr/why/bitcoin-today"},
+        {"price_usd": 47002.85, "change_pct_24h": -2.02, "as_of_kst": "2026-12-24T09:00:00+09:00", "source": "코인베이스 (세계일보 인용)", "url": "https://m.segyebiz.com/newsView/20261224504035"}
+      ],
+      "note": "24시간 전 대비 등락률이 매체·거래소별로 -2.0%~+0.2%로 다르게 표시된다(24시간 기준 시점 차이). 가격은 4만6,000~4만7,500달러 범위."
+    },
+    "btc_krw": {
+      "domestic_exchange_upbit": 63766000,
+      "domestic_exchange_bithumb": 63710000,
+      "domestic_change_pct_24h_upbit": -0.35,
+      "global_converted_krw": 63056356,
+      "kimchi_premium_pct": 1.34,
+      "as_of_kst": "2026-12-24T13:48:00+09:00",
+      "source": "CoinGaja (Coinbase·Upbit 공개 API, 환율 1,335.38원)",
+      "source_url": "https://coingaja.com/en/country/usa",
+      "cross_check": [
+        {"upbit": 63766000, "bithumb": 63710000, "global_converted": 63021292, "kimchi_premium_pct": 1.07, "as_of_kst": "2026-12-24T13:47:29+09:00", "source": "KIMPWATDA", "url": "https://kimpwatda.com/en/convert/btc"},
+        {"upbit": 63574000, "change_pct_24h": -1.84, "as_of_kst": "2026-12-24T09:00:00+09:00", "source": "세계일보 (업비트)", "url": "https://m.segyebiz.com/newsView/20261224504035"}
+      ]
+    },
+    "reference_stats": {
+      "ytd_change_pct": -46,
+      "52week_low_krw": 56900353,
+      "52week_high_krw": 142777870,
+      "ath_usd": 126080,
+      "pct_below_ath": -62.59,
+      "fear_greed_index": 3,
+      "fear_greed_label": "극단적 공포",
+      "source_urls": [
+        "https://bitcoinprice.corgano.com/south-korea",
+        "https://ballpure.com/crypto/ko/news/coin-brief-bitcoin",
+        "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02833926645681800"
+      ]
+    },
+    "why_it_moved": {
+      "facts": [
+        "11월 근원 PCE +3.4% y/y(3년 최고), 1월 연준 금리 인상 확률 85% → 고금리 장기화 우려.",
+        "미국 비트코인 현물 ETF: 12-21 2억1,660만달러 순유출, 최근 8거래일 중 7거래일 유출. BTC·ETH ETF 30일 순유출 기록 경신 보도.",
+        "12-25 오전 3시(뉴욕시간) 데리비트에서 약 90억~92.6억달러 규모 BTC 옵션 만기 예정(데리비트 BTC 미결제약정의 약 41%). 풋옵션은 4만달러·3만5,000달러에 집중.",
+        "연말 거래량 감소, 공포·탐욕 지수 3(극단적 공포).",
+        "12-23 앤트로픽 암호기술 연구 공개로 4만8,000달러선에 근접했다가 상승분 반납.",
+        "양자컴퓨터·암호 보안 우려 관련 기사 다수(양자내성 전환)."
+      ],
+      "interpretation": [
+        "기술적 호재보다 미 연준 긴축·유동성 위축이 가격을 지배하고 있다는 분석 (가상자산 애널리스트 윌 클레멘테, 코인게코·데일리안 인용).",
+        "달러 강세가 이어지면 4만1,000달러 재시험 가능성도 제기 (토큰포스트, 코인대장 인용)."
+      ],
+      "source_urls": [
+        "https://www.ajunews.com/view/20261224075253306",
+        "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02833926645681800",
+        "https://m.segyebiz.com/newsView/20261224504035",
+        "https://www.dailian.co.kr/news/view/1731528"
+      ]
+    }
+  },
+  "fx": {
+    "usd_krw": {
+      "value": 1336.00,
+      "change_pct": -0.19,
+      "as_of_kst": "2026-12-24T13:42:00+09:00",
+      "source": "주식매니저 (Yahoo Finance 시세 기준)",
+      "source_url": "https://stock-manager.co.kr/fx/",
+      "cross_check": [
+        {"value": 1335.73, "as_of_kst": "2026-12-24T13:44:00+09:00", "source": "exa.ai KRW per USD minute rate", "url": "https://exa.ai/library/markets/crypto/BTC?currency=KRW"},
+        {"value": 1334.50, "as_of_kst": "2026-12-24T09:40:00+09:00", "source": "서울 외환시장 (뉴시스/파이낸셜뉴스)", "url": "https://www.fnnews.com/news/202612241008220478"}
+      ],
+      "previous_session": {
+        "date": "2026-12-23",
+        "seoul_close": 1338.90,
+        "change": -0.40,
+        "night_close": 1337.00,
+        "night_change": -1.90,
+        "source_url": "https://ksureapi.einfomax.co.kr/datafeed/ksure/fxview?id=20261224070103687"
+      }
+    },
+    "jpy_krw_100": {
+      "value": 825.79,
+      "change_pct": -0.19,
+      "as_of_kst": "2026-12-24T13:42:00+09:00",
+      "source": "주식매니저",
+      "source_url": "https://stock-manager.co.kr/fx/",
+      "usd_jpy": 161.78,
+      "usd_jpy_note": "같은 시각 달러/엔 161.78엔. 12-23 뉴욕 종가 161.843엔(+0.10%) (연합인포맥스)."
+    },
+    "dxy": {
+      "value": 106.20,
+      "change_pct": -0.16,
+      "as_of_kst": "2026-12-24T13:42:00+09:00",
+      "source": "주식매니저",
+      "source_url": "https://stock-manager.co.kr/fx/",
+      "cross_check": [
+        {"value": 106.33, "as_of_kst": "2026-12-24T09:47:00+09:00", "source": "뉴시스/파이낸셜뉴스", "url": "https://www.fnnews.com/news/202612241008220478"},
+        {"value": 106.348, "change_pct": 0.22, "as_of": "2026-12-23 16:00 ET", "source": "연합인포맥스 뉴욕환시", "url": "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224062514750"}
+      ]
+    },
+    "why_it_moved": {
+      "facts": [
+        "12-23 뉴욕 외환시장에서 달러인덱스 106.348(+0.22%), 달러-엔 161.843엔(+0.10%), 유로-달러 1.06749달러(-0.26%).",
+        "미 11월 헤드라인 PCE +3.8%, 근원 PCE +3.4% y/y, 3분기 GDP 확정치 +4.3% → 연준 추가 긴축 기대.",
+        "1월 25bp 인상 확률 85%, 3월 인상 확률 60%대.",
+        "12-24 서울장: 미국 반도체주 반등·미·중 무역휴전 연장·국제유가 급락에 위험선호 회복, 연말 수출업체 네고 물량으로 1,330원대 중후반 등락.",
+        "연말까지 약 53억달러 규모 외국인 배당 환전 수요는 환율 상승 압력 요인."
+      ],
+      "interpretation": [
+        "강달러 기조는 유지되나 위험선호 회복과 수출업체 달러 매도가 원화 강세 재료로 작용, 1,340원선 위에서는 네고 물량이 출회됐다는 시장 설명 (연합인포맥스, 뉴시스)."
+      ],
+      "source_urls": [
+        "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224072606087",
+        "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224062514750",
+        "https://www.fnnews.com/news/202612241008220478"
+      ]
+    }
+  },
+  "rates": {
+    "fed_funds_target": {
+      "range_low_pct": 4.00,
+      "range_high_pct": 4.25,
+      "last_decision_date": "2026-12-09",
+      "decision": "25bp 인상 (위원 12명 만장일치)",
+      "next_hike_bias": "점도표 2027년 말 중간값 4.6% (2027년 두 차례 추가 인상 시사), CME FedWatch 1월 인상 확률 85%",
+      "source": "한국은행·연준 기준금리 요약 페이지 / 연합뉴스",
+      "source_url": "https://www.hangon.co.kr/interest-rate",
+      "source_urls_extra": [
+        "https://www.yna.co.kr/view/AKR20261210008700072",
+        "https://www.mk.co.kr/news/economy/12230569"
+      ],
+      "as_of_kst": "2026-12-24T13:05:00+09:00"
+    },
+    "bok_base_rate": {
+      "value_pct": 3.25,
+      "last_decision_date": "2026-11-26",
+      "decision": "25bp 인상 (3.00% → 3.25%)",
+      "next_meeting": "2027-01-14",
+      "note": "연준 상단(4.25%)과의 격차 1.00%p. 피치(Fitch)는 한국은행이 2027년 상반기 두 차례 추가 인상해 3.75%까지 올릴 것으로 전망.",
+      "source": "한국은행·연준 기준금리 요약 페이지 / 매일경제",
+      "source_url": "https://www.hangon.co.kr/interest-rate",
+      "source_urls_extra": [
+        "https://www.mk.co.kr/news/economy/12230569"
+      ],
+      "as_of_kst": "2026-12-24T13:05:00+09:00"
+    },
+    "us_treasury_10y": {
+      "yield_pct": 5.03,
+      "change_bp": 1.0,
+      "previous_yield_pct": 5.02,
+      "as_of": "2026-12-23 (미 재무부 일일 국채 수익률 곡선)",
+      "source": "U.S. Department of the Treasury Daily Treasury Par Yield Curve Rates",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&field_tdr_date_value=2026&page=0&type=daily_treasury_yield_curve",
+      "cross_check": [
+        {"yield_pct": 5.02, "change_bp": "<1", "as_of": "2026-12-23 16:10 ET", "source": "CNBC", "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html"}
+      ]
+    },
+    "us_treasury_2y": {
+      "yield_pct": 4.86,
+      "change_bp": 1.0,
+      "previous_yield_pct": 4.85,
+      "as_of": "2026-12-23",
+      "source": "U.S. Department of the Treasury",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&field_tdr_date_value=2026&page=0&type=daily_treasury_yield_curve",
+      "cross_check": [
+        {"yield_pct": 4.863, "change_bp": 2.0, "as_of": "2026-12-23 16:10 ET", "source": "CNBC", "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html"}
+      ]
+    },
+    "extra_curve": {
+      "us_30y_pct": 5.42,
+      "us_30y_change_bp": 1.0,
+      "us_5y_pct": 4.87,
+      "us_3m_pct": 4.46,
+      "10y_2y_spread_bp": 17
+    },
+    "why_it_moved": {
+      "facts": [
+        "11월 PCE 가격지수 +3.8% y/y(예상 3.7%), 근원 PCE +3.4% y/y(전월 3.3%, 예상 3.3%) — 2023년 10월 이후 최고.",
+        "3분기 실질 GDP 확정치 +4.3% 연율(전분기 2.2%, 3년 만의 최고).",
+        "주간 신규 실업수당 청구 18만1,000건(예상 19만 건)으로 노동시장 견조.",
+        "CME FedWatch 1월 25bp 인상 확률 83% → 85%, 3월 인상 확률 60%대.",
+        "애틀랜타 연은 GDPNow 4분기 성장률 추정 1.5% → 0.8% 하향이 금리 상단을 제한."
+      ],
+      "interpretation": [
+        "끈적한 근원 물가와 견조한 성장이 연준의 추가 긴축 기대를 키워 10년물을 5% 위에 머물게 했다는 평가 (CNBC)."
+      ],
+      "source_urls": [
+        "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
+        "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224062514750",
+        "https://prebreakout.com/markets/us-treasury-yields/"
+      ]
+    }
+  },
+  "sector_insights": {
+    "youtube_sod": {
+      "channel": "에스오디 SOD (@softdragon)",
+      "channel_url": "https://www.youtube.com/@softdragon",
+      "subscribers": 931000,
+      "as_of": "2026-12-24",
+      "videos": [
+        {
+          "title": "\"이론상 영생 가능\" 푸틴이 그토록 꿈꾸던 불로장생, 러시아가 진짜 해냈습니다 ㄷㄷ",
+          "upload_date": "2026-12-22 (UTC, vidIQ 기준)",
+          "duration": "11:53",
+          "url": "https://www.youtube.com/watch?v=gktkRYCHA-U",
+          "topic": "바이오·노화/재생의학 (불로장생·영생 연구)",
+          "views_note": "약 20만 회 (2026-12-24 기준 dhesy)"
+        },
+        {
+          "title": "\"한국 반도체의 미래 걸렸다\" 삼성·SK 폭탄선언, 역대급 메가 프로젝트의 정체",
+          "upload_date": "2026-12-22 (UTC, vidIQ 기준)",
+          "duration": "10:57",
+          "url": "https://www.youtube.com/watch?v=l5go1dteowI",
+          "topic": "반도체 (삼성전자·SK하이닉스 대규모 프로젝트)",
+          "views_note": "업로드 직후 (2026-12-24 dhesy 기준 좋아요 31)"
+        },
+        {
+          "title": "\"이번엔 진짜입니다\" 사상 최고 온도 뚫은 초전도체... LK-99 이후 최대 사건ㄷㄷ",
+          "upload_date": "2026-12-19 (UTC, vidIQ 기준)",
+          "duration": "6:22",
+          "url": "https://www.youtube.com/watch?v=sHym29rzgRk",
+          "topic": "초전도체·소재",
+          "views_note": "약 19만 회 (2026-12-24 기준 dhesy)"
+        },
+        {
+          "title": "\"핵폭탄급 AI 등장\" 5톤 중장비 갖고 노는 수준, 피지컬AI 천지개벽 시작 ㄷㄷ",
+          "upload_date": "2026-12-18 (UTC, vidIQ 기준)",
+          "duration": "11:16",
+          "url": "https://www.youtube.com/watch?v=fb5yBpB50KE",
+          "topic": "피지컬 AI·로봇",
+          "views_note": "약 25.8만 회 (2026-12-24 기준 dhesy)"
+        }
+      ],
+      "source_urls": [
+        "https://www.youtube.com/@softdragon/videos",
+        "https://vidiq.com/youtube-stats/channel/@softdragon/videos/",
+        "https://dhesy.com/creators/UCSPMRoAphbObUYeDaX367Fg"
+      ],
+      "note": "업로드일은 vidIQ·dhesy의 UTC 기준 표기를 사용. 채널 최신 업로드는 2026-12-23 공개 Short '인류가 중력으로 메시지를 보내는 데 성공했다!!'(0:41)와 12-22 Short '99%가 모르는 앞으로 반도체의 미래'(0:39)."
+    },
+    "key_news_2026_12_23_to_24": [
+      {
+        "title": "Dow closes above 50,000 as year-end rally gains steam, U.S.-China trade truce extended",
+        "source": "CNBC",
+        "published_kst": "2026-12-24T06:34:00+09:00 (2026-12-23 16:34 ET)",
+        "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
+        "summary": "미국 3대 지수가 연말 랠리로 상승 마감. S&P 500 +0.82%(7,378.44), 나스닥 +1.14%(25,028.96), 다우 +0.65%(50,106.46)로 5만 선을 회복. 엔비디아 등 AI·반도체주 강세와 미·중 무역휴전 연장이 배경."
+      },
+      {
+        "title": "[외환] 强달러에도 위험선호·유가 급락…1,330원대 중후반 복귀",
+        "source": "연합인포맥스 (한국무역보험공사 환위험관리 지원센터 게시)",
+        "published_kst": "2026-12-24T07:26:00+09:00",
+        "url": "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224072606087",
+        "summary": "달러-원 야간거래 1,337.00원 마감(전일 서울장 종가 1,338.90원 대비 1.90원 하락). 미 11월 PCE 3.8%·근원 3.4%, 3분기 GDP 4.3%로 1월 금리 인상 확률 85%. 다만 반도체주 반등·미·중 무역휴전 6개월 연장·WTI 3.62% 급락으로 위험선호 회복. 피치는 한국 국가신용등급 AA- 전망 안정적 유지."
+      },
+      {
+        "title": "국제금값, 유가 급락에 4거래일 만에 반등⋯0.3%↑",
+        "source": "이투데이",
+        "published_kst": "2026-12-24T07:47:00+09:00",
+        "url": "https://www.etoday.co.kr/news/view/2664866",
+        "summary": "COMEX 2월물 금이 0.31% 오른 온스당 3,618.60달러에 정산. 트럼프의 이란 추가 공격 계획 부인으로 유가가 3% 넘게 급락, 인플레이션 우려가 완화된 것이 긍정적. 다만 근원 PCE 3.4%로 1월 금리 인상 확률이 85%로 올라 상승폭 제한."
+      },
+      {
+        "title": "[아주경제 코이너스 브리핑] 비트코인 4만7000달러선…고금리·ETF 자금 유출에 약세",
+        "source": "아주경제",
+        "published_kst": "2026-12-24T08:20:00+09:00",
+        "url": "https://www.ajunews.com/view/20261224075253306",
+        "summary": "오전 8시 15분 비트코인 4만7,048.67달러(24시간 -2.91%). 고금리 장기화 우려, 미국 비트코인 현물 ETF 자금 유출(12-21 2억1,660만달러, 8거래일 중 7거래일 유출), 12-25 약 99억달러 옵션 만기, 연말 거래량 감소가 부담. 김치 프리미엄 1.05%."
+      },
+      {
+        "title": "기관 1조원 순매수에 코스피 5250선 강보합⋯코스닥 하락 전환",
+        "source": "이투데이",
+        "published_kst": "2026-12-24T12:34:00+09:00",
+        "url": "https://www.etoday.co.kr/news/view/2665084",
+        "summary": "12시 24분 코스피 5,257.14(+0.65%). 기관이 1조544억원 순매수했으나 개인 6,399억원·외국인 4,175억원 순매도. 코스닥은 736.27(-0.58%)로 하락 전환. 간밤 미국 반도체주 강세에도 국내 반도체 상승폭은 제한적."
+      },
+      {
+        "title": "삼전닉스 개미들 기대해도 될까…13거래일 팔던 외국인 달라졌다",
+        "source": "이데일리",
+        "published_kst": "2026-12-24T07:52:00+09:00",
+        "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02568246645681800",
+        "summary": "12-23 외국인이 코스피에서 2,442억원 순매수(14거래일 만에 전환), 삼성전자 1,757억원·SK하이닉스 896억원 집중 매수. 키움증권은 미국 반도체주 반등·유가 급락·미래대응기금 등으로 상승 출발을 전망하면서도 대중 반도체 수출규제와 중국의 희토류 보복 검토 등 불확실성은 남아 있다고 진단."
+      }
+    ],
+    "heisenberg_public": {
+      "access_scope": "heisenberg.kr 공개 카테고리 목록에 노출된 제목·작성자·발행일·요약만 확인. 로그인·유료 본문·Max 전용 영역은 접근하지 않음.",
+      "as_of_kst": "2026-12-24T13:55:00+09:00",
+      "source_url": "https://heisenberg.kr/category/ai/",
+      "items": [
+        {
+          "title": "AI 산업의 새로운 수익 모델, ‘AI 감시료’",
+          "author": "미표기 (공개 목록에 저자명 없음)",
+          "published_date": "2026-12-18",
+          "url": "https://heisenberg.kr/ai-safety%EB%8A%94-%EB%8F%88%EC%9D%B4-%EB%90%9C%EB%8B%A4/",
+          "summary": "AI 활용 범위를 넓히고 운영 비용을 줄이는 안전 기술이 마이크로소프트의 유료 서비스 출시, 앤트로픽의 안전성 평가 외주화, 오픈AI의 보안 기업 인수를 통해 독자적인 산업으로 성장하고 있다는 내용."
+        },
+        {
+          "title": "엔비디아에 투자해야 할 또 하나의 이유",
+          "author": "미표기 (공개 목록에 저자명 없음)",
+          "published_date": "2026-12-15",
+          "url": "https://heisenberg.kr/nvidia-biology-recursion/",
+          "summary": "엔비디아가 리커젼 지분을 전량 매도하고도 기술 협력을 유지하는 이유는 어떤 AI 신약개발 기업이 승리하든 GPU를 팔아 돈을 버는 사업 구조에 있다는 분석."
+        }
+      ]
+    }
+  },
+  "rsi_14d": {
+    "note": "제공자마다 RSI 계산 방식(Wilder/단순평균, 데이터 기준시각)이 달라 같은 종목도 값이 다르다. 대표값은 14일 RSI를 그대로 표기한 공개 페이지에서 확인된 값이며, 대안값을 함께 기록했다. 70 이상 과매수·30 이하 과매도 관례는 참고용이다.",
+    "indicators": [
+      {
+        "symbol": "KOSPI",
+        "name": "코스피",
+        "value": 55.15,
+        "signal": "매수 (중립~매수)",
+        "as_of_kst": "2026-12-24T13:48:50+09:00",
+        "source": "Investing.com",
+        "source_url": "https://kr.investing.com/indices/kospi-technical",
+        "alternates": [
+          {"value": 52.4, "as_of_kst": "2026-12-24T13:46:00+09:00", "source": "LiveIndex", "url": "https://liveindex.org/kospi/"},
+          {"value": 51.3, "as_of_kst": "2026-12-24T13:41:00+09:00", "source": "여의도뉴스서비스 (Wilder)", "url": "https://www.yeouidonews.com/chart/index/KOSPI"}
+        ]
+      },
+      {
+        "symbol": "KOSDAQ",
+        "name": "코스닥",
+        "value": 38.65,
+        "signal": "매도 (약세)",
+        "as_of_kst": "2026-12-24T13:49:50+09:00 (지표 계산 04:40 GMT)",
+        "source": "Investing.com",
+        "source_url": "https://kr.investing.com/indices/kosdaq-technical"
+      },
+      {
+        "symbol": "SPX",
+        "name": "S&P 500",
+        "value": 69.03,
+        "signal": "매수 (과매수 근접)",
+        "as_of_kst": "2026-12-24T09:14:00+09:00 (2026-12-24 00:14 GMT)",
+        "source": "Investing.com",
+        "source_url": "https://kr.investing.com/indices/us-spx-500-technical",
+        "alternates": [
+          {"value": 73.43, "as_of_kst": "2026-12-24T13:45:38+09:00", "source": "MarketVeo", "url": "https://marketveo.com/symbol/sp-spx/"}
+        ]
+      },
+      {
+        "symbol": "SPY",
+        "name": "SPDR S&P 500 ETF",
+        "value": 55.48,
+        "signal": "중립 (강화 구간)",
+        "as_of": "2026-12-23 종가",
+        "source": "Wall Street Numbers",
+        "source_url": "https://wallstreetnumbers.com/etfs/spy/rsi",
+        "alternates": [
+          {"value": 49, "as_of": "2026-12-24", "source": "SakuStocks", "url": "https://www.sakustocks.com/stocks/spy"}
+        ]
+      },
+      {
+        "symbol": "QQQ",
+        "name": "Invesco QQQ Trust (나스닥100 ETF)",
+        "value": 65.08,
+        "signal": "매수",
+        "as_of": "2026-12-23 21:00 GMT (12-24 06:00 KST)",
+        "source": "Investing.com",
+        "source_url": "https://www.investing.com/etfs/powershares-qqqq-technical",
+        "alternates": [
+          {"value": 55.5, "as_of": "2026-12-23 종가", "source": "Tokenzo / Intellectia", "url": "https://tokenzo.net/stock/QQQ/technicals"},
+          {"value": 58.46, "as_of": "2026-12-23 종가", "source": "Wall Street Numbers", "url": "https://wallstreetnumbers.com/etfs/qqq/rsi"}
+        ]
+      },
+      {
+        "symbol": "NVDA",
+        "name": "엔비디아",
+        "value": 46.68,
+        "signal": "중립",
+        "as_of": "2026-12-23 종가 (ET)",
+        "source": "Alphio AI / Scanr.ai / Tickertiles (동일 값)",
+        "source_url": "https://alphio.ai/stock/NVDA/technical",
+        "alternates": [
+          {"value": 45.84, "as_of": "2026-12-23 종가", "source": "Flash Finance US", "url": "https://flashfinanceusa.com/stock/NVDA/technicals/"}
+        ]
+      },
+      {
+        "symbol": "005930",
+        "name": "삼성전자",
+        "value": 45.5,
+        "signal": "중립",
+        "as_of_kst": "2026-12-23 종가 기준 (타점닷컴·스톡핑)",
+        "source": "스톡핑 / 타점닷컴 / 스톡핑(네이버증권 기반)",
+        "source_url": "https://stockping.co.kr/stock/kr/005930",
+        "alternates": [
+          {"value": 44, "as_of_kst": "2026-12-24T13:43:00+09:00", "source": "주대표 (네이버증권)", "url": "https://captainjoo.xyz/outlook/005930"},
+          {"value": 59.42, "as_of_kst": "2026-12-24T13:20:00+09:00", "source": "Investing.com", "url": "https://kr.investing.com/technical/samsung-electronics-co-ltd-technical-analysis"}
+        ],
+        "note": "제공자에 따라 44~59로 크게 엇갈림. Investing.com 값은 장중 실시간 기준으로 다른 출처와 차이가 커 참고용."
+      },
+      {
+        "symbol": "000660",
+        "name": "SK하이닉스",
+        "value": 43.87,
+        "signal": "매도",
+        "as_of_kst": "2026-12-24T13:17:00+09:00",
+        "source": "Investing.com",
+        "source_url": "https://kr.investing.com/technical/sk-hynix-inc-technical-analysis"
+      },
+      {
+        "symbol": "GLD",
+        "name": "SPDR Gold Shares",
+        "value": 42.38,
+        "signal": "중립 (약세 구간)",
+        "as_of": "2026-12-23 종가",
+        "source": "Wall Street Numbers",
+        "source_url": "https://wallstreetnumbers.com/etfs/gld/rsi",
+        "alternates": [
+          {"value": 41.4, "as_of": "2026-12-23 종가", "source": "Stoxline / Tradytics", "url": "https://www.stoxline.com/quote.php?symbol=GLD"},
+          {"value": 41.45, "as_of": "2026-12-23 종가", "source": "Deepscope", "url": "https://deepscope.com/stockchart/NYSE%20ARCA:GLD/"}
+        ]
+      },
+      {
+        "symbol": "BTC",
+        "name": "비트코인 (BTC/USDT 일봉)",
+        "value": 41.3,
+        "signal": "중립 (약세)",
+        "as_of_kst": "2026-12-24T13:45:00+09:00 (04:45 UTC, 12-23 일봉 마감 기준)",
+        "source": "ClosedCandle (Binance spot)",
+        "source_url": "https://closedcandle.com/coin/btc/indicators",
+        "alternates": [
+          {"value": 41.32, "as_of_kst": "2026-12-24T13:41:00+09:00", "source": "Altınla", "url": "https://altinla.com/en/kripto/bitcoin"},
+          {"value": 41.6, "as_of_kst": "2026-12-24T13:48:00+09:00", "source": "TUNCAX", "url": "https://tuncax.com/en/stocks/BTC-USD"},
+          {"value": 41.7, "as_of_kst": "2026-12-24T13:34:00+09:00", "source": "Exum (진행 중 캔들 포함)", "url": "https://exum.ai/crypto/BTCUSDT?view=exoscope"}
+        ],
+        "note": "주봉 RSI(14)는 27.2로 30 아래(약세) — ClosedCandle 기준."
+      }
+    ]
+  },
+  "unverified": [
+    {
+      "item": "코스피·코스닥 2026-12-24 공식 종가",
+      "status": "미확인 (장중 스냅샷만 확인)",
+      "reason": "수집 시점(13:48~13:50 KST)이 정규장 마감(15:30 KST) 전이라 12-24 종가는 아직 확정되지 않음. 12-23 종가는 확정치."
+    },
+    {
+      "item": "미국 증시 2026-12-24 종가",
+      "status": "미확인 (반일장 개장 전)",
+      "reason": "12-24은 13:00 ET 폐장 반일장 예정으로, 수집 시점 기준 최신 확정 종가는 12-23 종가."
+    },
+    {
+      "item": "RSI 수치의 단일 표준값",
+      "status": "부분 확인 — 제공자별 값 차이 있음",
+      "reason": "RSI는 계산 방식과 기준 데이터에 따라 제공자마다 다르게 산출된다. 각 항목에 대표값과 대안값·출처를 함께 기록했다."
+    }
+  ],
+  "source_index": [
+    "https://kr.investing.com/indices/kospi-technical",
+    "https://kr.investing.com/indices/kosdaq-technical",
+    "https://kospimap.com/kospi",
+    "https://kospimap.com/kosdaq",
+    "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
+    "https://www.marketwatch.com/story/u-s-stocks-rise-as-ai-optimism-returns-07c67517",
+    "https://portfolio-terminal.com/markets/stock-market-close/december-23-2026",
+    "https://indexes.nasdaqomx.com/Index/ExportHistory/SOX?endDate=2026-12-23T00%3A00%3A00.000&startDate=2025-12-23T00%3A00%3A00.000&timeOfDay=EOD",
+    "https://exa.ai/library/markets/commodity/gold",
+    "https://gold-pricex.com/gold-price.html",
+    "https://www.etoday.co.kr/news/view/2664866",
+    "https://www.samsunggold.co.kr/bbs/board.php?bo_table=daily_news&wr_id=88",
+    "https://meltvalue.com/kr/geum-sise",
+    "https://siseboda.com/gold",
+    "https://pflowmoney.com/gold/gram",
+    "https://bitcoinprice.corgano.com/",
+    "https://coinmarketcap.com/ko/converter/bitcoin/krw/",
+    "https://coingaja.com/en/country/usa",
+    "https://kimpwatda.com/en/convert/btc",
+    "https://www.coincap.co.kr/why/bitcoin-today",
+    "https://www.ajunews.com/view/20261224075253306",
+    "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02833926645681800",
+    "https://m.segyebiz.com/newsView/20261224504035",
+    "https://www.dailian.co.kr/news/view/1731528",
+    "https://stock-manager.co.kr/fx/",
+    "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224072606087",
+    "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224062514750",
+    "https://ksureapi.einfomax.co.kr/datafeed/ksure/fxview?id=20261224070103687",
+    "https://www.fnnews.com/news/202612241008220478",
+    "https://www.hangon.co.kr/interest-rate",
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&field_tdr_date_value=2026&page=0&type=daily_treasury_yield_curve",
+    "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
+    "https://www.yna.co.kr/view/AKR20261210008700072",
+    "https://www.mk.co.kr/news/economy/12230569",
+    "https://www.etoday.co.kr/news/view/2665084",
+    "https://www.mt.co.kr/stock/2026/12/24/2026122410231163671",
+    "https://www.youtube.com/@softdragon/videos",
+    "https://vidiq.com/youtube-stats/channel/@softdragon/videos/",
+    "https://dhesy.com/creators/UCSPMRoAphbObUYeDaX367Fg",
+    "https://heisenberg.kr/category/ai/",
+    "https://kr.investing.com/indices/us-spx-500-technical",
+    "https://www.investing.com/etfs/powershares-qqqq-technical",
+    "https://alphio.ai/stock/NVDA/technical",
+    "https://stockping.co.kr/stock/kr/005930",
+    "https://kr.investing.com/technical/sk-hynix-inc-technical-analysis",
+    "https://wallstreetnumbers.com/etfs/gld/rsi",
+    "https://closedcandle.com/coin/btc/indicators",
+    "https://wallstreetnumbers.com/etfs/spy/rsi"
+  ]
+}
+</script>
+<script>
+const DEFAULT_ALLOC = [
+  { id: 'stock_kr', label: '국내주식', cur: 30, target: 25 },
+  { id: 'stock_us', label: '미국주식', cur: 35, target: 35 },
+  { id: 'gold', label: '금(Gold)', cur: 10, target: 15 },
+  { id: 'btc', label: '비트코인', cur: 5, target: 5 },
+  { id: 'cash', label: '현금/채권', cur: 20, target: 20 },
+];
+
+function fmt(n, digits = 2) {
+  if (n === null || n === undefined || Number.isNaN(Number(n))) return '—';
+  return Number(n).toLocaleString('ko-KR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
+function fmtInt(n) {
+  if (n === null || n === undefined || Number.isNaN(Number(n))) return '—';
+  return Math.round(Number(n)).toLocaleString('ko-KR');
+}
+function chgClass(n) {
+  const v = Number(n);
+  if (!Number.isFinite(v) || v === 0) return 'flat';
+  return v > 0 ? 'up' : 'down';
+}
+function chgText(val, pct, suffix = '') {
+  const p = Number(pct);
+  const sign = p > 0 ? '+' : '';
+  const vPart = (val !== undefined && val !== null) ? `${Number(val) > 0 ? '+' : ''}${fmt(val, Math.abs(val) >= 10 ? 2 : 2)}${suffix} ` : '';
+  return `${vPart}(${sign}${fmt(pct, 2)}%)`;
+}
+
+function el(tag, attrs = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') node.className = v;
+    else if (k === 'html') node.innerHTML = v;
+    else node.setAttribute(k, v);
+  }
+  for (const c of children) {
+    if (c === null || c === undefined) continue;
+    node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  }
+  return node;
+}
+
+function render(d) {
+  document.getElementById('edition-badge').textContent = d.meta?.edition_date || 'LIVE';
+  document.getElementById('meta-line').textContent = `기준 시각: ${d.meta?.collected_at_kst || '—'} · ${d.meta?.data_cutoff_note || ''}`;
+  if (d.meta?.disclaimer) document.getElementById('disclaimer-box').textContent = d.meta.disclaimer;
+
+  // Value & Entry Radar (ATH drawdown + RSI signal)
+  const vrg = document.getElementById('value-radar-grid');
+  if (vrg) {
+    vrg.innerHTML = '';
+    const vItems = [];
+    if (d.gold?.international_spot_xauusd?.price_usd_per_oz) {
+      const gp = d.gold.international_spot_xauusd.price_usd_per_oz;
+      const gAth = 5594.82;
+      const gDd = ((gp - gAth) / gAth * 100).toFixed(1);
+      vItems.push({ title: '국제 금 (XAU)', dd: `${gDd}%`, tag: '분할 탐색', cls: 'interp', desc: `ATH $${gAth.toLocaleString()} 대비 낙폭 · 유가 급락 반등 중 / 고금리 상단 주의`, action: 'GLD RSI 42.4 (중립 하단)' });
+    }
+    if (d.bitcoin?.btc_usd?.price_usd) {
+      const bp = d.bitcoin.btc_usd.price_usd;
+      const bAth = 126080;
+      const bDd = ((bp - bAth) / bAth * 100).toFixed(1);
+      vItems.push({ title: '비트코인 (BTC)', dd: `${bDd}%`, tag: '극단적 공포(3)', cls: 'oversold', desc: `ATH $${bAth.toLocaleString()} 대비 낙폭 · ETF 유출·12/25 옵션 만기 변동성 유의`, action: 'BTC RSI 41.3 / 주봉 27.2' });
+    }
+    vItems.push({ title: '국내 반도체 대형주', dd: 'RSI 44~46', tag: '눌림 관찰', cls: 'fact', desc: '미·중 무역휴전 6개월 연장 + SOX +1.75% 반등 · 국내 외국인 수급 전환 확인', action: '삼성전자 45.5 · SK하이닉스 43.9' });
+    vItems.push({ title: '미국 S&P500 / 나스닥', dd: 'RSI 65~69', tag: '추격 신중', cls: 'overbought', desc: '미 10년물 5.03% 고금리 속 연말 랠리 구간 · 단기 과열 접근 유의', action: '보유 유지 · 눌림 분할' });
+    vItems.forEach(vi => {
+      vrg.appendChild(el('div', { class: 'card', style: 'border-color:rgba(234,179,8,0.28);' }, [
+        el('div', { class: 'kpi-label' }, [el('span', {}, [vi.title]), el('span', { class: `tag ${vi.cls}` }, [vi.tag])]),
+        el('div', { class: 'kpi-value', style: 'color:var(--gold);' }, [vi.dd]),
+        el('div', { style: 'font-size:12.5px;color:#cbd5e1;margin-top:4px;' }, [vi.desc]),
+        el('div', { class: 'kpi-sub' }, [vi.action]),
+      ]));
+    });
+  }
+
+    // KPI Grid
+  const kpis = [];
+  const idxMap = d.indices || {};
+  for (const key of ['kospi', 'kosdaq', 'sp500', 'nasdaq_composite', 'sox']) {
+    const it = idxMap[key];
+    if (!it) continue;
+    kpis.push({
+      label: it.name,
+      badge: (it.session_status || '').includes('장중') ? '장중' : '종가',
+      val: fmt(it.value, 2),
+      chg: chgText(it.change, it.change_pct),
+      cls: chgClass(it.change_pct),
+      sub: `${it.as_of_kst || it.as_of_date || ''} · ${it.source || ''}`,
+      url: it.source_url,
+    });
+  }
+  if (d.gold?.international_spot_xauusd) {
+    const g = d.gold.international_spot_xauusd;
+    kpis.push({
+      label: '국제 금 (XAU/USD)',
+      badge: '현물',
+      val: `$${fmt(g.price_usd_per_oz, 2)}`,
+      chg: chgText(g.change_usd, g.change_pct),
+      cls: chgClass(g.change_pct),
+      sub: `KRX 1g ${fmtInt(d.gold?.domestic_krx?.price_krw_per_g)}원 · ${g.source || ''}`,
+      url: g.source_url,
+    });
+  }
+  if (d.bitcoin?.btc_usd) {
+    const b = d.bitcoin.btc_usd;
+    kpis.push({
+      label: '비트코인 (BTC)',
+      badge: `김프 +${fmt(d.bitcoin?.btc_krw?.kimchi_premium_pct, 2)}%`,
+      val: `$${fmtInt(b.price_usd)}`,
+      chg: `24h ${b.change_pct_24h > 0 ? '+' : ''}${fmt(b.change_pct_24h, 2)}%`,
+      cls: chgClass(b.change_pct_24h),
+      sub: `업비트 ${fmtInt(d.bitcoin?.btc_krw?.domestic_exchange_upbit)}원`,
+      url: b.source_url,
+    });
+  }
+  if (d.fx?.usd_krw) {
+    const f = d.fx.usd_krw;
+    kpis.push({
+      label: '원/달러 (USD/KRW)',
+      badge: `DXY ${fmt(d.fx?.dxy?.value, 2)}`,
+      val: `${fmt(f.value, 2)}원`,
+      chg: `${f.change_pct > 0 ? '+' : ''}${fmt(f.change_pct, 2)}%`,
+      cls: chgClass(f.change_pct),
+      sub: `100엔 ${fmt(d.fx?.jpy_krw_100?.value, 2)}원 · ${f.source || ''}`,
+      url: f.source_url,
+    });
+  }
+
+  const kpiGrid = document.getElementById('kpi-grid');
+  kpiGrid.innerHTML = '';
+  kpis.forEach(k => {
+    const card = el('div', { class: 'card' }, [
+      el('div', { class: 'kpi-label' }, [el('span', {}, [k.label]), el('span', { class: 'tag' }, [k.badge])]),
+      el('div', { class: 'kpi-value' }, [k.val]),
+      el('div', { class: `kpi-chg ${k.cls}` }, [k.chg]),
+      el('div', { class: 'kpi-sub' }, [
+        k.sub + ' ',
+        k.url ? el('a', { href: k.url, target: '_blank', rel: 'noopener' }, ['출처↗']) : null
+      ])
+    ]);
+    kpiGrid.appendChild(card);
+  });
+
+  // Rates Grid
+  const ratesGrid = document.getElementById('rates-grid');
+  ratesGrid.innerHTML = '';
+  const r = d.rates || {};
+  const rateCards = [
+    { label: '미국 기준금리', val: `${fmt(r.fed_funds_target?.range_low_pct,2)}~${fmt(r.fed_funds_target?.range_high_pct,2)}%`, sub: r.fed_funds_target?.decision || '', note: r.fed_funds_target?.next_hike_bias || '' },
+    { label: '한국 기준금리', val: `${fmt(r.bok_base_rate?.value_pct,2)}%`, sub: r.bok_base_rate?.decision || '', note: `다음 금통위 ${r.bok_base_rate?.next_meeting || '—'}` },
+    { label: '미국채 10년물', val: `${fmt(r.us_treasury_10y?.yield_pct,2)}%`, sub: `전일 대비 ${r.us_treasury_10y?.change_bp > 0 ? '+' : ''}${r.us_treasury_10y?.change_bp}bp`, note: r.us_treasury_10y?.as_of || '' },
+    { label: '미국채 2년물', val: `${fmt(r.us_treasury_2y?.yield_pct,2)}%`, sub: `전일 대비 ${r.us_treasury_2y?.change_bp > 0 ? '+' : ''}${r.us_treasury_2y?.change_bp}bp`, note: r.extra_curve?.spread_10y_2y_bp ? `장단기차 ${r.extra_curve.spread_10y_2y_bp}bp` : '' },
+  ];
+  rateCards.forEach(rc => {
+    ratesGrid.appendChild(el('div', { class: 'card' }, [
+      el('div', { class: 'kpi-label' }, [el('span', {}, [rc.label])]),
+      el('div', { class: 'kpi-value' }, [rc.val]),
+      el('div', { class: 'kpi-sub' }, [rc.sub]),
+      el('div', { class: 'kpi-sub' }, [rc.note]),
+    ]));
+  });
+
+  // Action Points
+  const ap = document.getElementById('action-points');
+  ap.innerHTML = '';
+  const points = [
+    '고금리 환경(미 10년물 5%대·1월 추가 인상 경계)에서 성장주·비트코인 변동성 관리가 핵심이에요.',
+    '반도체(SOX +1.75%)·AI 섹터는 미·중 무역휴전 연장 이슈로 반등했으나, 국내는 외국인 수급 변동(장중 순매도 전환)을 함께 확인하세요.',
+    '금은 유가 급락으로 단기 반등했으나 고금리가 상단을 누르고 있어 분할 접근·비중 점검이 합리적입니다.',
+    '비트코인은 ETF 유출과 연말 대규모 옵션 만기(12/25) 앞 변동성이 크니 레버리지·추격매수는 유의하세요.',
+  ];
+  points.forEach(p => ap.appendChild(el('div', { class: 'action-item' }, [p])));
+
+  // Unverified
+  const ul = document.getElementById('unverified-list');
+  ul.innerHTML = '';
+  (d.unverified || []).forEach(u => ul.appendChild(el('li', {}, [typeof u === 'string' ? u : (u.item || JSON.stringify(u))])));
+  document.getElementById('holiday-note').textContent = d.meta?.holiday_schedule ? `일정: ${typeof d.meta.holiday_schedule === 'string' ? d.meta.holiday_schedule : JSON.stringify(d.meta.holiday_schedule)}` : '';
+
+  // Drivers Tab
+  const dg = document.getElementById('drivers-grid');
+  dg.innerHTML = '';
+  const driverSections = [
+    { title: '📈 주식 (지수·반도체)', obj: { facts: d.indices?.kospi?.why_it_moved?.facts || d.indices?.sp500?.why_it_moved?.facts || [
+      '미·중 무역휴전 6개월 연장(2027-07-10까지), 대중 반도체 수출통제 법안 보류 가능성.',
+      '엔비디아 +4.36% 등 반도체 강세로 SOX +1.75%, 나스닥 +1.14% 마감.',
+      '국내 장중 기관 1조 원대 순매수 vs 외국인 순매도 전환.'
+    ], interpretation: [
+      '연말 저유동성 속 AI·반도체 중심의 단기 위험선호가 지수를 지지.',
+      '금리 상방 압력(미 10년물 5.03%)이 남아 있어 대형 우량주·분할 리밸런싱이 유리.'
+    ]}},
+    { title: '🥇 금 (Gold)', obj: d.gold?.why_it_moved },
+    { title: '₿ 비트코인 (BTC)', obj: d.bitcoin?.why_it_moved },
+    { title: '💱 환율 (USD/KRW · DXY)', obj: d.fx?.why_it_moved },
+    { title: '🏦 금리 (기준금리 · 국채)', obj: d.rates?.why_it_moved },
+  ];
+  driverSections.forEach(sec => {
+    const facts = sec.obj?.facts || [];
+    const interps = sec.obj?.interpretation || [];
+    dg.appendChild(el('div', { class: 'card' }, [
+      el('h3', {}, [sec.title]),
+      facts.length ? el('div', { style: 'margin-top:6px;' }, [
+        el('span', { class: 'tag fact' }, ['확인된 사실']),
+        el('ul', { class: 'clean' }, facts.map(x => el('li', {}, [x])))
+      ]) : null,
+      interps.length ? el('div', { style: 'margin-top:10px;' }, [
+        el('span', { class: 'tag interp' }, ['시장 해석(기사 근거)']),
+        el('ul', { class: 'clean' }, interps.map(x => el('li', {}, [x])))
+      ]) : null,
+    ]));
+  });
+
+  // RSI Tab
+  document.getElementById('rsi-note').textContent = d.rsi_14d?.note || '14일 RSI 기준 (70↑ 과매수, 30↓ 과매도)';
+  const rl = document.getElementById('rsi-list');
+  rl.innerHTML = '';
+  (d.rsi_14d?.indicators || []).forEach(ind => {
+    const v = Number(ind.value);
+    const badgeCls = v >= 70 ? 'tag overbought' : v <= 30 ? 'tag oversold' : 'tag';
+    const alt = (ind.alternates || []).map(a => `${a.source} ${a.value}`).join(' · ');
+    rl.appendChild(el('div', { class: 'rsi-row' }, [
+      el('div', { class: 'rsi-head' }, [
+        el('strong', {}, [`${ind.name} (${ind.symbol})`]),
+        el('span', {}, [el('span', { class: badgeCls }, [`${fmt(v, 1)} · ${ind.signal || '중립'}`])])
+      ]),
+      el('div', { class: 'rsi-bar' }, [
+        el('div', { class: 'rsi-pin', style: `left:${Math.max(0, Math.min(100, v))}%` })
+      ]),
+      el('div', { class: 'rsi-meta' }, [
+        `출처: ${ind.source || ''} (${ind.as_of_kst || ''})`,
+        alt ? ` · 대안값: ${alt}` : ''
+      ])
+    ]));
+  });
+
+  // Research Tab: SOD
+  const sodGrid = document.getElementById('sod-grid');
+  sodGrid.innerHTML = '';
+  (d.sector_insights?.youtube_sod?.videos || []).forEach(v => {
+    sodGrid.appendChild(el('div', { class: 'media-card' }, [
+      el('span', { class: 'tag', style: 'align-self:flex-start;' }, [v.topic || '기술/투자']),
+      el('strong', {}, [v.title]),
+      el('div', { class: 'media-meta' }, [`${v.upload_date || ''} · ${v.duration || ''} · ${v.views_note || ''}`]),
+      el('a', { href: v.url, target: '_blank', rel: 'noopener', style: 'font-size:13px;' }, ['YouTube 열기 ↗'])
+    ]));
+  });
+
+  // Heisenberg public
+  const hg = document.getElementById('heisenberg-grid');
+  hg.innerHTML = '';
+  (d.sector_insights?.heisenberg_public?.items || []).forEach(it => {
+    hg.appendChild(el('div', { class: 'media-card' }, [
+      el('span', { class: 'tag', style: 'align-self:flex-start;' }, [it.published_date || '공개']),
+      el('strong', {}, [it.title]),
+      el('div', { style: 'font-size:13px;color:#cbd5e1;' }, [it.summary || '']),
+      el('a', { href: it.url, target: '_blank', rel: 'noopener', style: 'font-size:13px;' }, ['공개 글 열기 ↗'])
+    ]));
+  });
+  document.getElementById('heisenberg-scope').textContent = d.sector_insights?.heisenberg_public?.access_scope || '';
+
+  // News
+  const ng = document.getElementById('news-grid');
+  ng.innerHTML = '';
+  (d.sector_insights?.key_news_2026_12_23_to_24 || []).forEach(n => {
+    ng.appendChild(el('div', { class: 'media-card' }, [
+      el('span', { class: 'tag', style: 'align-self:flex-start;' }, [n.source || '뉴스']),
+      el('strong', {}, [n.title]),
+      el('div', { class: 'media-meta' }, [n.published_kst || '']),
+      el('div', { style: 'font-size:13px;color:#cbd5e1;' }, [n.summary || '']),
+      el('a', { href: n.url, target: '_blank', rel: 'noopener', style: 'font-size:13px;' }, ['기사 보기 ↗'])
+    ]));
+  });
+}
+
+// Rebalancing calculator (localStorage persisted)
+function loadRebal() {
+  let state;
+  try { state = JSON.parse(localStorage.getItem('mr_rebal_v1') || 'null'); } catch { state = null; }
+  if (!state) state = { total: 10000, rows: DEFAULT_ALLOC };
+  const totalInput = document.getElementById('total-amt');
+  totalInput.value = state.total;
+  const tbody = document.getElementById('rebal-body');
+
+  function calc() {
+    const total = Math.max(0, Number(totalInput.value) || 0);
+    state.total = total;
+    let curSum = 0, tgtSum = 0;
+    tbody.querySelectorAll('tr').forEach((tr, i) => {
+      const c = Number(tr.querySelector('.in-cur').value) || 0;
+      const t = Number(tr.querySelector('.in-tgt').value) || 0;
+      state.rows[i].cur = c; state.rows[i].target = t;
+      curSum += c; tgtSum += t;
+      const diff = t - c;
+      const amt = Math.round(total * diff / 100);
+      const diffCell = tr.querySelector('.td-diff');
+      const amtCell = tr.querySelector('.td-amt');
+      diffCell.textContent = `${diff > 0 ? '+' : ''}${fmt(diff, 1)}%p`;
+      diffCell.className = `td-diff ${chgClass(diff)}`;
+      amtCell.textContent = `${amt > 0 ? '+' : ''}${fmtInt(amt)}`;
+      amtCell.className = `td-amt ${chgClass(amt)}`;
+    });
+    localStorage.setItem('mr_rebal_v1', JSON.stringify(state));
+    document.getElementById('rebal-summary').textContent = `합계 — 현재 ${fmt(curSum,1)}% / 목표 ${fmt(tgtSum,1)}%${Math.abs(tgtSum-100)>0.1?' (목표 합계를 100%로 맞춰 보세요)':''}`;
+  }
+
+  tbody.innerHTML = '';
+  state.rows.forEach(row => {
+    const tr = el('tr', {}, [
+      el('td', {}, [row.label]),
+      el('td', {}, [el('input', { type: 'number', class: 'in-cur', step: '1', value: row.cur })]),
+      el('td', {}, [el('input', { type: 'number', class: 'in-tgt', step: '1', value: row.target })]),
+      el('td', { class: 'td-diff' }, ['—']),
+      el('td', { class: 'td-amt' }, ['—']),
+    ]);
+    tbody.appendChild(tr);
+  });
+  tbody.querySelectorAll('input').forEach(inp => inp.addEventListener('input', calc));
+  totalInput.addEventListener('input', calc);
+  calc();
+}
+
+// Tabs
+document.querySelectorAll('nav.tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.dataset.tab;
+    ['overview', 'drivers', 'rsi', 'research'].forEach(id => {
+      document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== target);
+    });
+  });
+});
+
+function getSeed() {
+  const node = document.getElementById('seed');
+  return node ? JSON.parse(node.textContent) : null;
+}
+
+async function loadData() {
+  try {
+    const res = await fetch('data.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    render(data);
+    return;
+  } catch (err) {
+    const seed = getSeed();
+    if (seed) { render(seed); return; }
+    throw err;
+  }
+}
+
+document.getElementById('refresh-btn').addEventListener('click', () => {
+  loadData().catch(err => { document.getElementById('meta-line').textContent = '새로고침 오류(내장 시드 유지): ' + err.message; });
+});
+
+loadRebal();
+loadData().catch(err => {
+  document.getElementById('meta-line').textContent = 'data.json 로드 오류: ' + err.message;
+});
+</script>
+</body>
+</html>

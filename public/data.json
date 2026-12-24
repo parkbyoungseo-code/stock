@@ -1,471 +1,933 @@
 {
   "meta": {
-    "title": "자산시장 인사이트 대시보드 — 2026-12-24(목) 에디션",
-    "edition_date": "2026-12-24",
+    "title": "자산시장 인사이트 대시보드 — 2026-12-25(금) 에디션",
+    "edition_date": "2026-12-25",
     "timezone": "Asia/Seoul (KST)",
-    "collected_at_kst": "2026-12-24T13:48:00+09:00",
-    "data_cutoff_note": "국내 증시는 2026-12-24 13:48~13:50 KST 장중 스냅샷(정규장 15:30 마감 전)이며, 종가가 아니다. 미국 증시의 최신 확정 종가는 2026-12-23(수) 종가다(12-24은 성탄 전날 반일장으로 13:00 ET 폐장 예정, 한국시간 12-25 03:00).",
+    "collected_at_kst": "2026-12-25T07:55:00+09:00",
+    "updated_at": "2026-12-25T07:55:00+09:00",
+    "data_cutoff_note": "2026-12-25(금)은 성탄절로 한국거래소·미국 증시·KRX 금시장·LBMA가 모두 휴장이다. 국내 증시 최신 확정 종가는 2026-12-24(목) 정규장 종가(15:30 KST), 미국 최신 확정 종가는 12-24(목) 13:00 ET 조기 폐장 종가다. 한국·미국 다음 거래일은 모두 12-28(월). 암호화폐는 연휴에도 24시간 거래되어 12-25 07:54 KST 실시간 시세를 담았다.",
     "purpose": "투자 권유가 아닌 리서치·시황 정리 목적. 확인된 사실(facts)과 기사 기반 시장 해석(interpretation)을 분리해 기록.",
     "disclaimer": "모든 수치는 공개 시세·기사에서 확인된 값이며 투자 판단의 근거로 사용하지 말 것.",
     "holiday_schedule": [
-      "한국거래소: 2026-12-25(금) 성탄절 휴장, 다음 거래일 12-28(월). 2026년 마지막 거래일은 12-30(수). 배당락일 12-29(화) 예상.",
-      "미국 증시: 2026-12-24(목) 반일장(13:00 ET 폐장), 12-25(금) 성탄절 휴장. (MarketWatch·CNBC)"
+      "한국거래소: 2026-12-25(금) 성탄절 휴장, 다음 거래일 12-28(월). 2026년 마지막 거래일은 12-30(수). 배당락일 12-29(화) 예상. 12-29(화) SK하이닉스 14조원 규모 3분기 배당 지급(외국인 몫 약 7조원) 예정.",
+      "미국 증시: 2026-12-24(목) 13:00 ET 조기 폐장, 12-25(금) 성탄절 휴장, 다음 거래일 12-28(월) 09:30 ET. 뉴욕 채권시장은 12-24 14:00 ET 조기 마감, 12-25 휴장. (MarketWatch·CNBC·연합인포맥스)",
+      "KRX 금시장·LBMA: 12-25(금) 휴장, 새 기준가격 없음. 12-24 KRX 종가 1g 157,540원이 최신 확정치. (제주타임스·코리안투데이)"
     ]
   },
   "indices": {
     "kospi": {
       "name": "코스피 (KOSPI)",
       "market": "KRX 유가증권시장",
-      "session_status": "장중 (13:48:50 KST 스냅샷, 미확정)",
-      "value": 5243.01,
-      "change": 19.57,
-      "change_pct": 0.37,
+      "session_status": "확정 종가 (2026-12-24 목 · 12-25 휴장)",
+      "value": 5246.43,
+      "change": 22.99,
+      "change_pct": 0.44,
       "previous_close": 5223.44,
       "previous_close_date": "2026-12-23",
       "day_open": 5293.32,
-      "day_high": 5297.60,
-      "day_low": 5236.93,
-      "as_of_kst": "2026-12-24T13:48:50+09:00",
-      "source": "Investing.com 코스피 기술분석 페이지 실시간 데이터",
-      "source_url": "https://kr.investing.com/indices/kospi-technical",
+      "day_high": 5297.6,
+      "day_low": 5230.48,
+      "as_of_kst": "2026-12-24T15:30:00+09:00",
+      "source": "한국거래소 집계 (이투데이·뉴시스·머니투데이·연합뉴스·MBC 보도 교차 확인)",
+      "source_url": "https://www.etoday.co.kr/news/view/2665257",
       "cross_check": [
-        {"value": 5247.39, "as_of_kst": "2026-12-24T13:33:57+09:00", "source": "KOSPIMAP", "url": "https://kospimap.com/kospi"}
+        {
+          "value": 5246.43,
+          "change_pct": 0.44,
+          "source": "뉴시스",
+          "url": "https://www.newsis.com/view/NISX20261224_0003923363"
+        },
+        {
+          "value": 5246.43,
+          "change_pct": 0.44,
+          "source": "머니투데이",
+          "url": "https://www.mt.co.kr/stock/2026/12/24/2026122416154987730"
+        },
+        {
+          "value": 5246.43,
+          "change_pct": 0.44,
+          "source": "연합뉴스 (외국환시세·특징주)",
+          "url": "https://www.yna.co.kr/view/AKR20261224035951008"
+        }
       ],
       "previous_session_close": {
         "date": "2026-12-23",
         "close": 5223.44,
         "change": 50.03,
         "change_pct": 0.97,
-        "note": "기관 +9,596억 순매수, 외국인 +59억(14거래일 만에 순매수), 개인 -9,839억. 미래대응기금 여유자금 운용 개시.",
+        "note": "기관 +9,596억 순매수, 외국인 +59억(14거래일 만에 순매수), 개인 -9,839억.",
         "source_url": "https://www.yna.co.kr/market-plus/domestic-stock"
+      },
+      "extra": {
+        "record_close": 9114.55,
+        "record_date": "2026-06-22",
+        "pct_below_record": -42.44,
+        "record_intraday_high": 9385.59,
+        "record_intraday_date": "2026-06-19",
+        "ytd_change_pct": 24.49,
+        "ytd_base_close": 4214.17,
+        "ytd_base_date": "2025-12-30",
+        "trading_value_krw_note": "12-24 유가증권시장 거래대금 10조 4,000억원 — 올해 들어 가장 적음. 이번 주 일평균 12조 7,000억원(주간 기준 연중 최저).",
+        "source_url": "https://www.kukinews.com/article/view/kuk202612230105"
+      },
+      "investor_flows": {
+        "date": "2026-12-24",
+        "unit": "억원 (순매수 + / 순매도 -)",
+        "kospi": {
+          "individual": -11824,
+          "foreign": -4067,
+          "institution": 15442,
+          "other_corporate": 449
+        },
+        "note": "거래소 잠정 집계. 보도별 외국인 수치 차이: -3,930억(뉴시스), -3,937억(이투데이), -4,074억(머니투데이), -4,071억(StockHub). 기관은 이틀 연속 1조원대 순매수.",
+        "source_url": "https://www.bosoop.com/market/2026-12-24/"
+      },
+      "key_stocks": {
+        "samsung_electronics": {
+          "code": "005930",
+          "name": "삼성전자",
+          "close_krw": 183700,
+          "change_krw": 2900,
+          "change_pct": 1.6,
+          "foreign_net_krw_eok": -958,
+          "institution_net_krw_eok": 5540,
+          "institution_net_shares": "136만 7,000주 순매수, 외국인 19만 7,000주 순매도 (보숲)",
+          "source_url": "https://www.yna.co.kr/view/AKR20261224035951008"
+        },
+        "sk_hynix": {
+          "code": "000660",
+          "name": "SK하이닉스",
+          "close_krw": 1178000,
+          "change_krw": 1000,
+          "change_pct": 0.08,
+          "foreign_net_krw_eok": -1603,
+          "institution_net_krw_eok": 4577,
+          "note": "시가 1,201,000원(+2.04%)으로 출발해 장중 +2.63%까지 올랐으나 상승분 대부분 반납.",
+          "source_url": "https://www.etoday.co.kr/news/view/2665257"
+        },
+        "samsung_electronics_pref": {
+          "code": "005935",
+          "name": "삼성전자우",
+          "close_krw": 157000,
+          "change_pct": 1.42,
+          "foreign_net_krw_eok": -533
+        }
       },
       "why_it_moved": {
         "facts": [
-          "간밤 미국 필라델피아 반도체지수 +1.75%, 엔비디아 +4.36%, 브로드컴 +2.75%, AMD +2.52%로 반도체주가 반등했다.",
-          "미·중이 2027-01-10 만료 예정이던 무역 휴전을 2027-07-10까지 6개월 연장하기로 합의했다.",
-          "트럼프 미국 대통령이 대중국 반도체 수출통제 강화 법안에 강한 반대 입장을 보이며 서명을 보류했다.",
-          "12-24 장중 기관은 1조원 이상 순매수, 개인·외국인은 순매도(12:24 기준 기관 +1조544억, 개인 -6,399억, 외국인 -4,175억).",
-          "지수는 5,293.32(+1.34%)로 고점 출발 후 5,297.60까지 올랐으나 상승폭을 반납하며 5,240~5,250선에서 등락."
+          "12-24 코스피는 69.88포인트(1.34%) 오른 5,293.32로 출발해 장 초반 5,297.60(+1.42%)까지 올랐으나, 5,230.48(+0.13%)까지 밀린 뒤 22.99포인트(0.44%) 오른 5,246.43에 마감했다. 이틀 연속 상승.",
+          "기관이 유가증권시장에서 1조 5,442억원 순매수(전일 9,596억에 이어 이틀 연속 1조원대). 개인 -1조 1,824억원, 외국인 -4,067억원 순매도(전일 14거래일 만의 순매수에서 하루 만에 순매도 전환).",
+          "외국인 순매도 상위: SK하이닉스 1,603억원, 삼성전자 958억원, 삼성전자우 533억원. 기관은 삼성전자 5,540억원, SK하이닉스 4,577억원 순매수.",
+          "삼성전자 +1.60% 183,700원, SK하이닉스 +0.08% 1,178,000원. SK하이닉스는 장중 +2.63%까지 올랐다가 상승분 대부분을 반납.",
+          "12-23 밤 미·중이 '부산 합의' 무역 휴전을 2027-07-10까지 6개월 연장하기로 합의했다.",
+          "12-24 장 마감 후 트럼프 대통령이 NBC 인터뷰에서 대중 반도체 수출통제 현대화법에 거부권을 쓰지 않고 서명하겠다고 밝혔다. 중국 외교부는 '단호한 대응 조치'를 경고했다.",
+          "SK하이닉스는 12-24 AI·반도체 펀드에 100억달러(약 13조 4,000억원) 출자 결정을 공시했다(2027년 1월~12월 분기별 현금 납입).",
+          "거래대금 10조 4,000억원으로 올해 최저. 성탄절 휴장을 하루 앞두고 거래가 위축됐다."
         ],
         "interpretation": [
-          "미국 반도체주 반등과 미·중 무역휴전 연장이 투자심리를 지지했으나, 외국인이 하루 만에 순매도로 돌아서고 반도체 대형주 상승폭이 제한되며 강보합에 머물렀다는 평가 (신한투자증권 김기백, 이투데이).",
-          "성탄절 휴장을 앞두고 거래가 위축된 가운데, 미국 반도체주 반등이 국내 반도체 대형주 외국인 매수로 이어지는지가 관건 (키움증권 최재원, 머니투데이)."
+          "기관 순매수와 미·중 무역휴전 연장 기대가 지수를 받쳤으나, 외국인이 하루 만에 순매도로 돌아서며 5,300선 앞에서 상승 탄력이 제한됐다는 평가 (이경민 대신증권, 뉴시스·이투데이).",
+          "전일 14거래일 만에 순매수했던 외국인이 반도체 대형주를 다시 되팔았고, 12-24 미국장에서도 트럼프의 수출통제법 서명 표명으로 SOX가 -0.90% 하락해 12-28(월) 개장 전 반도체 업종 불확실성이 커졌다는 시각 (연합인포맥스, Reuters)."
         ],
         "source_urls": [
-          "https://www.etoday.co.kr/news/view/2665084",
-          "https://www.mt.co.kr/stock/2026/12/24/2026122410231163671",
-          "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224072606087"
+          "https://www.etoday.co.kr/news/view/2665257",
+          "https://www.newsis.com/view/NISX20261224_0003923363",
+          "https://www.mt.co.kr/stock/2026/12/24/2026122416154987730",
+          "https://www.conderi.com/insights/kospi-5246-chip-act-2026-12-25/",
+          "https://www.bosoop.com/market/2026-12-24/",
+          "https://www.yna.co.kr/view/AKR20261225003600071"
         ]
       }
     },
     "kosdaq": {
       "name": "코스닥 (KOSDAQ)",
       "market": "KRX 코스닥시장",
-      "session_status": "장중 (13:49:50 KST 스냅샷, 미확정)",
-      "value": 735.21,
-      "change": -5.32,
-      "change_pct": -0.72,
+      "session_status": "확정 종가 (2026-12-24 목 · 12-25 휴장)",
+      "value": 737.23,
+      "change": -3.3,
+      "change_pct": -0.45,
       "previous_close": 740.53,
       "previous_close_date": "2026-12-23",
       "day_open": 746.56,
       "day_high": 748.84,
-      "day_low": 734.80,
-      "as_of_kst": "2026-12-24T13:49:50+09:00",
-      "source": "Investing.com 코스닥 기술분석 페이지 실시간 데이터",
-      "source_url": "https://kr.investing.com/indices/kosdaq-technical",
+      "day_low": 734.8,
+      "day_range_note": "시가·고가·저가는 12-24 13:49 KST 장중 스냅샷(Investing.com) 기준이며 종가로 확정된 값이 아니다. 종가 737.23은 확정.",
+      "as_of_kst": "2026-12-24T15:30:00+09:00",
+      "source": "한국거래소 집계 (머니투데이·이투데이·MBC 보도 교차 확인)",
+      "source_url": "https://www.mt.co.kr/stock/2026/12/24/2026122416154987730",
       "cross_check": [
-        {"value": 736.10, "change_pct": -0.60, "as_of_kst": "2026-12-24T13:30:01+09:00", "source": "KOSPIMAP", "url": "https://kospimap.com/kosdaq"}
+        {
+          "value": 737.23,
+          "change_pct": -0.45,
+          "source": "이투데이",
+          "url": "https://www.etoday.co.kr/news/view/2665257"
+        },
+        {
+          "value": 737.23,
+          "change_pct": -0.45,
+          "source": "보숲",
+          "url": "https://www.bosoop.com/market/2026-12-24/"
+        }
       ],
       "previous_session_close": {
         "date": "2026-12-23",
         "close": 740.53,
         "change": -3.74,
-        "change_pct": -0.50
+        "change_pct": -0.5
+      },
+      "extra": {
+        "record_close": 1226.18,
+        "record_date": "2026-04-27",
+        "pct_below_record": -39.88,
+        "record_intraday_high": 1229.42,
+        "ytd_change_pct": -20.34,
+        "ytd_base_close": 925.47,
+        "ytd_base_date": "2025-12-30",
+        "source_url": "https://economybloc.com/article/125514/"
+      },
+      "investor_flows": {
+        "date": "2026-12-24",
+        "unit": "억원 (순매수 + / 순매도 -)",
+        "kosdaq": {
+          "individual": 587,
+          "foreign": 343,
+          "institution": -507,
+          "other_corporate": -423
+        },
+        "source_url": "https://www.bosoop.com/market/2026-12-24/"
       },
       "why_it_moved": {
         "facts": [
-          "장 초반 746.56에 상승 출발해 748.84까지 올랐다가 하락 전환, 오후 1시 49분 현재 735.21(-0.72%).",
-          "개인 순매수, 외국인·기관 순매도 (13:30 기준 개인 +1,074억, 외국인 -225억, 기관 -419억).",
-          "시총 상위 알테오젠 -1.39%, 에코프로 -1.85% 등 바이오·2차전지 약세, 레인보우로보틱스 +1.14%, 로보티즈 +1.15% 등 로봇주는 강세."
+          "코스닥은 장 초반 상승 출발(시가 746.56, 장중 748.84)했다가 하락 전환해 3.30포인트(0.45%) 내린 737.23에 마감했다.",
+          "수급: 개인 +587억원, 외국인 +343억원 순매수, 기관 -507억원 순매도, 기타법인 -423억원.",
+          "12-24 신규 상장한 제논이 첫날 185.62% 급등했다.",
+          "간밤 미국 반도체주 강세가 코스피 대형주에 집중되면서 코스닥은 수급 부재·차익 실현으로 하락 전환했다."
         ],
         "interpretation": [
           "미국 반도체 강세가 코스피 대형주에 집중되며 코스닥은 차익 실현과 수급 부재로 하락 전환했다는 시장 설명 (이투데이)."
         ],
         "source_urls": [
-          "https://www.etoday.co.kr/news/view/2665084",
-          "https://kospimap.com/kosdaq"
+          "https://www.etoday.co.kr/news/view/2665257",
+          "https://www.bosoop.com/market/2026-12-24/",
+          "https://www.mt.co.kr/stock/2026/12/24/2026122416154987730"
         ]
       }
     },
     "sp500": {
       "name": "S&P 500",
       "market": "US (NYSE/Nasdaq)",
-      "session_status": "확정 종가 (2026-12-23 수)",
-      "value": 7378.44,
-      "change": 60.37,
-      "change_pct": 0.82,
-      "previous_close": 7318.07,
-      "as_of_kst": "2026-12-24T06:00:00+09:00 (2026-12-23 16:00 ET)",
-      "source": "CNBC / MarketWatch (Yahoo Finance 종가 데이터 인용)",
-      "source_url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
+      "session_status": "확정 종가 (2026-12-24 목 13:00 ET 조기 폐장 · 12-25 휴장)",
+      "value": 7430.93,
+      "change": 52.49,
+      "change_pct": 0.71,
+      "previous_close": 7378.44,
+      "day_open": 7396.35,
+      "day_high": 7436.59,
+      "day_low": 7393.87,
+      "as_of_kst": "2026-12-25T03:00:00+09:00 (2026-12-24 13:00 ET)",
+      "source": "CNBC / MarketWatch / AP",
+      "source_url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
+      "cross_check": [
+        {
+          "value": 7430.93,
+          "change_pct": 0.71,
+          "source": "AP",
+          "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-dcbd87ad2f33878336d558458af1d023"
+        },
+        {
+          "value": 7430.93,
+          "change_pct": 0.71,
+          "source": "MarketWatch",
+          "url": "https://www.marketwatch.com/story/u-s-stocks-climb-as-santa-rally-window-opens-03c0ecef"
+        }
+      ],
       "extra": {
         "record_close": 7818.93,
         "record_date": "2026-10-06",
-        "pct_below_record": -5.63,
+        "pct_below_record": -4.96,
         "52week_high": 7844.52,
         "52week_low": 6316.91,
-        "source_url": "https://portfolio-terminal.com/markets/stock-market-close/december-23-2026"
+        "weekly_change_pct": 1.78,
+        "six_session_gain_pct": 6.6,
+        "vix": 14.82,
+        "vix_change_pct": -5.48,
+        "russell_2000": 2701.4,
+        "russell_2000_change_pct": 0.47,
+        "ytd_change_pct": 8.6,
+        "source_url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-dcbd87ad2f33878336d558458af1d023"
       },
       "why_it_moved": {
         "facts": [
-          "12-23 S&P 500 +0.82%, 다우 +0.65%(50,106.46), 나스닥 종합 +1.14%(25,028.96).",
-          "엔비디아 +4.36%, 브로드컴 +2.75%, AMD +2.52%, 인텔 +1.99%, 앤트로픽 +10.92%.",
-          "미·중 무역휴전 6개월 연장 합의, 트럼프의 대중 반도체 수출통제 법안 서명 보류.",
-          "11월 근원 PCE +3.4% y/y(예상 3.3%, 2023년 이후 최고), 헤드라인 PCE +3.8%, 3분기 GDP 확정치 +4.3% 연율.",
-          "10년물 미 국채금리 5%대, CME FedWatch 1월 25bp 인상 확률 85%."
+          "12-24 S&P 500 +0.71%(+52.49) 7,430.93, 다우 +0.86%(+432.69) 50,539.15, 나스닥 종합 +0.63%(+158.19) 25,187.15, 러셀2000 +0.47% 2,701.40. 13:00 ET 조기 폐장.",
+          "S&P 500 11개 업종이 모두 상승. 커뮤니케이션서비스 +1.2%로 주도(메타·알파벳 강세). 마이크로소프트 +1.40%, 알파벳 +1.21%, 애플 +0.95%, 엔비디아 +0.72%(장중 +2% 근접).",
+          "앤트로픽 +2.71% 사상 최고 종가. 사이버보안주(팔로알토 네트웍스 +0.87%, 포티넷 +1.41%)는 신고가.",
+          "미·중이 12-23 밤 '부산 합의' 무역 휴전을 2027-07-10까지 6개월 연장하기로 합의했다.",
+          "12-24 장 막판 트럼프 대통령이 NBC 인터뷰에서 대중 반도체 수출통제 현대화법에 거부권을 쓰지 않고 서명하겠다고 밝혔다. 중국 외교부는 '단호한 대응 조치' 경고.",
+          "반도체주는 이날 랠리에서 소외: SOX -0.90%, 마이크론 -1.41%, AMD -1.34%, ASML ADR -1.50%, TSMC ADR -0.50%, 마벨 -2.4%.",
+          "VIX 14.82(-5.48%), 장중 2개월여 만의 최저 수준. 뉴욕 증시 거래량 104.2억주(20거래일 평균 186억주).",
+          "12-24는 연말 '산타 랠리' 기간(마지막 5거래일 + 이듬해 첫 2거래일) 첫 거래일. S&P 500은 최근 6거래일간 +6.6%로 이 기간 사상 최대 상승.",
+          "이날 미국 경제지표·연준 당국자 발언은 없었다. 주간: S&P +1.78%, 나스닥 +1.2%, 다우 +1.95%."
         ],
         "interpretation": [
-          "연준 긴축·물가 부담은 있으나 AI·반도체 낙폭 과대 인식과 미·중 긴장 완화로 위험선호가 회복됐다는 평가 (CNBC, MarketWatch).",
-          "전일(12-22) 반도체 수출통제 법안 통과와 엔비디아 신용등급 강등으로 SOX가 4.57% 급락한 뒤의 반발 매수 성격."
+          "미·중 무역휴전 연장과 빅테크 강세로 산타 랠리 첫날 3대 지수가 이틀 연속 상승했으나, 트럼프의 반도체 수출통제법 서명 표명으로 반도체주는 랠리에서 소외됐다는 평가 (연합인포맥스, Reuters, CNBC).",
+          "연준 긴축·고금리(10년물 5.04%) 부담은 남아 있으나 연말 계절성이 우세하다는 시각 (MarketWatch, CNBC)."
         ],
         "source_urls": [
-          "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
-          "https://www.marketwatch.com/story/u-s-stocks-rise-as-ai-optimism-returns-07c67517",
-          "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224072606087"
+          "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
+          "https://www.marketwatch.com/story/u-s-stocks-climb-as-santa-rally-window-opens-03c0ecef",
+          "https://www.investing.com/news/stock-market-news/us-stock-futures-edge-higher-as-uschina-trade-truce-lifts-sentiment-5103746",
+          "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225062534520"
         ]
       }
     },
     "nasdaq_composite": {
       "name": "나스닥 종합 (NASDAQ Composite)",
       "market": "US (Nasdaq)",
-      "session_status": "확정 종가 (2026-12-23 수)",
-      "value": 25028.96,
-      "change": 282.98,
-      "change_pct": 1.14,
-      "previous_close": 24746.00,
-      "as_of_kst": "2026-12-24T06:00:00+09:00 (2026-12-23 16:00 ET)",
-      "source": "CNBC",
-      "source_url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
+      "session_status": "확정 종가 (2026-12-24 목 13:00 ET 조기 폐장 · 12-25 휴장)",
+      "value": 25187.15,
+      "change": 158.19,
+      "change_pct": 0.63,
+      "previous_close": 25028.96,
+      "day_high": 25258.41,
+      "day_low": 25108.72,
+      "as_of_kst": "2026-12-25T03:00:00+09:00 (2026-12-24 13:00 ET)",
+      "source": "CNBC / MarketWatch",
+      "source_url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
       "extra": {
-        "nasdaq_100": 27865.04,
-        "nasdaq_100_change_pct": 1.22,
-        "nasdaq_100_source_url": "https://morningstar.in/webcontrols/indexreturns/indexreturncomponentdata.aspx?id=us&period=D1"
+        "nasdaq_100": 28003.51,
+        "nasdaq_100_change_pct": 0.5,
+        "record_close": 27599.79,
+        "record_date": "2026-10-06",
+        "pct_below_record": -8.74,
+        "52week_high": 27722.75,
+        "52week_low": 20690.25,
+        "weekly_change_pct": 1.2,
+        "source_url": "https://www.statmuse.com/money/ask/what-is-the-highest-closing-price-for-the-nasdaq",
+        "nasdaq_100_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX"
       },
-      "why_it_moved": "S&P 500과 동일: 반도체·AI 대형주 반등, 미·중 무역휴전 연장, 트럼프의 대중 반도체 수출통제 법안 서명 보류. (기사 근거: CNBC, MarketWatch)"
+      "why_it_moved": "S&P 500과 동일: 미·중 무역휴전 6개월 연장과 빅테크(마이크로소프트·알파벳·애플) 강세, 앤트로픽 +2.71% 사상 최고 종가. 다만 트럼프의 대중 반도체 수출통제법 서명 표명으로 반도체주가 약세(SOX -0.90%)여서 상승폭이 제한됐다. (CNBC, MarketWatch)"
     },
     "sox": {
       "name": "필라델피아 반도체지수 (PHLX Semiconductor, SOX)",
       "market": "US (Nasdaq)",
-      "session_status": "확정 종가 (2026-12-23 수)",
-      "value": 9831.26,
-      "change": 168.63,
-      "change_pct": 1.75,
-      "previous_close": 9662.64,
-      "day_open": 9559.72,
-      "day_high": 9857.63,
-      "day_low": 9499.32,
-      "as_of_kst": "2026-12-24T06:00:00+09:00 (2026-12-23 16:00 ET)",
-      "source": "Nasdaq Indexes 공식 (indexes.nasdaqomx.com) / Yahoo Finance",
-      "source_url": "https://indexes.nasdaqomx.com/Index/ExportHistory/SOX?endDate=2026-12-23T00%3A00%3A00.000&startDate=2025-12-23T00%3A00%3A00.000&timeOfDay=EOD",
+      "session_status": "확정 종가 (2026-12-24 목 13:00 ET 조기 폐장 · 12-25 휴장)",
+      "value": 9743.25,
+      "change": -88.01,
+      "change_pct": -0.9,
+      "previous_close": 9831.27,
+      "day_open": 9789.19,
+      "day_high": 9875.96,
+      "day_low": 9678.94,
+      "as_of_kst": "2026-12-25T03:00:00+09:00 (2026-12-24 13:00 ET)",
+      "source": "Nasdaq Indexes / Yahoo Finance / CNBC",
+      "source_url": "https://www.cnbc.com/quotes/.SOX",
       "cross_check": [
-        {"value": 9831.27, "as_of_et": "2026-12-23 16:00 EST", "source": "MSN Money", "url": "https://www.msn.com/en-us/money/indexdetails/sox-us-index/fi-a3k6mw"}
+        {
+          "value": 9743.25,
+          "change_pct": -0.9,
+          "source": "연합인포맥스 뉴욕마켓워치",
+          "url": "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225062534520"
+        }
       ],
+      "extra": {
+        "record_high": 14655.29,
+        "record_date": "2026-06-22",
+        "pct_below_record": -33.52,
+        "52week_low": 7082.65,
+        "weekly_change_pct": -4.4
+      },
       "previous_session": {
-        "date": "2026-12-22",
-        "close": 9662.64,
+        "date": "2026-12-23",
+        "close": 9831.27,
+        "change_pct": 1.75,
         "change": -462.98,
-        "change_pct": -4.57,
         "reason": "미 의회의 대중국 반도체 수출통제 강화 법안 통과, 엔비디아 신용등급 강등"
       },
       "why_it_moved": {
         "facts": [
-          "12-22 -4.57% 급락했던 SOX가 12-23 +1.75% 반등.",
-          "엔비디아 +4.36%, 브로드컴 +2.75%, AMD +2.52%, 인텔 +1.99%.",
-          "트럼프 대통령의 대중 반도체 수출통제 법안 거부권 가능성, 스페이스X의 엔비디아 칩 대규모 구매 보도, 미·중 무역휴전 6개월 연장."
+          "12-24 SOX -0.90%(-88.01) 9,743.25. 장중 9,875.96까지 올랐다가 하락 전환.",
+          "12-24 장 막판 트럼프 대통령이 NBC 인터뷰에서 대중 반도체 수출통제 현대화법(Export Controls Modernization Act)에 거부권을 쓰지 않고 서명하겠다고 밝혔다. 중국 외교부·주미 중국 대사관은 '단호한 대응 조치'를 경고했다.",
+          "마이크론 -1.41%, AMD -1.34%, ASML ADR -1.50%, TSMC ADR -0.50%, 마벨 -2.4%. 엔비디아는 장중 2% 가까이 올랐다가 +0.72%로 마감.",
+          "SOX는 이번 주 -4.4%. 12-22 -4.57% 급락 → 12-23 +1.75% 반등분을 12-24 대부분 반납."
         ],
         "interpretation": [
-          "반도체 수출규제 불확실성은 완전히 해소되지 않았다는 진단(상·하원 만장일치 통과, 중국의 희토류 수출 금지 검토 보도) — 키움증권 최재원 (이데일리)."
+          "미·중 무역휴전 연장에도 대중 반도체 수출 규제 불확실성이 되살아나 반도체주만 랠리에서 제외됐다는 평가 (Reuters, 연합인포맥스).",
+          "수출통제 현대화법은 동맹국에도 미국과 동일한 수준의 반도체 제조장비 수출 규제를 요구하는 '매치법'(MATCH Act) 내용을 담고 있어, 한국 기업에도 적용될 수 있다는 우려가 제기된다 (연합인포맥스)."
         ],
         "source_urls": [
-          "https://indexes.nasdaqomx.com/Index/ExportHistory/SOX?endDate=2026-12-23T00%3A00%3A00.000&startDate=2025-12-23T00%3A00%3A00.000&timeOfDay=EOD",
-          "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02568246645681800"
+          "https://www.cnbc.com/quotes/.SOX",
+          "https://www.investing.com/news/stock-market-news/us-stock-futures-edge-higher-as-uschina-trade-truce-lifts-sentiment-5103746",
+          "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225062534520",
+          "https://www.yna.co.kr/view/AKR20261225003600071"
         ]
       }
     },
     "dow_jones": {
       "name": "다우존스 산업평균 (참고)",
-      "value": 50106.46,
-      "change": 325.23,
-      "change_pct": 0.65,
-      "previous_close": 49781.20,
-      "as_of_kst": "2026-12-24T06:00:00+09:00 (2026-12-23 16:00 ET)",
-      "source": "CNBC",
-      "source_url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html"
+      "value": 50539.15,
+      "change": 432.69,
+      "change_pct": 0.86,
+      "previous_close": 50106.46,
+      "day_high": 50554.51,
+      "day_low": 50223.47,
+      "as_of_kst": "2026-12-25T03:00:00+09:00 (2026-12-24 13:00 ET)",
+      "source": "CNBC / MarketWatch",
+      "source_url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
+      "extra": {
+        "52week_high": 54744.33,
+        "52week_low": 45057.28,
+        "pct_below_52w_high": -7.68,
+        "weekly_change_pct": 1.95
+      }
     }
   },
   "gold": {
     "international_spot_xauusd": {
-      "price_usd_per_oz": 3638.74,
-      "change_usd": 32.47,
-      "change_pct": 0.90,
-      "previous_close_usd": 3606.27,
-      "as_of_kst": "2026-12-24T13:48:00+09:00 (04:48 UTC)",
-      "source": "exa.ai Gold minute price (XAU/USD)",
-      "source_url": "https://exa.ai/library/markets/commodity/gold",
-      "per_gram_usd": 116.99,
+      "price_usd_per_oz": 3636.89,
+      "change_usd": 11.73,
+      "change_pct": 0.44,
+      "previous_close_usd": 3625.16,
+      "as_of_kst": "2026-12-25T07:09:00+09:00 (2026-12-24 뉴욕 마감) · 라이브 07:54 KST $3,636.99",
+      "source": "코리안투데이 (MetalCharts 뉴욕 종가 인용) / gold-api.com 라이브",
+      "source_url": "https://www.thekorean.today/63988",
+      "per_gram_usd": 116.93,
+      "ath_usd_per_oz": 5594.82,
+      "ath_date": "2026-01 (사상 최고)",
+      "pct_below_ath": -35.0,
       "cross_check": [
-        {"price_usd_per_oz": 3638.34, "change_pct": 0.53, "previous_close_usd": 3619.13, "as_of_kst": "2026-12-24T13:37:00+09:00 (04:37 UTC)", "source": "Gold- PriceX", "url": "https://gold-pricex.com/gold-price.html"},
-        {"price_usd_per_oz": 3638.33, "change_pct_24h": 0.35, "as_of": "2026-12-24 05:47 CET(유럽장 마감)", "source": "GoldBroker", "url": "https://goldbroker.com/charts/gold-price/usd"}
+        {
+          "price_usd_per_oz": 3636.99,
+          "as_of_kst": "2026-12-25T07:54:00+09:00 (22:54 UTC)",
+          "source": "gold-api.com XAU 실시간",
+          "url": "https://api.gold-api.com/price/XAU"
+        },
+        {
+          "price_usd_per_oz": 3638.74,
+          "change_pct": 0.4,
+          "as_of": "2026-12-24 12:16 SGT",
+          "source": "Bloomberg (The Star 인용)",
+          "url": "https://www.thestar.com.my/business/business-news/2026/12/25/gold-fluctuates-as-traders-weigh-fed-rate-outlook"
+        },
+        {
+          "price_usd_per_oz": 3639.41,
+          "change_pct": 0.4,
+          "as_of_kst": "2026-12-25T06:37:00+09:00",
+          "source": "머니터링",
+          "url": "https://www.moneytoring.ai/mv/2712129"
+        }
       ],
-      "note": "거래소·피드별 전일 종가 기준이 달라 변동률이 +0.35%~+0.90%로 다르게 표시된다. 가격 수준은 3,638달러대로 일치."
+      "note": "기사 표기 변동률은 +0.44%(전일 기준가 3,625.16달러). 같은 표의 전일가로 계산하면 +0.32%로 기사별 기준 차이가 있다. 가격 수준은 3,636~3,639달러대로 일치."
     },
     "comex_futures": {
-      "contract": "COMEX 금 2027년 2월물",
-      "settle_usd_per_oz": 3618.60,
-      "change_usd": 11.30,
-      "change_pct": 0.31,
-      "as_of_kst": "2026-12-24T07:47:00+09:00 기사 기준 (2026-12-23 ET 정산)",
-      "source": "이투데이",
-      "source_url": "https://www.etoday.co.kr/news/view/2664866",
-      "note": "4거래일 만에 반등."
+      "contract": "COMEX 금 2027년 2월물 (GCG7)",
+      "settle_usd_per_oz": 3651.42,
+      "change_usd": 32.82,
+      "change_pct": 0.91,
+      "day_high_usd": 3677.55,
+      "day_low_usd": 3621.4,
+      "as_of_kst": "2026-12-25T07:32:00+09:00 (2026-12-24 13:00 ET 조기 마감)",
+      "source": "フィスコ (財経新聞 게재)",
+      "source_url": "https://www.zaikei.co.jp/article/20261225/884315.html",
+      "cross_check": [
+        {
+          "settle_usd_per_oz": 3643.1,
+          "change_pct": 0.68,
+          "as_of": "2026-12-24 12:56 ET (장중)",
+          "source": "연합인포맥스",
+          "url": "https://ksureapi.einfomax.co.kr/datafeed/ksure/fxview?id=20261225030816867"
+        },
+        {
+          "settle_usd_per_oz": 3646.7,
+          "change_pct": 0.78,
+          "day_high_usd": 3677.6,
+          "day_low_usd": 3621.4,
+          "as_of": "2026-12-24 13:44 ET 마지막 체결",
+          "source": "Yahoo Finance GC=F",
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF"
+        }
+      ],
+      "note": "결제 정산가 3,651.42달러(フィスコ). Yahoo 마지막 체결 3,646.70달러와 소폭 차이. 이틀 연속 상승."
     },
     "domestic_krx": {
       "product": "KRX 금시장 금현물 99.99% 1g",
-      "price_krw_per_g": 157040,
-      "as_of_kst": "2026-12-24T13:29:00+09:00",
-      "source": "meltvalue.com (KRX 금시장 고시 인용)",
-      "source_url": "https://meltvalue.com/kr/geum-sise",
+      "price_krw_per_g": 157540,
+      "change_krw": 1790,
+      "change_pct": 1.15,
+      "previous_close_krw": 155750,
+      "day_open_krw": 156610,
+      "day_high_krw": 157540,
+      "day_low_krw": 155910,
+      "volume_g": 138572,
+      "trading_value_krw": 21664109730,
+      "as_of_kst": "2026-12-24T15:30:00+09:00 (12-25 휴장으로 최신 확정 종가)",
+      "source": "한국거래소(KRX) 집계 (투어코리아·캐시피드 보도)",
+      "source_url": "https://www.cashfeed.co.kr/posts/16602669",
       "cross_check": [
-        {"price_krw_per_g": 156830, "as_of": "2026-12-24", "source": "pflowmoney.com", "url": "https://pflowmoney.com/gold/gram"}
-      ]
+        {
+          "price_krw_per_g": 157540,
+          "as_of": "2026-12-24",
+          "source": "짚뉴스",
+          "url": "https://zipnews.kr/gold-price-today/"
+        }
+      ],
+      "extra": {
+        "year_high_krw_per_g": 269810,
+        "year_high_date": "2026-01-29",
+        "pct_below_year_high": -41.61,
+        "year_low_krw_per_g": 152200,
+        "year_low_date": "2026-11-25",
+        "pct_above_year_low": 3.51,
+        "per_don_equiv_krw": 590775
+      },
+      "note": "12-25 KRX 금시장은 성탄절로 휴장, 새 기준가 없음. 12-24 거래량 138,572g은 전일(105,040g)보다 증가."
     },
     "domestic_reference": {
-      "international_converted_krw_per_g": 156298,
-      "international_converted_krw_per_don_3_75g": 586118,
-      "retail_24k_per_don_buy": 677000,
-      "retail_24k_per_don_sell": 615000,
-      "retail_source": "금시세닷컴 2026-12-24 고시 (meltvalue 인용)",
+      "international_converted_krw_per_g": 156474,
+      "international_converted_krw_per_don_3_75g": 586778,
+      "exchange_rate_used_krw_per_usd": 1338.2,
+      "exchange_rate_date": "2026-12-24 한국수출입은행 매매기준율",
+      "retail_24k_per_don_buy": 684000,
+      "retail_24k_per_don_sell": 617000,
+      "retail_source": "금시세닷컴 2026-12-25 고시 (meltvalue 인용)",
       "retail_source_url": "https://meltvalue.com/kr/geum-sise",
-      "retail_avg_9dealers_per_g_sell": 161496,
-      "retail_avg_9dealers_per_don_sell": 605611,
-      "retail_avg_source": "시세보다 (9개 고시처 평균, 2026-12-24 11:30 KST)",
-      "retail_avg_source_url": "https://siseboda.com/gold",
-      "note": "국내 소매 고시가에는 부가세 10%·유통마진이 포함되어 국제시세 환산가보다 높다. KRX 금시장은 부가세가 면제되며 실물 인출 시 10% 부과."
+      "retail_standard_exchange_12_24": {
+        "buy_per_don": 685000,
+        "sell_per_don": 609000,
+        "source": "국제표준금거래소 2026-12-24 고시 (meltvalue 인용)"
+      },
+      "note": "국내 소매 고시가에는 부가세 10%·유통마진이 포함되어 국제시세 환산가(1g 156,474원)보다 높다. KRX 금시장은 매매 시 부가세 면제, 실물 인출 시 10% 부과.",
+      "retail_avg_9dealers_per_g_sell": "미확인",
+      "retail_avg_9dealers_per_don_sell": "미확인",
+      "retail_avg_source": "시세보다 9개 고시처 평균 — 12-25 재확인 안 함",
+      "retail_avg_source_url": "https://siseboda.com/gold"
     },
     "why_it_moved": {
       "facts": [
-        "12-23 COMEX 2월물 금은 +0.31% 오른 $3,618.60에 정산, 4거래일 만에 반등.",
-        "트럼프 대통령이 이란에 대한 추가 공격 계획이 없다고 밝히며 국제유가가 3% 이상 급락(WTI -3.62% $81.29, 브렌트 -3.46% $90.65) → 인플레이션 우려 완화.",
-        "11월 근원 PCE +3.4% y/y로 3년 만의 최고치, CME FedWatch 1월 25bp 인상 확률 85%로 상승.",
-        "달러인덱스 106.3~106.4, 미 10년물 국채금리 5.0%대.",
-        "12-24 아시아장에서 달러가 소폭 약세로 돌아서며 금은 3,600달러 초반까지 밀렸다가 3,638달러대로 반등."
+        "12-24 COMEX 2월물 금은 +32.82달러(+0.91%) 오른 3,651.42달러에 결제, 이틀 연속 상승. 시간외 포함 하루 범위 3,621.40~3,677.55달러.",
+        "현물 XAU/USD는 3,636.89달러(+0.44%, 12-24 뉴욕 마감). 12-25 07:54 KST 라이브 3,636.99달러.",
+        "WTI 2월물 80.93달러(-0.44%, 12-16 이후 최저), 브렌트 90.80달러(+0.17%). 트럼프 대통령이 이란에 대한 즉각 공격 계획이 없다고 밝힌 뒤 지정학 프리미엄이 완화됐다.",
+        "달러인덱스 106.114(-0.22%), 미 10년물 5.03%(+0.2bp), 2년물 4.855%(-1bp). CME FedWatch 1월 25bp 인상 확률 85.0%.",
+        "KRX 금 1g 157,540원(+1.15%). 연고점 269,810원(1-29) 대비 -41.61%, 연중 최저 152,200원(11-25) 대비 +3.51%.",
+        "KRX 금시장 개인 순매수: 12월 1,180억원(11월 865억원 대비 +36.4%), 12-08 이후 13거래일 연속 순매수. 올해 누적 1조 8,543억원. 금 현물 ETF 2종(ACE KRX금현물·TIGER KRX금현물) 올해 개인 순매수 4,347억원.",
+        "세계금협회 Gold Outlook 2027(12-10): 현 거시경제 전망이 유지되면 금값은 현 수준 ±5% 범위. 금리·달러 약세 시 10~20% 상승 시나리오.",
+        "블룸버그: 금은 2013년 이후 최악의 연간 성과를 향하는 중. 12-25 KRX·LBMA 휴장."
       ],
       "interpretation": [
-        "유가 급락에 따른 물가 부담 완화가 금에 긍정적이었으나, 예상보다 높은 물가지표와 연준 추가 금리 인상 가능성이 이자를 지급하지 않는 금의 매력을 떨어뜨려 상승폭이 제한됐다는 평가 (이투데이).",
-        "금은 2026년 1월 사상 최고 $5,594.82/oz 대비 36% 이상 하락, 최근 4주 최저 부근. ANZ는 2027년 말 $4,800 가능성을 제시 (VietnamPlus, Reuters 인용)."
+        "유가 하락과 달러 약세로 반등했지만, 근원 PCE 3.4%·연준 추가 긴축 전망·5%대 국채금리가 상승 여력을 제한한다는 평가 (캐피털이코노믹스 하마드 후세인, OCBC 크리스토퍼 웡).",
+        "삼성증권 박주란: 1월 인상 확률 87%·내년 하반기까지 두 차례 인상이 이미 선반영돼 추가 낙폭은 제한적, 달러 약세 전환 시 분할 매수 접근이 유효.",
+        "ANZ는 2027년 말 4,800달러 가능성을 제시 (VietnamPlus, Reuters 인용 · 이전 회차 확인)."
       ],
       "source_urls": [
-        "https://www.etoday.co.kr/news/view/2664866",
-        "https://www.samsunggold.co.kr/bbs/board.php?bo_table=daily_news&wr_id=88",
-        "https://www.vietnamplus.vn/gia-vang-the-gioi-nhich-tang-nhung-van-gan-day-4-tuan-do-suc-ep-tu-fed-post1156476.vnp"
+        "https://www.thekorean.today/63988",
+        "https://www.zaikei.co.jp/article/20261225/884315.html",
+        "https://ksureapi.einfomax.co.kr/datafeed/ksure/fxview?id=20261225030816867",
+        "https://www.thestar.com.my/business/business-news/2026/12/25/gold-fluctuates-as-traders-weigh-fed-rate-outlook",
+        "https://www.fnnews.com/news/202612241813053546",
+        "https://www.cashfeed.co.kr/posts/16602669",
+        "https://zipnews.kr/gold-price-today/",
+        "https://meltvalue.com/kr/geum-sise",
+        "https://www.jejutwn.com/news/article.html?no=465903"
       ]
     }
   },
   "bitcoin": {
     "btc_usd": {
-      "price_usd": 47121,
-      "change_pct_24h": -0.12,
-      "day_low_usd": 46073,
-      "day_high_usd": 47444,
-      "as_of_kst": "2026-12-24T13:48:00+09:00 (04:48 UTC)",
-      "source": "Corgano (Coinbase/Kraken/CoinGecko 기반)",
-      "source_url": "https://bitcoinprice.corgano.com/",
+      "price_usd": 49188.77,
+      "change_pct_24h": 4.65,
+      "day_low_usd": 46905.84,
+      "day_high_usd": 49964.84,
+      "day_high_note": "12-25 01:00 KST 1시간봉 고가 $49,964.84 (오름·바이낸스). Yahoo 12-24 UTC 일봉 고가는 $49,840.77.",
+      "as_of_kst": "2026-12-25T07:54:00+09:00 (2026-12-24 22:54 UTC)",
+      "source": "Yahoo Finance BTC-USD",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD",
       "cross_check": [
-        {"price_usd": 47164.70, "change_pct_24h": 0.22, "as_of_kst": "2026-12-24T13:25:00+09:00", "source": "CoinMarketCap", "url": "https://coinmarketcap.com/ko/converter/bitcoin/krw/"},
-        {"price_usd": 47215, "change_pct_24h": -0.22, "as_of_kst": "2026-12-24T13:41:00+09:00", "source": "코인대장 (바이낸스 USDT)", "url": "https://www.coincap.co.kr/why/bitcoin-today"},
-        {"price_usd": 47002.85, "change_pct_24h": -2.02, "as_of_kst": "2026-12-24T09:00:00+09:00", "source": "코인베이스 (세계일보 인용)", "url": "https://m.segyebiz.com/newsView/20261224504035"}
+        {
+          "price_usd": 49124,
+          "change_pct_24h": 4.68,
+          "as_of_kst": "2026-12-25T07:54:00+09:00",
+          "source": "CoinGecko",
+          "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,krw"
+        },
+        {
+          "price_usd": 48911.84,
+          "change_pct_24h": 4.06,
+          "as_of_kst": "2026-12-25T07:43:00+09:00",
+          "source": "Yahoo Finance (10분 전 스냅샷)",
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD"
+        },
+        {
+          "price_usd": 48922.8,
+          "change_pct_24h": 3.88,
+          "as_of_kst": "2026-12-25T07:44:00+09:00",
+          "source": "오름 (바이낸스)",
+          "url": "https://oreum.media/charts/btc?currency=USD&tf=1h"
+        }
       ],
-      "note": "24시간 전 대비 등락률이 매체·거래소별로 -2.0%~+0.2%로 다르게 표시된다(24시간 기준 시점 차이). 가격은 4만6,000~4만7,500달러 범위."
+      "note": "12-24 UTC 일봉 종가 $48,911.84(+4.06%). 12-25 01시경 고가 $49,964.84로 $50,000에 35달러 못 미친 뒤 후퇴했고, 07:54 KST $49,189로 다시 반등 중."
     },
     "btc_krw": {
-      "domestic_exchange_upbit": 63766000,
-      "domestic_exchange_bithumb": 63710000,
-      "domestic_change_pct_24h_upbit": -0.35,
-      "global_converted_krw": 63056356,
-      "kimchi_premium_pct": 1.34,
-      "as_of_kst": "2026-12-24T13:48:00+09:00",
-      "source": "CoinGaja (Coinbase·Upbit 공개 API, 환율 1,335.38원)",
-      "source_url": "https://coingaja.com/en/country/usa",
+      "domestic_exchange_upbit": 66134000,
+      "domestic_exchange_bithumb": 66224000,
+      "domestic_change_pct_24h_upbit": 4.0,
+      "domestic_open_upbit": 63574000,
+      "domestic_high_upbit": 67200000,
+      "domestic_low_upbit": 63400000,
+      "domestic_prev_close_upbit": 63589000,
+      "global_converted_krw": 65619019,
+      "kimchi_premium_pct": 0.83,
+      "kimchi_calc_pct_0754": 0.78,
+      "as_of_kst": "2026-12-25T07:54:00+09:00",
+      "source": "업비트·빗썸 공개 API + 코수니 김치프리미엄(07:44 기준)",
+      "source_url": "https://coin.kosuni.com/kimchi-premium",
       "cross_check": [
-        {"upbit": 63766000, "bithumb": 63710000, "global_converted": 63021292, "kimchi_premium_pct": 1.07, "as_of_kst": "2026-12-24T13:47:29+09:00", "source": "KIMPWATDA", "url": "https://kimpwatda.com/en/convert/btc"},
-        {"upbit": 63574000, "change_pct_24h": -1.84, "as_of_kst": "2026-12-24T09:00:00+09:00", "source": "세계일보 (업비트)", "url": "https://m.segyebiz.com/newsView/20261224504035"}
-      ]
+        {
+          "upbit": 65857000,
+          "bithumb": 65903000,
+          "kimchi_premium_pct": 0.89,
+          "as_of_kst": "2026-12-25T07:44:00+09:00",
+          "source": "김프(kimp.co.kr)",
+          "url": "https://kimp.co.kr/crypto/BTC-KRW"
+        },
+        {
+          "upbit": 65880000,
+          "kimchi_premium_pct": 0.8,
+          "as_of_kst": "2026-12-25T07:44:00+09:00",
+          "source": "토큰토픽스",
+          "url": "https://tokentopics.com/kimchi/BTC"
+        },
+        {
+          "upbit": 65857000,
+          "change_pct_24h": 3.57,
+          "as_of_kst": "2026-12-25T07:44:00+09:00",
+          "source": "업비트 API (직접 조회)",
+          "url": "https://api.upbit.com/v1/ticker?markets=KRW-BTC"
+        }
+      ],
+      "note": "07:44 KST 업비트 65,857,000원(+3.57%) → 07:54 KST 66,134,000원(+4.00%)으로 10분 새 +0.4%. 업비트 24시간 거래대금 1,597억원. 김치 프리미엄은 해외 비교 기준(바이낸스 USDT·코인베이스)에 따라 +0.78~0.89%."
     },
     "reference_stats": {
-      "ytd_change_pct": -46,
-      "52week_low_krw": 56900353,
-      "52week_high_krw": 142777870,
+      "ytd_change_pct": -44.11,
+      "ytd_base_close_usd": 87508.83,
+      "ytd_base_date": "2025-12-31",
+      "52week_low_krw": 56950000,
+      "52week_low_krw_date": "2026-12-05",
+      "52week_high_krw": 143050000,
+      "52week_high_krw_date": "2026-01-14",
+      "52week_low_usd": 40863.93,
+      "52week_high_usd": 97860.6,
       "ath_usd": 126080,
-      "pct_below_ath": -62.59,
-      "fear_greed_index": 3,
+      "pct_below_ath": -61.21,
+      "fear_greed_index": 13,
       "fear_greed_label": "극단적 공포",
+      "fear_greed_previous": 10,
+      "fear_greed_date": "2026-12-24",
       "source_urls": [
-        "https://bitcoinprice.corgano.com/south-korea",
-        "https://ballpure.com/crypto/ko/news/coin-brief-bitcoin",
-        "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02833926645681800"
+        "https://api.alternative.me/fng/?limit=2",
+        "https://kimp.co.kr/crypto/BTC-KRW",
+        "https://api.upbit.com/v1/ticker?markets=KRW-BTC",
+        "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?range=1y&interval=1d"
+      ]
+    },
+    "deribit_options_expiry": {
+      "expiry_kst": "2026-12-25T17:00:00+09:00 (08:00 UTC)",
+      "status": "만기 전 — 수집 시점(07:55 KST) 기준 약 9시간 전. 결과 미확인",
+      "contracts_btc": 195216,
+      "notional_usd_bn": 9.29,
+      "calls_btc": 123131,
+      "puts_btc": 72085,
+      "put_call_ratio": 0.59,
+      "share_of_deribit_btc_oi_pct": 39.6,
+      "max_pain_usd": 60000,
+      "calls_otm_pct": 96.7,
+      "put_concentration": "행사가 $40,000(7,157 BTC)·$35,000(7,027 BTC)에 풋 집중. 두 행사가 명목가치 합산 약 6.65억달러 (블룸버그). 그 밖 $50,000(4,696 BTC), $20,000(4,607 BTC), $44,000(4,480 BTC), $45,000(4,078 BTC).",
+      "iv_note": "Volmex 비트코인 내재변동성지수(BVIV) 약 72 (12월 초 145 → 하락)",
+      "btc_spot_ref_usd_at_calc": 47581.26,
+      "source": "SatsIntel (Deribit 공개 API 집계, 12-24 06:50 UTC) / 블룸버그·코인데스크·블록미디어",
+      "source_urls": [
+        "https://www.satsintel.io/en/news/deribit-annual-bitcoin-options-expiry-9290m-etf-inflows-december-24-2026",
+        "https://www.coindesk.com/ko/markets/2026/12/23/bitcoin-traders-cling-to-hedges-down-to-usd35-000-as-usd10-6-billion-expiry-nears",
+        "https://newsroom.stockplus.com/news/16709404",
+        "https://blockchainseoul.kr/article/38904"
+      ],
+      "note": "규모 추정치는 매체별로 90억~95억달러(데리비트 BTC·ETH 합산은 약 106억달러). 데리비트 BTC 옵션 195,216 BTC(명목 92.9억달러, 데리비트 BTC 옵션 미결제의 39.6%)가 가장 구체적인 공개 API 집계치."
+    },
+    "spot_etf_flows": {
+      "latest_date": "2026-12-23",
+      "net_flow_usd_m": 19.8,
+      "detail": "IBIT(블랙록) +58.7, BTC(그레이스케일 미니) +5.2, FBTC +5.1, BITB +3.3 / GBTC -39.2, TBIT -8.6, BTCO -4.7 (단위 백만달러)",
+      "prior_sessions_usd_m": {
+        "2026-12-21": -216.6,
+        "2026-12-22": -77.3
+      },
+      "week_to_date_usd_m": -274.1,
+      "december_net_outflow_note": "12월 순유출 20억달러 이상",
+      "ytd_net_outflow_note": "2026년 누적 약 78억~80억달러 순유출 — 2024년 1월 상장 이후 첫 연간 순유출 전망",
+      "dec24_status": "미공표 — Farside 12-24 22:45 UTC 기준 12-24 행 공란(0.0으로 표시). 12-24 미국 증시 13:00 ET 조기 폐장, 12-25 휴장으로 다음 공표는 12-28 이후.",
+      "source": "Farside Investors / SatsIntel / Cointelegraph KR",
+      "source_urls": [
+        "https://farside.co.uk/btc/",
+        "https://www.satsintel.io/en/news/deribit-annual-bitcoin-options-expiry-9290m-etf-inflows-december-24-2026",
+        "https://cointelegraph-kr.com/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks"
       ]
     },
     "why_it_moved": {
       "facts": [
-        "11월 근원 PCE +3.4% y/y(3년 최고), 1월 연준 금리 인상 확률 85% → 고금리 장기화 우려.",
-        "미국 비트코인 현물 ETF: 12-21 2억1,660만달러 순유출, 최근 8거래일 중 7거래일 유출. BTC·ETH ETF 30일 순유출 기록 경신 보도.",
-        "12-25 오전 3시(뉴욕시간) 데리비트에서 약 90억~92.6억달러 규모 BTC 옵션 만기 예정(데리비트 BTC 미결제약정의 약 41%). 풋옵션은 4만달러·3만5,000달러에 집중.",
-        "연말 거래량 감소, 공포·탐욕 지수 3(극단적 공포).",
-        "12-23 앤트로픽 암호기술 연구 공개로 4만8,000달러선에 근접했다가 상승분 반납.",
-        "양자컴퓨터·암호 보안 우려 관련 기사 다수(양자내성 전환)."
+        "12-24 UTC BTC/USD는 +4.06% 오른 $48,911.84에 마감. 12-25 01시경 $49,964.84까지 올라 $50,000 직전에서 후퇴했고, 07:54 KST $49,189(+4.65%).",
+        "업비트 66,134,000원(+4.00%, 07:54 KST), 빗썸 66,224,000원. 장중 업비트 고가 67,200,000원·저가 63,400,000원. 김치 프리미엄 +0.78~0.83%.",
+        "공포·탐욕 지수 13(전일 10) '극단적 공포'. 12-24 값.",
+        "미·중 무역휴전 6개월 연장과 달러 약세(DXY 106.11, -0.22%)로 위험선호가 회복됐다.",
+        "12-25 17:00 KST(08:00 UTC) 데리비트 연말·분기 옵션 만기: BTC 옵션 195,216 BTC·명목 약 92.9억달러(데리비트 BTC 옵션 미결제의 39.6%). 콜 123,131 BTC·풋 72,085 BTC(P/C 0.59). 콜의 96.7% 외가격. 맥스 페인 약 $60,000(현물보다 약 26% 위). 풋은 $40,000·$35,000 집중(합산 명목 약 6.65억달러).",
+        "미국 비트코인 현물 ETF(파사이드): 12-23 +1,980만달러 순유입 — 12-21 -2억1,660만·12-22 -7,730만달러 이후 첫 유입. IBIT +5,870만달러, GBTC -3,920만달러. 12-24 수치는 미공표.",
+        "12월 ETF 순유출 20억달러 이상, 2026년 누적 78억~80억달러 순유출로 상장 이후 첫 연간 순유출 전망.",
+        "미국 증시 12-24 13:00 ET 폐장~12-25 휴장으로 비트코인 현물 ETF 정규장 거래가 12-25 03:00~12-28 23:30 KST 약 92시간 30분 공백.",
+        "12-23 앤트로픽 암호 기술 연구 공개 등 양자·암호 보안 관련 기사가 이어지고 있다(전일 확인)."
       ],
       "interpretation": [
-        "기술적 호재보다 미 연준 긴축·유동성 위축이 가격을 지배하고 있다는 분석 (가상자산 애널리스트 윌 클레멘테, 코인게코·데일리안 인용).",
-        "달러 강세가 이어지면 4만1,000달러 재시험 가능성도 제기 (토큰포스트, 코인대장 인용)."
+        "반등이 신규 현물 매수보다 숏 스쿼즈(공매도 청산) 성격에 가깝다는 평가 (버드아이 리서치). 연휴로 유동성이 얇은 가운데 옵션 만기 전후 변동성이 커질 수 있다는 분석 (AMINA 뱅크, QCP캐피털).",
+        "만기 이후 헤지 물량이 해소되면 변동성이 완화될 가능성도 있다는 관측 (블록체인서울).",
+        "커클리: 시장 저점 판단 전에 $50,000 위 회복과 ETF 자금 순유입 지속을 확인하는 것이 중요."
       ],
       "source_urls": [
-        "https://www.ajunews.com/view/20261224075253306",
-        "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02833926645681800",
-        "https://m.segyebiz.com/newsView/20261224504035",
-        "https://www.dailian.co.kr/news/view/1731528"
+        "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD",
+        "https://api.upbit.com/v1/ticker?markets=KRW-BTC",
+        "https://www.tokenpost.kr/news/briefing/460184",
+        "https://www.tokenpost.kr/news/cryptocurrency/460189",
+        "https://newsroom.stockplus.com/news/16709404",
+        "https://cointelegraph-kr.com/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks",
+        "https://www.satsintel.io/en/news/deribit-annual-bitcoin-options-expiry-9290m-etf-inflows-december-24-2026",
+        "https://farside.co.uk/btc/",
+        "https://oreum.media/charts/btc?currency=USD&tf=1h"
       ]
     }
   },
   "fx": {
     "usd_krw": {
-      "value": 1336.00,
-      "change_pct": -0.19,
-      "as_of_kst": "2026-12-24T13:42:00+09:00",
+      "value": 1334.0,
+      "change_pct": -0.34,
+      "change_pct_note": "주식매니저 표기(전일 대비). 12-24 서울장 종가 1,335.40원 대비로는 -1.40원(-0.10%).",
+      "as_of_kst": "2026-12-25T07:52:00+09:00",
       "source": "주식매니저 (Yahoo Finance 시세 기준)",
       "source_url": "https://stock-manager.co.kr/fx/",
       "cross_check": [
-        {"value": 1335.73, "as_of_kst": "2026-12-24T13:44:00+09:00", "source": "exa.ai KRW per USD minute rate", "url": "https://exa.ai/library/markets/crypto/BTC?currency=KRW"},
-        {"value": 1334.50, "as_of_kst": "2026-12-24T09:40:00+09:00", "source": "서울 외환시장 (뉴시스/파이낸셜뉴스)", "url": "https://www.fnnews.com/news/202612241008220478"}
+        {
+          "value": 1334.1,
+          "as_of_kst": "2026-12-25T07:00:00+09:00",
+          "source": "연합인포맥스 (야간거래 마감)",
+          "url": "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225070102503"
+        },
+        {
+          "value": 1332.7,
+          "as_of_kst": "2026-12-25T07:42:00+09:00",
+          "source": "뉴욕 NDF 1개월물 MID (스와프포인트 -1.30원)",
+          "url": "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225074207882"
+        },
+        {
+          "value": 1332.98,
+          "as_of_kst": "2026-12-25T07:34:00+09:00",
+          "source": "Yahoo Finance KRW=X",
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/KRW%3DX"
+        }
       ],
       "previous_session": {
-        "date": "2026-12-23",
-        "seoul_close": 1338.90,
-        "change": -0.40,
-        "night_close": 1337.00,
-        "night_change": -1.90,
-        "source_url": "https://ksureapi.einfomax.co.kr/datafeed/ksure/fxview?id=20261224070103687"
+        "date": "2026-12-24",
+        "seoul_close": 1335.4,
+        "change": -3.5,
+        "change_pct": -0.26,
+        "day_open": 1338.3,
+        "day_high": 1337.5,
+        "day_low": 1333.0,
+        "market_average_rate": 1338.2,
+        "source_url": "https://www.fnnews.com/news/202612241552219593",
+        "night_close": 1334.1,
+        "night_change": -1.3
       }
     },
     "jpy_krw_100": {
-      "value": 825.79,
-      "change_pct": -0.19,
-      "as_of_kst": "2026-12-24T13:42:00+09:00",
+      "value": 823.84,
+      "change_pct": -0.43,
+      "as_of_kst": "2026-12-25T07:52:00+09:00",
       "source": "주식매니저",
       "source_url": "https://stock-manager.co.kr/fx/",
-      "usd_jpy": 161.78,
-      "usd_jpy_note": "같은 시각 달러/엔 161.78엔. 12-23 뉴욕 종가 161.843엔(+0.10%) (연합인포맥스)."
+      "usd_jpy": 161.95,
+      "usd_jpy_change_pct": 0.12,
+      "cross_check": [
+        {
+          "value": 824.96,
+          "as_of": "2026-12-24 15:30 KST 서울외환시장 기준가",
+          "source": "연합뉴스 외국환시세",
+          "url": "https://www.yna.co.kr/view/AKR20261224123600002"
+        },
+        {
+          "value": 826.79,
+          "as_of": "2026-12-24 매매기준율(07:00 고시)",
+          "source": "코리안투데이",
+          "url": "https://www.thekorean.today/63909"
+        }
+      ],
+      "note": "같은 시각 달러/엔 161.95엔(+0.12%). 12-24 뉴욕장 마감 달러/엔 161.920엔(전장 161.843엔).",
+      "usd_jpy_note": "같은 시각 달러/엔 161.95엔(+0.12%). 12-24 뉴욕장 마감 달러/엔 161.920엔(전장 161.843엔)."
     },
     "dxy": {
-      "value": 106.20,
-      "change_pct": -0.16,
-      "as_of_kst": "2026-12-24T13:42:00+09:00",
+      "value": 106.12,
+      "change_pct": -0.23,
+      "as_of_kst": "2026-12-25T07:52:00+09:00",
       "source": "주식매니저",
       "source_url": "https://stock-manager.co.kr/fx/",
       "cross_check": [
-        {"value": 106.33, "as_of_kst": "2026-12-24T09:47:00+09:00", "source": "뉴시스/파이낸셜뉴스", "url": "https://www.fnnews.com/news/202612241008220478"},
-        {"value": 106.348, "change_pct": 0.22, "as_of": "2026-12-23 16:00 ET", "source": "연합인포맥스 뉴욕환시", "url": "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224062514750"}
+        {
+          "value": 106.114,
+          "change_pct": -0.22,
+          "as_of": "2026-12-24 16:00 ET",
+          "source": "연합인포맥스 뉴욕환시",
+          "url": "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225061311921"
+        },
+        {
+          "value": 106.064,
+          "change_pct": -0.28,
+          "as_of_kst": "2026-12-25T07:29:00+09:00",
+          "source": "Yahoo Finance DX-Y.NYB",
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB"
+        },
+        {
+          "value": 106.25,
+          "as_of": "2026-12-24 15:39 KST",
+          "source": "뉴시스 (파이낸셜뉴스 게재)",
+          "url": "https://www.fnnews.com/news/202612241552219593"
+        }
       ]
     },
     "why_it_moved": {
       "facts": [
-        "12-23 뉴욕 외환시장에서 달러인덱스 106.348(+0.22%), 달러-엔 161.843엔(+0.10%), 유로-달러 1.06749달러(-0.26%).",
-        "미 11월 헤드라인 PCE +3.8%, 근원 PCE +3.4% y/y, 3분기 GDP 확정치 +4.3% → 연준 추가 긴축 기대.",
-        "1월 25bp 인상 확률 85%, 3월 인상 확률 60%대.",
-        "12-24 서울장: 미국 반도체주 반등·미·중 무역휴전 연장·국제유가 급락에 위험선호 회복, 연말 수출업체 네고 물량으로 1,330원대 중후반 등락.",
-        "연말까지 약 53억달러 규모 외국인 배당 환전 수요는 환율 상승 압력 요인."
+        "12-24 서울장 원·달러는 3.50원 내린 1,335.40원 마감(-0.26%). 1,338.30원에 출발해 오전 9시 7분께 1,333.00원까지 밀린 뒤 1,330원대 중반에서 등락. 장중 고점 1,337.50원, 시장평균환율(MAR) 1,338.20원.",
+        "12-24 뉴욕장: 달러인덱스 106.114(-0.22%), 달러/엔 161.920엔(+0.05%), 유로/달러 1.07043달러(+0.28%), 역외 달러-위안 6.6807위안(-0.44%). 인민은행 달러-위안 기준환율 6.7040위안은 2022년 7월 이후 최저.",
+        "12-25 야간거래는 1,334.10원에 마감(서울 종가 대비 -1.30원). NDF 1개월물 1,332.70원(MID, -1.40원) 최종 호가. 07:52 KST 1,334.00원.",
+        "미·중 무역휴전 연장으로 위험선호가 개선돼 달러가 약세를 보였다. 연준의 매파적 기조가 이미 상당 부분 가격에 반영됐다는 인식도 달러 하방 압력.",
+        "키움증권 김유미: 내년 1분기 삼성전자·SK하이닉스 성과급이 세전 60조원(약 448억달러 상당)으로 추산돼 원화 수요가 집중. 기업 달러예금은 10월 말 1,203억달러로 전년 말 대비 384억달러(+46.9%) 증가. 외국인 자금 순유입과 맞물리면 1,200원대 가능성도 언급.",
+        "12-29 SK하이닉스 14조원 3분기 배당 지급 예정(외국인 몫 약 7조원·약 52억달러) → 배당 역송금 달러 수요 요인."
       ],
       "interpretation": [
-        "강달러 기조는 유지되나 위험선호 회복과 수출업체 달러 매도가 원화 강세 재료로 작용, 1,340원선 위에서는 네고 물량이 출회됐다는 시장 설명 (연합인포맥스, 뉴시스)."
+        "미·중 무역휴전 연장에 달러가 약세를 보였으나, 트럼프의 반도체 수출통제법 서명 표명으로 미·중 갈등이 다시 불거질 가능성이 남아 있어 달러 약세 폭이 제한됐다는 평가 (연합인포맥스).",
+        "연말 수출업체 네고 물량과 내년 초 성과급·법인세·배당 관련 원화 수요가 원화 강세 재료로 지목된다 (키움증권)."
       ],
       "source_urls": [
-        "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224072606087",
-        "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224062514750",
-        "https://www.fnnews.com/news/202612241008220478"
+        "https://stock-manager.co.kr/fx/",
+        "https://www.fnnews.com/news/202612241552219593",
+        "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224160721834",
+        "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225074207882",
+        "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225074134363",
+        "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225061311921",
+        "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225072001512",
+        "https://www.yna.co.kr/view/AKR20261224123600002"
       ]
     }
   },
   "rates": {
     "fed_funds_target": {
-      "range_low_pct": 4.00,
+      "range_low_pct": 4.0,
       "range_high_pct": 4.25,
       "last_decision_date": "2026-12-09",
       "decision": "25bp 인상 (위원 12명 만장일치)",
-      "next_hike_bias": "점도표 2027년 말 중간값 4.6% (2027년 두 차례 추가 인상 시사), CME FedWatch 1월 인상 확률 85%",
-      "source": "한국은행·연준 기준금리 요약 페이지 / 연합뉴스",
+      "next_meeting": "2027-01-27",
+      "fomc_probabilities": {
+        "jan_2027_hike_25bp_pct": 85.0,
+        "jan_2027_hold_pct": 15.0,
+        "by_mar_2027_two_hikes_pct": "60% 초반대 (12-23 보도 62.5%, 동결 누적 3.7%·25bp 누적 32%·50bp 누적 64.3%)",
+        "as_of": "2026-12-24 14:31 ET (CME FedWatch, 연합인포맥스 보도)",
+        "source": "CME FedWatch / 연합인포맥스 / Reuters",
+        "source_url": "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225045022843"
+      },
+      "next_hike_bias": "점도표 2027년 말 중간값 4.6%(2027년 두 차례 추가 인상 시사). BMO는 1월·3월 인상 예상, 2027년 초 물가·고용 약화 시 분기별 인상으로 전환 가능성. 10년물이 내년 1분기 9월 고점 5.36%를 재시험할 수 있다는 전망.",
+      "source": "한국은행·연준 기준금리 요약(행온) / Reuters / 연합뉴스",
       "source_url": "https://www.hangon.co.kr/interest-rate",
       "source_urls_extra": [
-        "https://www.yna.co.kr/view/AKR20261210008700072",
-        "https://www.mk.co.kr/news/economy/12230569"
+        "https://www.investing.com/news/economy-news/traders-bet-on-further-fed-rate-hikes-in-2027-5102429",
+        "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225045022843"
       ],
-      "as_of_kst": "2026-12-24T13:05:00+09:00"
+      "as_of_kst": "2026-12-25T04:50:00+09:00"
     },
     "bok_base_rate": {
       "value_pct": 3.25,
       "last_decision_date": "2026-11-26",
-      "decision": "25bp 인상 (3.00% → 3.25%)",
+      "decision": "25bp 인상 (3.00% → 3.25%, 찬성 5·동결 2)",
       "next_meeting": "2027-01-14",
-      "note": "연준 상단(4.25%)과의 격차 1.00%p. 피치(Fitch)는 한국은행이 2027년 상반기 두 차례 추가 인상해 3.75%까지 올릴 것으로 전망.",
-      "source": "한국은행·연준 기준금리 요약 페이지 / 매일경제",
+      "note": "연준 상단(4.25%)과의 격차 1.00%p. 2026년 7월·8월·11월 세 차례 인상. 피치는 한국은행이 2027년 상반기 두 차례 추가 인상해 3.75%까지 올릴 것으로 전망. 12월에는 금통위 결정회의가 없다.",
+      "source": "한국은행·연준 기준금리 요약(행온) / 한국은행 2027년 금통위 일정 / 매일경제",
       "source_url": "https://www.hangon.co.kr/interest-rate",
       "source_urls_extra": [
+        "https://chartlog.net/stats/interest-rates/bok-rate-schedule/",
         "https://www.mk.co.kr/news/economy/12230569"
       ],
-      "as_of_kst": "2026-12-24T13:05:00+09:00"
+      "as_of_kst": "2026-12-25T07:05:00+09:00"
     },
     "us_treasury_10y": {
-      "yield_pct": 5.03,
+      "yield_pct": 5.04,
       "change_bp": 1.0,
-      "previous_yield_pct": 5.02,
-      "as_of": "2026-12-23 (미 재무부 일일 국채 수익률 곡선)",
+      "previous_yield_pct": 5.03,
+      "as_of": "2026-12-24 (미 재무부 일일 국채 수익률 곡선)",
       "source": "U.S. Department of the Treasury Daily Treasury Par Yield Curve Rates",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&field_tdr_date_value=2026&page=0&type=daily_treasury_yield_curve",
       "cross_check": [
-        {"yield_pct": 5.02, "change_bp": "<1", "as_of": "2026-12-23 16:10 ET", "source": "CNBC", "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html"}
-      ]
+        {
+          "yield_pct": 5.03,
+          "change_bp": 0.2,
+          "as_of": "2026-12-24 14:00 ET (조기 마감)",
+          "source": "연합인포맥스 뉴욕채권",
+          "url": "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225045022843"
+        },
+        {
+          "yield_pct": 5.028,
+          "as_of": "2026-12-24 19:59 UTC",
+          "source": "Cboe ^TNX (Yahoo Finance)",
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ETNX"
+        }
+      ],
+      "note": "장중 5.0460%까지 올라 12-04 이후 최고치를 기록한 뒤 소폭 되돌림."
     },
     "us_treasury_2y": {
-      "yield_pct": 4.86,
-      "change_bp": 1.0,
-      "previous_yield_pct": 4.85,
-      "as_of": "2026-12-23",
+      "yield_pct": 4.85,
+      "change_bp": -1.0,
+      "previous_yield_pct": 4.86,
+      "as_of": "2026-12-24",
       "source": "U.S. Department of the Treasury",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&field_tdr_date_value=2026&page=0&type=daily_treasury_yield_curve",
       "cross_check": [
-        {"yield_pct": 4.863, "change_bp": 2.0, "as_of": "2026-12-23 16:10 ET", "source": "CNBC", "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html"}
+        {
+          "yield_pct": 4.855,
+          "change_bp": -1.0,
+          "as_of": "2026-12-24 14:00 ET",
+          "source": "연합인포맥스 뉴욕채권",
+          "url": "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225045022843"
+        }
       ]
     },
     "extra_curve": {
-      "us_30y_pct": 5.42,
+      "us_30y_pct": 5.43,
       "us_30y_change_bp": 1.0,
-      "us_5y_pct": 4.87,
+      "us_20y_pct": 5.46,
+      "us_7y_pct": 4.93,
+      "us_5y_pct": 4.86,
+      "us_5y_change_bp": -1.0,
       "us_3m_pct": 4.46,
-      "10y_2y_spread_bp": 17
+      "10y_2y_spread_bp": 19,
+      "10y_2y_spread_bp_intraday": 17.5,
+      "note": "미 재무부 12-24 기준 10년-2년 스프레드 19bp(전일 17bp). 뉴욕장 장중 기준 17.50bp(전일 16.30bp) — 커브 스티프닝."
     },
     "why_it_moved": {
       "facts": [
-        "11월 PCE 가격지수 +3.8% y/y(예상 3.7%), 근원 PCE +3.4% y/y(전월 3.3%, 예상 3.3%) — 2023년 10월 이후 최고.",
-        "3분기 실질 GDP 확정치 +4.3% 연율(전분기 2.2%, 3년 만의 최고).",
-        "주간 신규 실업수당 청구 18만1,000건(예상 19만 건)으로 노동시장 견조.",
-        "CME FedWatch 1월 25bp 인상 확률 83% → 85%, 3월 인상 확률 60%대.",
-        "애틀랜타 연은 GDPNow 4분기 성장률 추정 1.5% → 0.8% 하향이 금리 상단을 제한."
+        "미 재무부 12-24 일일 수익률: 10년 5.04%(+1bp), 2년 4.85%(-1bp), 30년 5.43%(+1bp), 20년 5.46%(+1bp), 5년 4.86%(-1bp), 3개월 4.46%. 10년-2년 스프레드 19bp.",
+        "뉴욕 채권시장은 12-24 14:00 ET 조기 마감, 12-25 휴장. 10년물은 장중 5.0460%까지 올라 12-04 이후 최고치를 찍은 뒤 5.03%로 되돌림.",
+        "12-23 발표된 11월 PCE는 +3.8% y/y(10월 3.9%), 근원 PCE +3.4%(3년 최고), 3분기 GDP 확정치 +4.3%, 주간 신규 실업수당 청구 18만1,000건.",
+        "CME FedWatch: 1월 25bp 인상 확률 85.0%, 동결 15.0%. 3월까지 두 차례 인상 누적 확률 약 60% 초반대.",
+        "다음 주 국채 입찰: 12-28 2년물 690억달러·5년물 700억달러, 12-29 7년물 440억달러."
       ],
       "interpretation": [
-        "끈적한 근원 물가와 견조한 성장이 연준의 추가 긴축 기대를 키워 10년물을 5% 위에 머물게 했다는 평가 (CNBC)."
+        "성탄절 휴장을 앞두고 별다른 재료 없이 제한적 움직임을 보였고, 단기물은 소폭 강세, 수익률 곡선은 약간 가팔라졌다는 평가 (연합인포맥스).",
+        "끈적한 근원 물가(3.4%)와 견조한 성장이 연준의 추가 긴축 기대를 키워 10년물을 5% 위에 머물게 했다는 평가 (CNBC, Reuters)."
       ],
       "source_urls": [
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&field_tdr_date_value=2026&page=0&type=daily_treasury_yield_curve",
+        "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225045022843",
         "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
-        "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224062514750",
-        "https://prebreakout.com/markets/us-treasury-yields/"
+        "https://www.investing.com/news/economy-news/traders-bet-on-further-fed-rate-hikes-in-2027-5102429"
       ]
     }
   },
@@ -474,96 +936,170 @@
       "channel": "에스오디 SOD (@softdragon)",
       "channel_url": "https://www.youtube.com/@softdragon",
       "subscribers": 931000,
-      "as_of": "2026-12-24",
+      "subscribers_note": "구독자 수는 12-24 이전 회차 기준값(당일 재확인 안 함)",
+      "as_of": "2026-12-25 07:45 KST (유튜브 공식 RSS 조회)",
       "videos": [
         {
-          "title": "\"이론상 영생 가능\" 푸틴이 그토록 꿈꾸던 불로장생, 러시아가 진짜 해냈습니다 ㄷㄷ",
-          "upload_date": "2026-12-22 (UTC, vidIQ 기준)",
-          "duration": "11:53",
-          "url": "https://www.youtube.com/watch?v=gktkRYCHA-U",
-          "topic": "바이오·노화/재생의학 (불로장생·영생 연구)",
-          "views_note": "약 20만 회 (2026-12-24 기준 dhesy)"
+          "title": "현실판 트랜스포머... 미친 AI 운전실력 ㄷㄷ",
+          "upload_date": "2026-12-24 20:00 KST (11:00 UTC)",
+          "duration": "Short",
+          "url": "https://www.youtube.com/shorts/57ejxPLvBG8",
+          "topic": "피지컬 AI·자율주행/중장비",
+          "views_note": "약 6,056회 (12-25 07:45 KST RSS)"
         },
         {
           "title": "\"한국 반도체의 미래 걸렸다\" 삼성·SK 폭탄선언, 역대급 메가 프로젝트의 정체",
-          "upload_date": "2026-12-22 (UTC, vidIQ 기준)",
-          "duration": "10:57",
+          "upload_date": "2026-12-24 18:00 KST (09:00 UTC)",
+          "duration": "약 11분",
           "url": "https://www.youtube.com/watch?v=l5go1dteowI",
-          "topic": "반도체 (삼성전자·SK하이닉스 대규모 프로젝트)",
-          "views_note": "업로드 직후 (2026-12-24 dhesy 기준 좋아요 31)"
+          "topic": "반도체 (삼성전자·SK하이닉스 광주·전남 800조원 규모 메가 프로젝트)",
+          "views_note": "107,941회 (12-25 07:45 KST RSS)",
+          "summary": "삼성전자·SK하이닉스가 광주·전남에 800조원 규모 투자를 추진하는 내용. 중국 CXMT의 HBM3E 수율 40% 등 추격 속에서 한국 반도체의 대응을 다룸. 산업통상부 지원 제작."
         },
         {
-          "title": "\"이번엔 진짜입니다\" 사상 최고 온도 뚫은 초전도체... LK-99 이후 최대 사건ㄷㄷ",
-          "upload_date": "2026-12-19 (UTC, vidIQ 기준)",
-          "duration": "6:22",
-          "url": "https://www.youtube.com/watch?v=sHym29rzgRk",
-          "topic": "초전도체·소재",
-          "views_note": "약 19만 회 (2026-12-24 기준 dhesy)"
+          "title": "인류가 중력으로 메시지를 보내는 데 성공했다!!",
+          "upload_date": "2026-12-23 20:00 KST (11:00 UTC)",
+          "duration": "Short",
+          "url": "https://www.youtube.com/shorts/pX0E4IW7nsg",
+          "topic": "물리학·중력파 통신",
+          "views_note": "약 31,690회 (12-25 07:45 KST RSS)"
         },
         {
-          "title": "\"핵폭탄급 AI 등장\" 5톤 중장비 갖고 노는 수준, 피지컬AI 천지개벽 시작 ㄷㄷ",
-          "upload_date": "2026-12-18 (UTC, vidIQ 기준)",
-          "duration": "11:16",
-          "url": "https://www.youtube.com/watch?v=fb5yBpB50KE",
-          "topic": "피지컬 AI·로봇",
-          "views_note": "약 25.8만 회 (2026-12-24 기준 dhesy)"
+          "title": "99%가 모르는 앞으로 반도체의 미래",
+          "upload_date": "2026-12-22 20:00 KST (11:00 UTC)",
+          "duration": "Short",
+          "url": "https://www.youtube.com/shorts/WyxItZc7czU",
+          "topic": "반도체",
+          "views_note": "약 13,811회 (12-25 07:45 KST RSS)"
+        },
+        {
+          "title": "\"이론상 영생 가능\" 푸틴이 그토록 꿈꾸던 불로장생, 러시아가 진짜 해냈습니다 ㄷㄷ",
+          "upload_date": "2026-12-22 18:00 KST (09:00 UTC)",
+          "duration": "약 11분 53초",
+          "url": "https://www.youtube.com/watch?v=gktkRYCHA-U",
+          "topic": "바이오·노화/재생의학",
+          "views_note": "약 209,255회 (12-25 07:45 KST RSS)"
         }
       ],
       "source_urls": [
-        "https://www.youtube.com/@softdragon/videos",
-        "https://vidiq.com/youtube-stats/channel/@softdragon/videos/",
-        "https://dhesy.com/creators/UCSPMRoAphbObUYeDaX367Fg"
+        "https://www.youtube.com/feeds/videos.xml?channel_id=UCSPMRoAphbObUYeDaX367Fg",
+        "https://www.youtube.com/@softdragon/videos"
       ],
-      "note": "업로드일은 vidIQ·dhesy의 UTC 기준 표기를 사용. 채널 최신 업로드는 2026-12-23 공개 Short '인류가 중력으로 메시지를 보내는 데 성공했다!!'(0:41)와 12-22 Short '99%가 모르는 앞으로 반도체의 미래'(0:39)."
+      "note": "유튜브 공식 RSS 피드 기준(2026-12-25 07:45 KST 조회). 업로드 시각은 KST로 환산."
     },
-    "key_news_2026_12_23_to_24": [
+    "key_news_2026_12_24_to_25": [
       {
-        "title": "Dow closes above 50,000 as year-end rally gains steam, U.S.-China trade truce extended",
+        "title": "Stocks close higher in shortened session, fueling hopes for Santa Claus rally into year-end",
         "source": "CNBC",
-        "published_kst": "2026-12-24T06:34:00+09:00 (2026-12-23 16:34 ET)",
-        "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
-        "summary": "미국 3대 지수가 연말 랠리로 상승 마감. S&P 500 +0.82%(7,378.44), 나스닥 +1.14%(25,028.96), 다우 +0.65%(50,106.46)로 5만 선을 회복. 엔비디아 등 AI·반도체주 강세와 미·중 무역휴전 연장이 배경."
+        "published_kst": "2026-12-25T03:39:00+09:00 (2026-12-24 13:39 ET)",
+        "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
+        "summary": "S&P 500 +0.71%(7,430.93), 나스닥 +0.63%(25,187.15), 다우 +0.86%(50,539.15). 13:00 ET 조기 폐장. 미·중 무역휴전 연장이 투자심리를 지지했고 반도체주는 트럼프의 수출통제법 서명 표명으로 약세."
       },
       {
-        "title": "[외환] 强달러에도 위험선호·유가 급락…1,330원대 중후반 복귀",
-        "source": "연합인포맥스 (한국무역보험공사 환위험관리 지원센터 게시)",
-        "published_kst": "2026-12-24T07:26:00+09:00",
-        "url": "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224072606087",
-        "summary": "달러-원 야간거래 1,337.00원 마감(전일 서울장 종가 1,338.90원 대비 1.90원 하락). 미 11월 PCE 3.8%·근원 3.4%, 3분기 GDP 4.3%로 1월 금리 인상 확률 85%. 다만 반도체주 반등·미·중 무역휴전 6개월 연장·WTI 3.62% 급락으로 위험선호 회복. 피치는 한국 국가신용등급 AA- 전망 안정적 유지."
+        "title": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains",
+        "source": "Reuters (Investing.com 게재)",
+        "published_kst": "2026-12-25T02:42:00+09:00 (2026-12-24 13:42 ET)",
+        "url": "https://www.investing.com/news/stock-market-news/us-stock-futures-edge-higher-as-uschina-trade-truce-lifts-sentiment-5103746",
+        "summary": "주간 S&P +1.78%, 나스닥 +1.2%, 다우 +1.95%. 필라델피아 반도체지수는 주간 -4.4%. VIX는 장중 2개월여 만의 최저. S&P 500 연초 이후 +8.6%."
       },
       {
-        "title": "국제금값, 유가 급락에 4거래일 만에 반등⋯0.3%↑",
+        "title": "\"반도체 산타 왔다?\"…외국인 '하루 만의 변심'에 반쪽 선물 그친 코스피",
         "source": "이투데이",
-        "published_kst": "2026-12-24T07:47:00+09:00",
-        "url": "https://www.etoday.co.kr/news/view/2664866",
-        "summary": "COMEX 2월물 금이 0.31% 오른 온스당 3,618.60달러에 정산. 트럼프의 이란 추가 공격 계획 부인으로 유가가 3% 넘게 급락, 인플레이션 우려가 완화된 것이 긍정적. 다만 근원 PCE 3.4%로 1월 금리 인상 확률이 85%로 올라 상승폭 제한."
+        "published_kst": "2026-12-24T17:00:00+09:00",
+        "url": "https://www.etoday.co.kr/news/view/2665257",
+        "summary": "코스피 5,246.43(+0.44%), 코스닥 737.23(-0.45%). 외국인은 3,937억원 순매도하며 SK하이닉스 1,603억원·삼성전자 958억원·삼성전자우 533억원을 팔았고, 기관은 1조 7,874억원 순매수(삼성전자 5,540억원·SK하이닉스 4,577억원)."
       },
       {
-        "title": "[아주경제 코이너스 브리핑] 비트코인 4만7000달러선…고금리·ETF 자금 유출에 약세",
-        "source": "아주경제",
-        "published_kst": "2026-12-24T08:20:00+09:00",
-        "url": "https://www.ajunews.com/view/20261224075253306",
-        "summary": "오전 8시 15분 비트코인 4만7,048.67달러(24시간 -2.91%). 고금리 장기화 우려, 미국 비트코인 현물 ETF 자금 유출(12-21 2억1,660만달러, 8거래일 중 7거래일 유출), 12-25 약 99억달러 옵션 만기, 연말 거래량 감소가 부담. 김치 프리미엄 1.05%."
+        "title": "[특징주] 삼전·닉스, 트럼프 반도체 수출통제 제동에 상승 마감(종합)",
+        "source": "연합뉴스",
+        "published_kst": "2026-12-24T16:16:00+09:00",
+        "url": "https://www.yna.co.kr/view/AKR20261224035951008",
+        "summary": "삼성전자 +1.60% 183,700원, SK하이닉스 +0.08% 1,178,000원. 트럼프의 대중 반도체 수출통제 강화법안 서명 유보와 미·중 무역휴전 연장이 투자심리를 회복시킴. 거래량은 삼성전자 1,122만건·SK하이닉스 177만건."
       },
       {
-        "title": "기관 1조원 순매수에 코스피 5250선 강보합⋯코스닥 하락 전환",
-        "source": "이투데이",
-        "published_kst": "2026-12-24T12:34:00+09:00",
-        "url": "https://www.etoday.co.kr/news/view/2665084",
-        "summary": "12시 24분 코스피 5,257.14(+0.65%). 기관이 1조544억원 순매수했으나 개인 6,399억원·외국인 4,175억원 순매도. 코스닥은 736.27(-0.58%)로 하락 전환. 간밤 미국 반도체주 강세에도 국내 반도체 상승폭은 제한적."
+        "title": "기관 2.5조 매수에도 5300 앞에서 멈춘 코스피…28일 배당 막차",
+        "source": "머니투데이",
+        "published_kst": "2026-12-24T16:28:00+09:00",
+        "url": "https://www.mt.co.kr/stock/2026/12/24/2026122416154987730",
+        "summary": "코스피 5,246.43(+0.44%) 마감. 기관 1조 5,424억원 순매수, 개인 1조 1,800억원·외국인 4,074억원 순매도(잠정). 성탄절 연휴 이후 연말 배당을 노린 매수세와 미국의 대중국 반도체 수출규제 향방이 변수."
       },
       {
-        "title": "삼전닉스 개미들 기대해도 될까…13거래일 팔던 외국인 달라졌다",
-        "source": "이데일리",
-        "published_kst": "2026-12-24T07:52:00+09:00",
-        "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02568246645681800",
-        "summary": "12-23 외국인이 코스피에서 2,442억원 순매수(14거래일 만에 전환), 삼성전자 1,757억원·SK하이닉스 896억원 집중 매수. 키움증권은 미국 반도체주 반등·유가 급락·미래대응기금 등으로 상승 출발을 전망하면서도 대중 반도체 수출규제와 중국의 희토류 보복 검토 등 불확실성은 남아 있다고 진단."
+        "title": "트럼프 \"칩 수출통제법안에 거부권 행사 안 하고 서명할 것\"",
+        "source": "연합뉴스",
+        "published_kst": "2026-12-25T03:06:00+09:00 (2026-12-24 13:06 ET)",
+        "url": "https://www.yna.co.kr/view/AKR20261225003600071",
+        "summary": "트럼프 대통령이 NBC 전화 인터뷰에서 대중 반도체 수출통제 강화법(수출통제 현대화법)에 거부권을 쓰지 않고 서명하겠다고 밝혔다. 중국 외교부는 '단호한 대응 조치'를 경고."
+      },
+      {
+        "title": "Trump will sign sweeping export controls bill despite reservations",
+        "source": "NBC News",
+        "published_kst": "2026-12-25T02:38:00+09:00 (2026-12-24 12:38 ET)",
+        "url": "https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312",
+        "summary": "수출통제 현대화법(Export Controls Modernization Act)에 '거부권은 행사하지 않겠다'며 '많은 문제를 일으킬 수 있지만 서명하겠다'고 발언. 중국은 희토류 수출 제한 등 보복 수단을 검토."
+      },
+      {
+        "title": "SK하이닉스, 내년 AI·반도체 펀드에 13조4천억 출자 결정",
+        "source": "연합뉴스",
+        "published_kst": "2026-12-24T07:44:00+09:00",
+        "url": "https://www.yna.co.kr/view/AKR20261224018000003",
+        "summary": "SK하이닉스가 AI·반도체 펀드에 100억달러(약 13조 4,000억원)를 출자 결정. 출자 기간 2027년 1년, 현금 출자, 외부 펀드 설립을 통한 간접투자."
+      },
+      {
+        "title": "금값 하락 기회로… 개미, 금ETF 4340억 줍줍",
+        "source": "파이낸셜뉴스",
+        "published_kst": "2026-12-24T18:12:00+09:00",
+        "url": "https://www.fnnews.com/news/202612241813053546",
+        "summary": "KRX 금시장 개인 순매수 12월 1,180억원(11월보다 36.4% 증가), 올해 누적 1조 8,543억원. 금 현물 ETF 2종에 개인 순매수 4,347억원. KRX 금값은 연고점 대비 41.61% 하락한 1g 157,540원."
+      },
+      {
+        "title": "[오늘의 금값·은값] 12월 25일(금) 금 한 돈 58만 6,800원 · 은 1g 1,827원",
+        "source": "코리안투데이",
+        "published_kst": "2026-12-25T07:09:00+09:00",
+        "url": "https://www.thekorean.today/63988",
+        "summary": "국제 금 현물 3,636.89달러(+0.44%), 은 42.46달러(+0.30%). KRX 금 1g 종가 157,540원(12-24). 원화 환산 1g 156,474원·한 돈 586,800원."
+      },
+      {
+        "title": "[뉴욕 금가격] 유가 하락 속 이틀째 상승…0.7%↑",
+        "source": "연합인포맥스",
+        "published_kst": "2026-12-25T03:08:00+09:00",
+        "url": "https://ksureapi.einfomax.co.kr/datafeed/ksure/fxview?id=20261225030816867",
+        "summary": "COMEX 2월물 금은 전장 결제가 대비 24.50달러(0.68%) 높은 3,643.10달러(오후 12:56 ET 기준)에서 거래. 유가 하락과 달러 약세가 상승 요인, 연준 추가 긴축 전망이 상방 제한."
+      },
+      {
+        "title": "비트코인, 성탄절 90억달러 옵션 만기⋯시장 긴장",
+        "source": "블록미디어 (스톡플러스 게재)",
+        "published_kst": "2026-12-24T06:18:00+09:00",
+        "url": "https://newsroom.stockplus.com/news/16709404",
+        "summary": "데리비트 BTC 옵션 미결제의 41%가 12-25 17:00 KST 만기, 약 90억달러 규모. 풋옵션은 4만·3만5,000달러에 집중(명목 6.65억달러). 미국 증시 휴장으로 유동성 공백 우려."
+      },
+      {
+        "title": "[아침 시황] 비트코인 6,649만원…업비트 오닉스코인 87% 급등",
+        "source": "토큰포스트",
+        "published_kst": "2026-12-25T07:30:00+09:00",
+        "url": "https://www.tokenpost.kr/news/cryptocurrency/460189",
+        "summary": "비트코인 6,649만원(24시간 +4.2%), 이더리움 211만원(+2.1%). 공포탐욕지수 13(전일 10) '극도의 공포', 김치프리미엄 +1.1%. 업비트·빗썸 24시간 거래대금 1.9조원."
+      },
+      {
+        "title": "삼전·하닉 성과급만 60조원 전망…달러 얼마나 풀까",
+        "source": "연합인포맥스",
+        "published_kst": "2026-12-25T07:20:00+09:00",
+        "url": "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225072001512",
+        "summary": "삼성전자·SK하이닉스의 내년 1분기 성과급이 세전 60조원(약 448억달러)으로 추산. 기업 달러예금 1,203억달러(10월 말). 키움증권은 성과급·법인세·배당 원화 수요와 외국인 순유입이 겹치면 달러-원 1,200원대 가능성도 언급."
+      },
+      {
+        "title": "[뉴욕마켓워치] 산타랠리 첫날 美中 충돌 불안감…주식↑달러↓채권 혼조",
+        "source": "연합인포맥스",
+        "published_kst": "2026-12-25T06:25:00+09:00",
+        "url": "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225062534520",
+        "summary": "3대 지수 이틀 연속 상승, 달러 약세(DXY 106.114), 채권 혼조(10년 5.03%). 트럼프의 반도체 수출통제법 서명 표명으로 반도체주는 랠리에서 소외(SOX -0.90%)."
       }
     ],
     "heisenberg_public": {
-      "access_scope": "heisenberg.kr 공개 카테고리 목록에 노출된 제목·작성자·발행일·요약만 확인. 로그인·유료 본문·Max 전용 영역은 접근하지 않음.",
-      "as_of_kst": "2026-12-24T13:55:00+09:00",
+      "access_scope": "heisenberg.kr 공개 카테고리(AI) 목록에 노출된 제목·작성자·발행일·요약만 확인. 로그인·유료 본문·Max 전용 영역은 접근하지 않음.",
+      "as_of_kst": "2026-12-25T07:45:00+09:00",
       "source_url": "https://heisenberg.kr/category/ai/",
+      "latest_public_date": "2026-12-18",
+      "new_since_last_edition": false,
       "items": [
         {
           "title": "AI 산업의 새로운 수익 모델, ‘AI 감시료’",
@@ -573,152 +1109,408 @@
           "summary": "AI 활용 범위를 넓히고 운영 비용을 줄이는 안전 기술이 마이크로소프트의 유료 서비스 출시, 앤트로픽의 안전성 평가 외주화, 오픈AI의 보안 기업 인수를 통해 독자적인 산업으로 성장하고 있다는 내용."
         },
         {
+          "title": "노벨상 수상자의 1조 원짜리 AI 도전",
+          "author": "미표기 (공개 목록에 저자명 없음)",
+          "published_date": "2026-12-17",
+          "url": "https://heisenberg.kr/xaira-therapeutics/",
+          "summary": "AI로 질병 관련 단백질에 달라붙어 작용을 조절하는 물질을 직접 설계하고 신약 후보를 개발하는 기업(자이라)을 다룬 내용."
+        },
+        {
           "title": "엔비디아에 투자해야 할 또 하나의 이유",
           "author": "미표기 (공개 목록에 저자명 없음)",
           "published_date": "2026-12-15",
           "url": "https://heisenberg.kr/nvidia-biology-recursion/",
           "summary": "엔비디아가 리커젼 지분을 전량 매도하고도 기술 협력을 유지하는 이유는 어떤 AI 신약개발 기업이 승리하든 GPU를 팔아 돈을 버는 사업 구조에 있다는 분석."
+        },
+        {
+          "title": "삼성전자·SK하이닉스의 새로운 전쟁, ‘AI 반도체 공장’",
+          "author": "미표기 (공개 목록에 저자명 없음)",
+          "published_date": "2026-12-09",
+          "url": "https://heisenberg.kr/samsung-hynix-ai-factory/",
+          "summary": "삼성전자는 미스트랄과 반도체 특화 AI를 개발하고 SK하이닉스는 자체 AI로 공장 운영을 준비하는 가운데, 경쟁력은 AI 크기보다 실제 업무를 얼마나 정확·저렴하게 자동화하느냐에 달렸다는 내용."
         }
       ]
-    }
+    },
+    "key_news_2026_12_23_to_24": [
+      {
+        "title": "Stocks close higher in shortened session, fueling hopes for Santa Claus rally into year-end",
+        "source": "CNBC",
+        "published_kst": "2026-12-25T03:39:00+09:00 (2026-12-24 13:39 ET)",
+        "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
+        "summary": "S&P 500 +0.71%(7,430.93), 나스닥 +0.63%(25,187.15), 다우 +0.86%(50,539.15). 13:00 ET 조기 폐장. 미·중 무역휴전 연장이 투자심리를 지지했고 반도체주는 트럼프의 수출통제법 서명 표명으로 약세."
+      },
+      {
+        "title": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains",
+        "source": "Reuters (Investing.com 게재)",
+        "published_kst": "2026-12-25T02:42:00+09:00 (2026-12-24 13:42 ET)",
+        "url": "https://www.investing.com/news/stock-market-news/us-stock-futures-edge-higher-as-uschina-trade-truce-lifts-sentiment-5103746",
+        "summary": "주간 S&P +1.78%, 나스닥 +1.2%, 다우 +1.95%. 필라델피아 반도체지수는 주간 -4.4%. VIX는 장중 2개월여 만의 최저. S&P 500 연초 이후 +8.6%."
+      },
+      {
+        "title": "\"반도체 산타 왔다?\"…외국인 '하루 만의 변심'에 반쪽 선물 그친 코스피",
+        "source": "이투데이",
+        "published_kst": "2026-12-24T17:00:00+09:00",
+        "url": "https://www.etoday.co.kr/news/view/2665257",
+        "summary": "코스피 5,246.43(+0.44%), 코스닥 737.23(-0.45%). 외국인은 3,937억원 순매도하며 SK하이닉스 1,603억원·삼성전자 958억원·삼성전자우 533억원을 팔았고, 기관은 1조 7,874억원 순매수(삼성전자 5,540억원·SK하이닉스 4,577억원)."
+      },
+      {
+        "title": "[특징주] 삼전·닉스, 트럼프 반도체 수출통제 제동에 상승 마감(종합)",
+        "source": "연합뉴스",
+        "published_kst": "2026-12-24T16:16:00+09:00",
+        "url": "https://www.yna.co.kr/view/AKR20261224035951008",
+        "summary": "삼성전자 +1.60% 183,700원, SK하이닉스 +0.08% 1,178,000원. 트럼프의 대중 반도체 수출통제 강화법안 서명 유보와 미·중 무역휴전 연장이 투자심리를 회복시킴. 거래량은 삼성전자 1,122만건·SK하이닉스 177만건."
+      },
+      {
+        "title": "기관 2.5조 매수에도 5300 앞에서 멈춘 코스피…28일 배당 막차",
+        "source": "머니투데이",
+        "published_kst": "2026-12-24T16:28:00+09:00",
+        "url": "https://www.mt.co.kr/stock/2026/12/24/2026122416154987730",
+        "summary": "코스피 5,246.43(+0.44%) 마감. 기관 1조 5,424억원 순매수, 개인 1조 1,800억원·외국인 4,074억원 순매도(잠정). 성탄절 연휴 이후 연말 배당을 노린 매수세와 미국의 대중국 반도체 수출규제 향방이 변수."
+      },
+      {
+        "title": "트럼프 \"칩 수출통제법안에 거부권 행사 안 하고 서명할 것\"",
+        "source": "연합뉴스",
+        "published_kst": "2026-12-25T03:06:00+09:00 (2026-12-24 13:06 ET)",
+        "url": "https://www.yna.co.kr/view/AKR20261225003600071",
+        "summary": "트럼프 대통령이 NBC 전화 인터뷰에서 대중 반도체 수출통제 강화법(수출통제 현대화법)에 거부권을 쓰지 않고 서명하겠다고 밝혔다. 중국 외교부는 '단호한 대응 조치'를 경고."
+      },
+      {
+        "title": "Trump will sign sweeping export controls bill despite reservations",
+        "source": "NBC News",
+        "published_kst": "2026-12-25T02:38:00+09:00 (2026-12-24 12:38 ET)",
+        "url": "https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312",
+        "summary": "수출통제 현대화법(Export Controls Modernization Act)에 '거부권은 행사하지 않겠다'며 '많은 문제를 일으킬 수 있지만 서명하겠다'고 발언. 중국은 희토류 수출 제한 등 보복 수단을 검토."
+      },
+      {
+        "title": "SK하이닉스, 내년 AI·반도체 펀드에 13조4천억 출자 결정",
+        "source": "연합뉴스",
+        "published_kst": "2026-12-24T07:44:00+09:00",
+        "url": "https://www.yna.co.kr/view/AKR20261224018000003",
+        "summary": "SK하이닉스가 AI·반도체 펀드에 100억달러(약 13조 4,000억원)를 출자 결정. 출자 기간 2027년 1년, 현금 출자, 외부 펀드 설립을 통한 간접투자."
+      },
+      {
+        "title": "금값 하락 기회로… 개미, 금ETF 4340억 줍줍",
+        "source": "파이낸셜뉴스",
+        "published_kst": "2026-12-24T18:12:00+09:00",
+        "url": "https://www.fnnews.com/news/202612241813053546",
+        "summary": "KRX 금시장 개인 순매수 12월 1,180억원(11월보다 36.4% 증가), 올해 누적 1조 8,543억원. 금 현물 ETF 2종에 개인 순매수 4,347억원. KRX 금값은 연고점 대비 41.61% 하락한 1g 157,540원."
+      },
+      {
+        "title": "[오늘의 금값·은값] 12월 25일(금) 금 한 돈 58만 6,800원 · 은 1g 1,827원",
+        "source": "코리안투데이",
+        "published_kst": "2026-12-25T07:09:00+09:00",
+        "url": "https://www.thekorean.today/63988",
+        "summary": "국제 금 현물 3,636.89달러(+0.44%), 은 42.46달러(+0.30%). KRX 금 1g 종가 157,540원(12-24). 원화 환산 1g 156,474원·한 돈 586,800원."
+      },
+      {
+        "title": "[뉴욕 금가격] 유가 하락 속 이틀째 상승…0.7%↑",
+        "source": "연합인포맥스",
+        "published_kst": "2026-12-25T03:08:00+09:00",
+        "url": "https://ksureapi.einfomax.co.kr/datafeed/ksure/fxview?id=20261225030816867",
+        "summary": "COMEX 2월물 금은 전장 결제가 대비 24.50달러(0.68%) 높은 3,643.10달러(오후 12:56 ET 기준)에서 거래. 유가 하락과 달러 약세가 상승 요인, 연준 추가 긴축 전망이 상방 제한."
+      },
+      {
+        "title": "비트코인, 성탄절 90억달러 옵션 만기⋯시장 긴장",
+        "source": "블록미디어 (스톡플러스 게재)",
+        "published_kst": "2026-12-24T06:18:00+09:00",
+        "url": "https://newsroom.stockplus.com/news/16709404",
+        "summary": "데리비트 BTC 옵션 미결제의 41%가 12-25 17:00 KST 만기, 약 90억달러 규모. 풋옵션은 4만·3만5,000달러에 집중(명목 6.65억달러). 미국 증시 휴장으로 유동성 공백 우려."
+      },
+      {
+        "title": "[아침 시황] 비트코인 6,649만원…업비트 오닉스코인 87% 급등",
+        "source": "토큰포스트",
+        "published_kst": "2026-12-25T07:30:00+09:00",
+        "url": "https://www.tokenpost.kr/news/cryptocurrency/460189",
+        "summary": "비트코인 6,649만원(24시간 +4.2%), 이더리움 211만원(+2.1%). 공포탐욕지수 13(전일 10) '극도의 공포', 김치프리미엄 +1.1%. 업비트·빗썸 24시간 거래대금 1.9조원."
+      },
+      {
+        "title": "삼전·하닉 성과급만 60조원 전망…달러 얼마나 풀까",
+        "source": "연합인포맥스",
+        "published_kst": "2026-12-25T07:20:00+09:00",
+        "url": "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225072001512",
+        "summary": "삼성전자·SK하이닉스의 내년 1분기 성과급이 세전 60조원(약 448억달러)으로 추산. 기업 달러예금 1,203억달러(10월 말). 키움증권은 성과급·법인세·배당 원화 수요와 외국인 순유입이 겹치면 달러-원 1,200원대 가능성도 언급."
+      },
+      {
+        "title": "[뉴욕마켓워치] 산타랠리 첫날 美中 충돌 불안감…주식↑달러↓채권 혼조",
+        "source": "연합인포맥스",
+        "published_kst": "2026-12-25T06:25:00+09:00",
+        "url": "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225062534520",
+        "summary": "3대 지수 이틀 연속 상승, 달러 약세(DXY 106.114), 채권 혼조(10년 5.03%). 트럼프의 반도체 수출통제법 서명 표명으로 반도체주는 랠리에서 소외(SOX -0.90%)."
+      }
+    ],
+    "key_news_latest_key": "key_news_2026_12_24_to_25"
   },
   "rsi_14d": {
-    "note": "제공자마다 RSI 계산 방식(Wilder/단순평균, 데이터 기준시각)이 달라 같은 종목도 값이 다르다. 대표값은 14일 RSI를 그대로 표기한 공개 페이지에서 확인된 값이며, 대안값을 함께 기록했다. 70 이상 과매수·30 이하 과매도 관례는 참고용이다.",
+    "note": "제공자마다 RSI 계산 방식(Wilder/단순평균, 데이터 기준시각)이 달라 같은 종목도 값이 다르다. 대표값은 14일 RSI를 그대로 표기한 공개 페이지에서 확인된 값이며, 대안값을 함께 기록했다. 70 이상 과매수·30 이하 과매도 관례는 참고용이다. '자체 계산'은 Yahoo Finance 일봉 종가(6개월)로 Wilder 14일을 계산한 값으로, 대표값 교차검증용이다.",
     "indicators": [
       {
         "symbol": "KOSPI",
         "name": "코스피",
-        "value": 55.15,
-        "signal": "매수 (중립~매수)",
-        "as_of_kst": "2026-12-24T13:48:50+09:00",
+        "value": 54.91,
+        "signal": "중립",
+        "as_of_kst": "2026-12-24T15:29:59+09:00 (12-24 종가 반영)",
         "source": "Investing.com",
         "source_url": "https://kr.investing.com/indices/kospi-technical",
         "alternates": [
-          {"value": 52.4, "as_of_kst": "2026-12-24T13:46:00+09:00", "source": "LiveIndex", "url": "https://liveindex.org/kospi/"},
-          {"value": 51.3, "as_of_kst": "2026-12-24T13:41:00+09:00", "source": "여의도뉴스서비스 (Wilder)", "url": "https://www.yeouidonews.com/chart/index/KOSPI"}
+          {
+            "value": 52.4,
+            "as_of_kst": "2026-12-24 종가",
+            "source": "LiveIndex",
+            "url": "https://liveindex.org/kospi/"
+          },
+          {
+            "value": 50.6,
+            "as_of_kst": "2026-12-25 05:17 KST 분석",
+            "source": "여의도뉴스서비스 (Wilder)",
+            "url": "https://www.yeouidonews.com/chart/index/KOSPI"
+          }
         ]
       },
       {
         "symbol": "KOSDAQ",
         "name": "코스닥",
-        "value": 38.65,
+        "value": 42.45,
         "signal": "매도 (약세)",
-        "as_of_kst": "2026-12-24T13:49:50+09:00 (지표 계산 04:40 GMT)",
+        "as_of_kst": "2026-12-24T15:29:59+09:00 (12-24 종가 반영)",
         "source": "Investing.com",
         "source_url": "https://kr.investing.com/indices/kosdaq-technical"
       },
       {
         "symbol": "SPX",
         "name": "S&P 500",
-        "value": 69.03,
-        "signal": "매수 (과매수 근접)",
-        "as_of_kst": "2026-12-24T09:14:00+09:00 (2026-12-24 00:14 GMT)",
+        "value": 72.89,
+        "signal": "과매수",
+        "as_of_kst": "2026-12-24T17:59:59Z (12-24 조기 폐장 반영)",
         "source": "Investing.com",
         "source_url": "https://kr.investing.com/indices/us-spx-500-technical",
         "alternates": [
-          {"value": 73.43, "as_of_kst": "2026-12-24T13:45:38+09:00", "source": "MarketVeo", "url": "https://marketveo.com/symbol/sp-spx/"}
+          {
+            "value": 57.1,
+            "as_of": "2026-12-24 종가",
+            "source": "자체 계산 (Yahoo Finance 일봉, Wilder 14)",
+            "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=6mo&interval=1d"
+          }
         ]
       },
       {
         "symbol": "SPY",
         "name": "SPDR S&P 500 ETF",
-        "value": 55.48,
-        "signal": "중립 (강화 구간)",
-        "as_of": "2026-12-23 종가",
-        "source": "Wall Street Numbers",
-        "source_url": "https://wallstreetnumbers.com/etfs/spy/rsi",
+        "value": 75.35,
+        "signal": "과매수",
+        "as_of": "2026-12-24 조기 폐장",
+        "source": "Investing.com",
+        "source_url": "https://www.investing.com/etfs/spdr-s-p-500-technical",
         "alternates": [
-          {"value": 49, "as_of": "2026-12-24", "source": "SakuStocks", "url": "https://www.sakustocks.com/stocks/spy"}
+          {
+            "value": 56.8,
+            "as_of": "2026-12-24 종가",
+            "source": "자체 계산 (Yahoo Finance 일봉, Wilder 14)"
+          }
         ]
       },
       {
         "symbol": "QQQ",
         "name": "Invesco QQQ Trust (나스닥100 ETF)",
-        "value": 65.08,
+        "value": 66.45,
         "signal": "매수",
-        "as_of": "2026-12-23 21:00 GMT (12-24 06:00 KST)",
+        "as_of_kst": "2026-12-24T17:59:59Z (12-24 조기 폐장 반영)",
         "source": "Investing.com",
         "source_url": "https://www.investing.com/etfs/powershares-qqqq-technical",
         "alternates": [
-          {"value": 55.5, "as_of": "2026-12-23 종가", "source": "Tokenzo / Intellectia", "url": "https://tokenzo.net/stock/QQQ/technicals"},
-          {"value": 58.46, "as_of": "2026-12-23 종가", "source": "Wall Street Numbers", "url": "https://wallstreetnumbers.com/etfs/qqq/rsi"}
+          {
+            "value": 56.6,
+            "as_of": "2026-12-24 종가",
+            "source": "자체 계산 (Yahoo Finance 일봉, Wilder 14)"
+          },
+          {
+            "value": 66.58,
+            "as_of": "2026-12-24 조기 폐장",
+            "source": "Investing.com 나스닥100 지수(NDX)",
+            "url": "https://kr.investing.com/indices/nq-100-technical"
+          }
         ]
       },
       {
         "symbol": "NVDA",
         "name": "엔비디아",
-        "value": 46.68,
-        "signal": "중립",
-        "as_of": "2026-12-23 종가 (ET)",
-        "source": "Alphio AI / Scanr.ai / Tickertiles (동일 값)",
-        "source_url": "https://alphio.ai/stock/NVDA/technical",
+        "value": 47.39,
+        "signal": "중립 (약화 구간)",
+        "as_of": "2026-12-24 종가",
+        "source": "Wall Street Numbers",
+        "source_url": "https://wallstreetnumbers.com/stocks/nvda/rsi",
         "alternates": [
-          {"value": 45.84, "as_of": "2026-12-23 종가", "source": "Flash Finance US", "url": "https://flashfinanceusa.com/stock/NVDA/technicals/"}
+          {
+            "value": 47.4,
+            "as_of": "2026-12-24 종가",
+            "source": "자체 계산 (Yahoo Finance 일봉, Wilder 14)"
+          }
         ]
       },
       {
         "symbol": "005930",
         "name": "삼성전자",
-        "value": 45.5,
-        "signal": "중립",
-        "as_of_kst": "2026-12-23 종가 기준 (타점닷컴·스톡핑)",
-        "source": "스톡핑 / 타점닷컴 / 스톡핑(네이버증권 기반)",
-        "source_url": "https://stockping.co.kr/stock/kr/005930",
+        "value": 58.8,
+        "signal": "매수",
+        "as_of_kst": "2026-12-24T15:29:00+09:00 (12-24 종가 반영)",
+        "source": "Investing.com",
+        "source_url": "https://kr.investing.com/technical/samsung-electronics-co-ltd-technical-analysis",
         "alternates": [
-          {"value": 44, "as_of_kst": "2026-12-24T13:43:00+09:00", "source": "주대표 (네이버증권)", "url": "https://captainjoo.xyz/outlook/005930"},
-          {"value": 59.42, "as_of_kst": "2026-12-24T13:20:00+09:00", "source": "Investing.com", "url": "https://kr.investing.com/technical/samsung-electronics-co-ltd-technical-analysis"}
+          {
+            "value": 47.7,
+            "as_of": "2026-12-24 종가",
+            "source": "자체 계산 (Yahoo Finance 일봉, Wilder 14)"
+          }
         ],
-        "note": "제공자에 따라 44~59로 크게 엇갈림. Investing.com 값은 장중 실시간 기준으로 다른 출처와 차이가 커 참고용."
+        "note": "전일 대표값(45.5, 스톡핑) 대비 상승. 제공자별 차이가 크다."
       },
       {
         "symbol": "000660",
         "name": "SK하이닉스",
-        "value": 43.87,
+        "value": 43.6,
         "signal": "매도",
-        "as_of_kst": "2026-12-24T13:17:00+09:00",
+        "as_of_kst": "2026-12-24T15:29:00+09:00 (12-24 종가 반영)",
         "source": "Investing.com",
-        "source_url": "https://kr.investing.com/technical/sk-hynix-inc-technical-analysis"
+        "source_url": "https://kr.investing.com/technical/sk-hynix-inc-technical-analysis",
+        "alternates": [
+          {
+            "value": 46.1,
+            "as_of": "2026-12-24 종가",
+            "source": "자체 계산 (Yahoo Finance 일봉, Wilder 14)"
+          }
+        ]
       },
       {
         "symbol": "GLD",
         "name": "SPDR Gold Shares",
-        "value": 42.38,
-        "signal": "중립 (약세 구간)",
-        "as_of": "2026-12-23 종가",
+        "value": 42.55,
+        "signal": "약화 구간",
+        "as_of": "2026-12-24 종가",
         "source": "Wall Street Numbers",
         "source_url": "https://wallstreetnumbers.com/etfs/gld/rsi",
         "alternates": [
-          {"value": 41.4, "as_of": "2026-12-23 종가", "source": "Stoxline / Tradytics", "url": "https://www.stoxline.com/quote.php?symbol=GLD"},
-          {"value": 41.45, "as_of": "2026-12-23 종가", "source": "Deepscope", "url": "https://deepscope.com/stockchart/NYSE%20ARCA:GLD/"}
-        ]
+          {
+            "value": 42.5,
+            "as_of": "2026-12-24 종가",
+            "source": "자체 계산 (Yahoo Finance 일봉, Wilder 14)"
+          },
+          {
+            "value": 53.88,
+            "as_of": "2026-12-24 조기 폐장",
+            "source": "Investing.com",
+            "url": "https://www.investing.com/etfs/spdr-gold-trust-technical"
+          }
+        ],
+        "note": "Investing.com 값은 전일 대비 크게 다르다(제공자 간 산출 차이). 대표값은 전일(42.38)과 연속성이 있는 WSN 값."
       },
       {
         "symbol": "BTC",
         "name": "비트코인 (BTC/USDT 일봉)",
-        "value": 41.3,
+        "value": 41.0,
         "signal": "중립 (약세)",
-        "as_of_kst": "2026-12-24T13:45:00+09:00 (04:45 UTC, 12-23 일봉 마감 기준)",
+        "as_of_kst": "2026-12-25T07:30:00+09:00 (12-23 일봉 마감 기준, ClosedCandle 12-24 22:30 UTC 집계)",
         "source": "ClosedCandle (Binance spot)",
         "source_url": "https://closedcandle.com/coin/btc/indicators",
         "alternates": [
-          {"value": 41.32, "as_of_kst": "2026-12-24T13:41:00+09:00", "source": "Altınla", "url": "https://altinla.com/en/kripto/bitcoin"},
-          {"value": 41.6, "as_of_kst": "2026-12-24T13:48:00+09:00", "source": "TUNCAX", "url": "https://tuncax.com/en/stocks/BTC-USD"},
-          {"value": 41.7, "as_of_kst": "2026-12-24T13:34:00+09:00", "source": "Exum (진행 중 캔들 포함)", "url": "https://exum.ai/crypto/BTCUSDT?view=exoscope"}
+          {
+            "value": 46.6,
+            "as_of_kst": "2026-12-24 일봉(UTC) 종가 $48,870.6 기준",
+            "source": "자체 계산 (Yahoo Finance 일봉, Wilder 14 · 전일 12-23 값 41.3으로 ClosedCandle과 일치 확인)"
+          },
+          {
+            "value": 59.8,
+            "as_of_kst": "2026-12-25 07:30 KST 4시간봉",
+            "source": "ClosedCandle"
+          }
         ],
-        "note": "주봉 RSI(14)는 27.2로 30 아래(약세) — ClosedCandle 기준."
+        "note": "12-24 일봉은 12-25 09:00 KST(00:00 UTC) 마감이라 각도 제공자의 최신 '확정 일봉' RSI는 12-23 기준 41.0. 12-24 종가 기준 자체 계산값은 46.6."
+      },
+      {
+        "symbol": "SOX",
+        "name": "필라델피아 반도체지수 (참고)",
+        "value": 50.8,
+        "signal": "중립",
+        "as_of": "2026-12-24 종가",
+        "source": "자체 계산 (Yahoo Finance 일봉, Wilder 14)",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=6mo&interval=1d",
+        "note": "공개 페이지에서 14일 RSI 대표값을 확인하지 못해 자체 계산값만 기록."
       }
+    ]
+  },
+  "hypothesis_review": {
+    "reviewed_at_kst": "2026-12-25T07:55:00+09:00",
+    "note": "notes.md(2026-12-24 14:20 KST 기준)의 활성 가설 1~3번을 12-24 확정 종가와 12-25 07:55 KST 시세로 채점한 근거. 판정 요약이며 투자 권유 아님.",
+    "hypotheses": [
+      {
+        "id": 1,
+        "title": "BTC 단기 변동성·눌림",
+        "claim": "12/25 데리비트 대규모 옵션 만기와 현물 ETF 유출 압력으로 $45,000~$49,000 박스권 공방 우세. 반증: $50,000 일봉 안착 + ETF 순유입 전환.",
+        "facts": [
+          "12-24 UTC BTC/USD 종가 $48,911.84(+4.06%) — $45,000~$49,000 박스 안 마감.",
+          "12-25 01시경 장중 고가 $49,964.84(바이낸스 1시간봉)로 $50,000에 35달러 못 미친 뒤 후퇴. 07:54 KST $49,189(+4.65%).",
+          "데리비트 12-25 17:00 KST(08:00 UTC) 만기: BTC 옵션 195,216 BTC·명목 약 92.9억달러(미결제의 39.6%), 콜 123,131·풋 72,085(P/C 0.59), 맥스 페인 $60,000, 풋은 $40,000·$35,000 집중. 수집 시점 기준 아직 만기 전.",
+          "현물 ETF: 12-23 +1,980만달러 순유입(12-21 -2억1,660만·12-22 -7,730만달러 이후 첫 유입, IBIT +5,870만달러). 12-24 수치는 미공표.",
+          "공포·탐욕 지수 13(전일 10) '극단적 공포'. 김치 프리미엄 +0.78~0.83%."
+        ],
+        "verdict": "부분 적중 — 박스권 유지·상단 시험 후 후퇴는 예측대로. $50,000 일봉 안착은 미충족(장중 $49,965), ETF 순유입 전환은 1일(+1,980만달러)만 확인되어 '지속'은 미확인(12-24 공표 대기). 12-25 17:00 만기 결과가 최종 판정 변수.",
+        "counter_evidence_status": "미충족 (보류)"
+      },
+      {
+        "id": 2,
+        "title": "금 상단 제한 vs 하방 경직",
+        "claim": "미 10년물 5.0%대 고금리가 상단을 누르나 유가 급락·실질위험 헤지로 $3,550~$3,700 지지. 반증: 미 10Y 5.15% 돌파 + $3,500 이탈.",
+        "facts": [
+          "XAU/USD 12-24 뉴욕 마감 $3,636.89(+0.44%), COMEX 2월물 결제 $3,651.42(+0.91%) — 범위 $3,621.40~$3,677.55로 $3,550~$3,700 안.",
+          "미 10년물 5.04%(+1bp), 2년물 4.85%(-1bp) — 5.15% 미달.",
+          "WTI 2월물 $80.93(-0.44%, 12-16 이후 최저), DXY 106.11(-0.22%).",
+          "KRX 금 1g 157,540원(+1.15%) — 연고점(269,810원, 1-29) 대비 -41.61%, 연중 최저 대비 +3.51%.",
+          "개인 KRX 금 순매수 12월 1,180억원, 13거래일 연속·5개월 연속 순매수. 올해 누적 1조 8,543억원."
+        ],
+        "verdict": "적중 — $3,550~$3,700 범위 내 등락, 상단 제한(3,677)과 하방 경직(3,621) 모두 확인. 반증 조건 미발생.",
+        "counter_evidence_status": "미발생"
+      },
+      {
+        "id": 3,
+        "title": "국내 반도체 눌림 반등 여건",
+        "claim": "SOX 반등(+1.75%)·미·중 무역휴전 연장에도 외국인 순매도 지속 시 탄력 제한. 외국인 순매수 전환 시 삼성전자·SK하이닉스 RSI 44~46 구간이 1차 탐색 자리.",
+        "facts": [
+          "12-24 코스피 +0.44% 5,246.43. 삼성전자 +1.60% 183,700원, SK하이닉스 +0.08% 1,178,000원(장중 +2.63%까지 올랐다가 상승분 반납).",
+          "외국인 코스피 -4,067억원 순매도(전일 14거래일 만의 순매수 후 하루 만에 전환). 삼성전자 -958억원·SK하이닉스 -1,603억원·삼성전자우 -533억원.",
+          "기관 +1조 5,442억원 순매수(삼성전자 +5,540억원·SK하이닉스 +4,577억원).",
+          "12-24 RSI(14): 삼성전자 58.80(Investing, 자체 계산 47.7), SK하이닉스 43.60(Investing, 자체 계산 46.1) — SK하이닉스만 대표값 기준 44~46 부근.",
+          "12-24 미국장: 트럼프의 수출통제 현대화법 서명 표명·중국 보복 경고로 SOX -0.90%(주간 -4.4%), 마이크론 -1.41%·AMD -1.34%·ASML ADR -1.50%."
+        ],
+        "verdict": "적중 — '외국인 순매도 지속 시 탄력 제한'은 그대로 확인(반증 조건인 순매수 전환 미충족). 다만 12-24 미국 반도체지수 하락과 트럼프 서명 표명으로 12-28(월) 반등 전제는 약화. RSI 44~46 자리는 SK하이닉스(43.6)만 해당하고 삼성전자(58.8)는 이미 이탈.",
+        "counter_evidence_status": "미충족"
+      }
+    ],
+    "watch_next_2026_12_28": [
+      "12-25 17:00 KST 데리비트 BTC·ETH 옵션 만기 결과와 만기 후 변동성.",
+      "12-28(월) 국내 개장: 트럼프의 수출통제 현대화법 서명 여부·중국 보복 조치 발표. 12-24 SOX -0.90%.",
+      "12-28(월) 미국장 재개 및 비트코인 현물 ETF 12-24·12-26 유출입 공표.",
+      "12-29(화) 배당락 및 SK하이닉스 14조원 배당 지급(외국인 몫 약 7조원) → 원·달러 수급.",
+      "12-28·29 미 국채 입찰(2년 690억·5년 700억·7년 440억달러) → 10년물 5%대 흐름."
     ]
   },
   "unverified": [
     {
-      "item": "코스피·코스닥 2026-12-24 공식 종가",
-      "status": "미확인 (장중 스냅샷만 확인)",
-      "reason": "수집 시점(13:48~13:50 KST)이 정규장 마감(15:30 KST) 전이라 12-24 종가는 아직 확정되지 않음. 12-23 종가는 확정치."
+      "item": "데리비트 12-25 옵션 만기 실제 결과(결제가·청산 규모)",
+      "status": "미확인",
+      "reason": "만기 시각은 12-25 17:00 KST(08:00 UTC)로 수집 시점(07:55 KST) 기준 아직 만기 전."
     },
     {
-      "item": "미국 증시 2026-12-24 종가",
-      "status": "미확인 (반일장 개장 전)",
-      "reason": "12-24은 13:00 ET 폐장 반일장 예정으로, 수집 시점 기준 최신 확정 종가는 12-23 종가."
+      "item": "미국 비트코인 현물 ETF 2026-12-24 순유출입",
+      "status": "미공표",
+      "reason": "Farside Investors 12-24 22:45 UTC 기준 12-24 행 공란. 12-24 조기 폐장·12-25 휴장으로 다음 공표는 12-28 이후."
+    },
+    {
+      "item": "코스닥 12-24 장중 고가·저가의 확정치",
+      "status": "부분 확인 (장중 스냅샷)",
+      "reason": "시가·고가·저가(746.56·748.84·734.80)는 12-24 13:49 KST Investing.com 스냅샷 기준이며 종가 마감 후 재확인하지 못했다."
+    },
+    {
+      "item": "소디(에스오디) 유튜브 구독자 수",
+      "status": "미재확인 (이전 회차 값)",
+      "reason": "931,000명은 12-24 이전 회차 확인값. 12-25에는 RSS로 영상 목록·조회수만 확인."
     },
     {
       "item": "RSI 수치의 단일 표준값",
@@ -727,53 +1519,96 @@
     }
   ],
   "source_index": [
-    "https://kr.investing.com/indices/kospi-technical",
-    "https://kr.investing.com/indices/kosdaq-technical",
-    "https://kospimap.com/kospi",
-    "https://kospimap.com/kosdaq",
-    "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
-    "https://www.marketwatch.com/story/u-s-stocks-rise-as-ai-optimism-returns-07c67517",
-    "https://portfolio-terminal.com/markets/stock-market-close/december-23-2026",
-    "https://indexes.nasdaqomx.com/Index/ExportHistory/SOX?endDate=2026-12-23T00%3A00%3A00.000&startDate=2025-12-23T00%3A00%3A00.000&timeOfDay=EOD",
-    "https://exa.ai/library/markets/commodity/gold",
-    "https://gold-pricex.com/gold-price.html",
-    "https://www.etoday.co.kr/news/view/2664866",
-    "https://www.samsunggold.co.kr/bbs/board.php?bo_table=daily_news&wr_id=88",
+    "https://www.etoday.co.kr/news/view/2665257",
+    "https://www.newsis.com/view/NISX20261224_0003923363",
+    "https://www.mt.co.kr/stock/2026/12/24/2026122416154987730",
+    "https://www.yna.co.kr/market-plus/domestic-stock",
+    "https://www.conderi.com/insights/kospi-5246-chip-act-2026-12-25/",
+    "https://www.bosoop.com/market/2026-12-24/",
+    "https://stockhub.kr/news/news_08d16c57ae97",
+    "https://imnews.imbc.com/news/2026/econo/article/10002991_36932.html",
+    "https://www.kukinews.com/article/view/kuk202612230105",
+    "https://economybloc.com/article/125514/",
+    "https://www.yna.co.kr/view/AKR20261224035951008",
+    "https://www.yna.co.kr/view/AKR20261225003600071",
+    "https://www.yna.co.kr/view/AKR20261224018000003",
+    "https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312",
+    "https://apnews.com/article/wall-street-stocks-dow-nasdaq-dcbd87ad2f33878336d558458af1d023",
+    "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
+    "https://www.marketwatch.com/story/u-s-stocks-climb-as-santa-rally-window-opens-03c0ecef",
+    "https://www.investing.com/news/stock-market-news/us-stock-futures-edge-higher-as-uschina-trade-truce-lifts-sentiment-5103746",
+    "https://www.cnbc.com/quotes/.SOX",
+    "https://www.statmuse.com/money/ask/what-is-the-highest-closing-price-for-the-nasdaq",
+    "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC",
+    "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC",
+    "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX",
+    "https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF",
+    "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD",
+    "https://query1.finance.yahoo.com/v8/finance/chart/KRW%3DX",
+    "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB",
+    "https://query1.finance.yahoo.com/v8/finance/chart/%5ETNX",
+    "https://www.thekorean.today/63988",
+    "https://www.zaikei.co.jp/article/20261225/884315.html",
+    "https://ksureapi.einfomax.co.kr/datafeed/ksure/fxview?id=20261225030816867",
+    "https://api.gold-api.com/price/XAU",
+    "https://www.thestar.com.my/business/business-news/2026/12/25/gold-fluctuates-as-traders-weigh-fed-rate-outlook",
+    "https://www.moneytoring.ai/mv/2712129",
+    "https://www.fnnews.com/news/202612241813053546",
+    "https://www.cashfeed.co.kr/posts/16602669",
+    "https://zipnews.kr/gold-price-today/",
     "https://meltvalue.com/kr/geum-sise",
-    "https://siseboda.com/gold",
-    "https://pflowmoney.com/gold/gram",
-    "https://bitcoinprice.corgano.com/",
-    "https://coinmarketcap.com/ko/converter/bitcoin/krw/",
-    "https://coingaja.com/en/country/usa",
-    "https://kimpwatda.com/en/convert/btc",
-    "https://www.coincap.co.kr/why/bitcoin-today",
-    "https://www.ajunews.com/view/20261224075253306",
-    "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02833926645681800",
-    "https://m.segyebiz.com/newsView/20261224504035",
-    "https://www.dailian.co.kr/news/view/1731528",
+    "https://www.jejutwn.com/news/article.html?no=465903",
+    "https://api.upbit.com/v1/ticker?markets=KRW-BTC,KRW-ETH",
+    "https://api.bithumb.com/v1/ticker?markets=KRW-BTC",
+    "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,krw",
+    "https://api.alternative.me/fng/?limit=2",
+    "https://coin.kosuni.com/kimchi-premium",
+    "https://kimp.co.kr/crypto/BTC-KRW",
+    "https://tokentopics.com/kimchi/BTC",
+    "https://oreum.media/charts/btc?currency=USD&tf=1h",
+    "https://www.tokenpost.kr/news/briefing/460184",
+    "https://www.tokenpost.kr/news/cryptocurrency/460189",
+    "https://newsroom.stockplus.com/news/16709404",
+    "https://blockchainseoul.kr/article/38904",
+    "https://www.coindesk.com/ko/markets/2026/12/23/bitcoin-traders-cling-to-hedges-down-to-usd35-000-as-usd10-6-billion-expiry-nears",
+    "https://cointelegraph-kr.com/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks",
+    "https://www.satsintel.io/en/news/deribit-annual-bitcoin-options-expiry-9290m-etf-inflows-december-24-2026",
+    "https://farside.co.uk/btc/",
+    "https://closedcandle.com/coin/btc/indicators",
     "https://stock-manager.co.kr/fx/",
-    "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224072606087",
-    "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224062514750",
-    "https://ksureapi.einfomax.co.kr/datafeed/ksure/fxview?id=20261224070103687",
-    "https://www.fnnews.com/news/202612241008220478",
+    "https://www.fnnews.com/news/202612241552219593",
+    "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261224160721834",
+    "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225074207882",
+    "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225074134363",
+    "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225070102503",
+    "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225061311921",
+    "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225045022843",
+    "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225040358834",
+    "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225062534520",
+    "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225072001512",
+    "https://ksureapi.einfomax.co.kr/v2/datafeed/ksure/fxview?id=20261225052442514",
+    "https://www.yna.co.kr/view/AKR20261224123600002",
     "https://www.hangon.co.kr/interest-rate",
+    "https://chartlog.net/stats/interest-rates/bok-rate-schedule/",
     "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?_format=csv&field_tdr_date_value=2026&page=0&type=daily_treasury_yield_curve",
     "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
-    "https://www.yna.co.kr/view/AKR20261210008700072",
+    "https://www.investing.com/news/economy-news/traders-bet-on-further-fed-rate-hikes-in-2027-5102429",
     "https://www.mk.co.kr/news/economy/12230569",
-    "https://www.etoday.co.kr/news/view/2665084",
-    "https://www.mt.co.kr/stock/2026/12/24/2026122410231163671",
+    "https://www.youtube.com/feeds/videos.xml?channel_id=UCSPMRoAphbObUYeDaX367Fg",
     "https://www.youtube.com/@softdragon/videos",
-    "https://vidiq.com/youtube-stats/channel/@softdragon/videos/",
-    "https://dhesy.com/creators/UCSPMRoAphbObUYeDaX367Fg",
     "https://heisenberg.kr/category/ai/",
+    "https://kr.investing.com/indices/kospi-technical",
+    "https://kr.investing.com/indices/kosdaq-technical",
     "https://kr.investing.com/indices/us-spx-500-technical",
+    "https://www.investing.com/etfs/spdr-s-p-500-technical",
     "https://www.investing.com/etfs/powershares-qqqq-technical",
-    "https://alphio.ai/stock/NVDA/technical",
-    "https://stockping.co.kr/stock/kr/005930",
+    "https://kr.investing.com/indices/nq-100-technical",
+    "https://kr.investing.com/technical/samsung-electronics-co-ltd-technical-analysis",
     "https://kr.investing.com/technical/sk-hynix-inc-technical-analysis",
+    "https://www.investing.com/etfs/spdr-gold-trust-technical",
     "https://wallstreetnumbers.com/etfs/gld/rsi",
-    "https://closedcandle.com/coin/btc/indicators",
-    "https://wallstreetnumbers.com/etfs/spy/rsi"
+    "https://wallstreetnumbers.com/stocks/nvda/rsi",
+    "https://liveindex.org/kospi/",
+    "https://www.yeouidonews.com/chart/index/KOSPI"
   ]
 }

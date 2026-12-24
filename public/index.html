@@ -201,7 +201,7 @@
       <h1>📊 Market Radar <span class="badge" id="edition-badge">LOADING</span></h1>
       <div class="meta-line" id="meta-line">데이터 불러오는 중...</div>
     </div>
-    <button id="refresh-btn" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;cursor:pointer;">↻ 새로고침</button>
+    <div style="display:flex;align-items:center;gap:8px;"><span id="live-pill" class="tag" style="font-size:11.5px;">정적 기준</span><button id="refresh-btn" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;cursor:pointer;">↻ 새로고침</button></div>
   </header>
 
   <div class="disclaimer" id="disclaimer-box">
@@ -1419,14 +1419,99 @@ async function loadData() {
   }
 }
 
-document.getElementById('refresh-btn').addEventListener('click', () => {
-  loadData().catch(err => { document.getElementById('meta-line').textContent = '새로고침 오류(내장 시드 유지): ' + err.message; });
+let CURRENT_DATA = null;
+const _origRender = render;
+render = function(d) {
+  CURRENT_DATA = d;
+  _origRender(d);
+};
+
+async function fetchLive() {
+  if (!CURRENT_DATA) return;
+  const pill = document.getElementById('live-pill');
+  try {
+    const res = await fetch('/api/live', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const live = await res.json();
+    const d = JSON.parse(JSON.stringify(CURRENT_DATA));
+    let changed = false;
+    if (live.btc) {
+      d.bitcoin = d.bitcoin || {};
+      if (live.btc.usd) {
+        d.bitcoin.btc_usd = Object.assign({}, d.bitcoin.btc_usd, {
+          price_usd: live.btc.usd,
+          change_pct_24h: live.btc.change_pct_24h_krw ?? d.bitcoin.btc_usd?.change_pct_24h,
+          source: 'Live (Coinbase)',
+        });
+        changed = true;
+      }
+      if (live.btc.krw_upbit) {
+        d.bitcoin.btc_krw = Object.assign({}, d.bitcoin.btc_krw, {
+          domestic_exchange_upbit: live.btc.krw_upbit,
+          kimchi_premium_pct: live.btc.kimchi_premium_pct ?? d.bitcoin.btc_krw?.kimchi_premium_pct,
+        });
+        changed = true;
+      }
+    }
+    if (live.gold?.xau_usd) {
+      d.gold = d.gold || {};
+      const prevClose = d.gold.international_spot_xauusd?.previous_close_usd;
+      const chgUsd = prevClose ? Math.round((live.gold.xau_usd - prevClose) * 100) / 100 : d.gold.international_spot_xauusd?.change_usd;
+      const chgPct = prevClose ? Math.round(((live.gold.xau_usd - prevClose) / prevClose) * 10000) / 100 : d.gold.international_spot_xauusd?.change_pct;
+      d.gold.international_spot_xauusd = Object.assign({}, d.gold.international_spot_xauusd, {
+        price_usd_per_oz: live.gold.xau_usd,
+        change_usd: chgUsd,
+        change_pct: chgPct,
+        source: 'Live (gold-api.com)',
+      });
+      if (live.gold.krw_per_g_est) {
+        d.gold.domestic_krx = Object.assign({}, d.gold.domestic_krx, {
+          price_krw_per_g: live.gold.krw_per_g_est,
+        });
+      }
+      changed = true;
+    }
+    if (live.fx?.usd_krw) {
+      d.fx = d.fx || {};
+      d.fx.usd_krw = Object.assign({}, d.fx.usd_krw, {
+        value: live.fx.usd_krw,
+        source: 'Live (open.er-api.com)',
+      });
+      if (live.fx.jpy_krw_100) {
+        d.fx.jpy_krw_100 = Object.assign({}, d.fx.jpy_krw_100, {
+          value: live.fx.jpy_krw_100,
+        });
+      }
+      changed = true;
+    }
+    if (changed) {
+      render(d);
+      const t = new Date(live.updated_at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      if (pill) {
+        pill.textContent = `● LIVE ${t}`;
+        pill.className = 'tag oversold';
+      }
+    }
+  } catch (e) {
+    if (pill) {
+      pill.textContent = '정적 기준';
+      pill.className = 'tag';
+    }
+  }
+}
+
+document.getElementById('refresh-btn').addEventListener('click', async () => {
+  try { await loadData(); } catch (err) { document.getElementById('meta-line').textContent = '새로고침 오류(내장 시드 유지): ' + err.message; }
+  await fetchLive();
 });
 
 loadRebal();
-loadData().catch(err => {
-  document.getElementById('meta-line').textContent = 'data.json 로드 오류: ' + err.message;
-});
+loadData()
+  .then(() => fetchLive())
+  .catch(err => {
+    document.getElementById('meta-line').textContent = 'data.json 로드 오류: ' + err.message;
+  });
+setInterval(fetchLive, 60000);
 </script>
 </body>
 </html>

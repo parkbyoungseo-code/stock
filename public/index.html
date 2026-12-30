@@ -409,6 +409,7 @@
     </div>
     <div style="display:flex;align-items:center;gap:8px;"><span id="live-pill" class="tag" style="font-size:11.5px;">정적 기준</span><button id="refresh-btn" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;cursor:pointer;">↻ 새로고침</button></div>
   </header>
+  <div id="live-quote-strip" class="card" style="margin:0 0 12px;padding:12px;font-size:12.5px;line-height:1.65" aria-live="polite">별도 시세 조회: 대기 중 · 아래 분석은 저장 기준시각의 데이터입니다.</div>
 
   <div class="disclaimer" id="disclaimer-box">
     본 대시보드는 투자 권유가 아닌 시황·리서치 정리 목적의 참고 도구입니다. 사실(공시·시세·발표)과 기사 기반 해석을 구분해 표시합니다.
@@ -566,25 +567,27 @@ function render(d) {
   document.getElementById('meta-line').textContent = `기준 시각: ${d.meta?.collected_at_kst || '—'} · ${d.meta?.data_cutoff_note || ''}`;
   if (d.meta?.disclaimer) document.getElementById('disclaimer-box').textContent = d.meta.disclaimer;
 
-  // Value & Entry Radar (ATH drawdown + RSI signal)
+  // Value & Entry Radar: derive all displayed data from the same dated snapshot.
   const vrg = document.getElementById('value-radar-grid');
   if (vrg) {
     vrg.innerHTML = '';
     const vItems = [];
-    if (d.gold?.international_spot_xauusd?.price_usd_per_oz) {
-      const gp = d.gold.international_spot_xauusd.price_usd_per_oz;
-      const gAth = 5594.82;
-      const gDd = ((gp - gAth) / gAth * 100).toFixed(1);
-      vItems.push({ title: '국제 금 (XAU)', dd: `${gDd}%`, tag: '분할 탐색', cls: 'interp', desc: `ATH $${gAth.toLocaleString()} 대비 낙폭 · 유가 급락 반등 중 / 고금리 상단 주의`, action: 'GLD RSI 42.4 (중립 하단)' });
+    const valid = n => n !== null && n !== undefined && Number.isFinite(Number(n));
+    const rsi = symbol => (d.rsi_14d?.indicators || []).find(x => x.symbol === symbol);
+    const rsiText = symbol => valid(rsi(symbol)?.value) ? fmt(rsi(symbol).value, 1) : '미확인';
+    const pct = n => valid(n) ? (Number(n)>0 ? '+' : '') + fmt(n,2) + '%' : '미확인';
+    const dd = (price, ath) => valid(price) && valid(ath) && Number(ath)>0 ? pct((Number(price)/Number(ath)-1)*100) : '미확인';
+    const gold = d.gold?.international_spot_xauusd || {};
+    const btc = d.bitcoin?.btc_usd || {};
+    const ref = d.bitcoin?.reference_stats || {};
+    if (valid(gold.price_usd_per_oz)) {
+      vItems.push({title:'국제 금 (XAU)',dd:dd(gold.price_usd_per_oz,gold.ath_usd_per_oz),tag:'고점 대비',cls:'fact',desc:`고점 ${valid(gold.ath_usd_per_oz)?'$'+fmt(gold.ath_usd_per_oz):'미확인'} · 기준 ${gold.as_of_kst||'미확인'}`,action:`COMEX 금 RSI ${rsiText('GC=F')} · 현물과 선물 지표 구분`});
     }
-    if (d.bitcoin?.btc_usd?.price_usd) {
-      const bp = d.bitcoin.btc_usd.price_usd;
-      const bAth = 126080;
-      const bDd = ((bp - bAth) / bAth * 100).toFixed(1);
-      vItems.push({ title: '비트코인 (BTC)', dd: `${bDd}%`, tag: '극단적 공포(3)', cls: 'oversold', desc: `ATH $${bAth.toLocaleString()} 대비 낙폭 · ETF 유출·12/25 옵션 만기 변동성 유의`, action: 'BTC RSI 41.3 / 주봉 27.2' });
+    if (valid(btc.price_usd)) {
+      vItems.push({title:'비트코인 (BTC)',dd:dd(btc.price_usd,ref.ath_usd),tag:'고점 대비',cls:'fact',desc:`공포·탐욕 ${valid(ref.fear_greed_index)?ref.fear_greed_index:'미확인'} (${ref.fear_greed_date||'기준일 미확인'}) · 기준 ${btc.as_of_kst||'미확인'}`,action:`BTC RSI ${rsiText('BTC-USD')} · 확정/진행 중 일봉 구분`});
     }
-    vItems.push({ title: '국내 반도체 대형주', dd: 'RSI 44~46', tag: '눌림 관찰', cls: 'fact', desc: '미·중 무역휴전 6개월 연장 + SOX +1.75% 반등 · 국내 외국인 수급 전환 확인', action: '삼성전자 45.5 · SK하이닉스 43.9' });
-    vItems.push({ title: '미국 S&P500 / 나스닥', dd: 'RSI 65~69', tag: '추격 신중', cls: 'overbought', desc: '미 10년물 5.03% 고금리 속 연말 랠리 구간 · 단기 과열 접근 유의', action: '보유 유지 · 눌림 분할' });
+    vItems.push({title:'국내 반도체 대형주',dd:`RSI ${rsiText('005930')} / ${rsiText('000660')}`,tag:'지표 확인',cls:'fact',desc:`SOX ${pct(d.indices?.sox?.change_pct)} · ${d.indices?.sox?.as_of_kst||'기준일 미확인'}`,action:'삼성전자 / SK하이닉스 · RSI만으로 저평가 판단 금지'});
+    vItems.push({title:'미국 S&P500 / 나스닥',dd:`RSI ${rsiText('SPX')} / ${rsiText('NASDAQ')}`,tag:'지표 확인',cls:'fact',desc:`미 10년물 ${valid(d.rates?.us_treasury_10y?.yield_pct)?fmt(d.rates.us_treasury_10y.yield_pct,2)+'%':'미확인'} · 기준 ${d.rates?.us_treasury_10y?.as_of||'미확인'}`,action:`S&P500 ${pct(d.indices?.sp500?.change_pct)} / 나스닥 ${pct(d.indices?.nasdaq_composite?.change_pct)}`});
     vItems.forEach(vi => {
       vrg.appendChild(el('div', { class: 'card', style: 'border-color:rgba(234,179,8,0.28);' }, [
         el('div', { class: 'kpi-label' }, [el('span', {}, [vi.title]), el('span', { class: `tag ${vi.cls}` }, [vi.tag])]),
@@ -682,16 +685,19 @@ function render(d) {
     ]));
   });
 
-  // Action Points
+  // Action Points: do not retain an undated hard-coded market narrative.
   const ap = document.getElementById('action-points');
   ap.innerHTML = '';
-  const points = [
-    '고금리 환경(미 10년물 5%대·1월 추가 인상 경계)에서 성장주·비트코인 변동성 관리가 핵심이에요.',
-    '반도체(SOX +1.75%)·AI 섹터는 미·중 무역휴전 연장 이슈로 반등했으나, 국내는 외국인 수급 변동(장중 순매도 전환)을 함께 확인하세요.',
-    '금은 유가 급락으로 단기 반등했으나 고금리가 상단을 누르고 있어 분할 접근·비중 점검이 합리적입니다.',
-    '비트코인은 ETF 유출과 연말 대규모 옵션 만기(12/25) 앞 변동성이 크니 레버리지·추격매수는 유의하세요.',
+  const pointSources = [
+    ['미국 증시',d.indices?.sp500?.why_it_moved,d.indices?.sp500?.as_of_kst],
+    ['국내 증시',d.indices?.kospi?.why_it_moved,d.indices?.kospi?.as_of_kst],
+    ['국제 금',d.gold?.why_it_moved,d.gold?.international_spot_xauusd?.as_of_kst],
+    ['비트코인',d.bitcoin?.why_it_moved,d.bitcoin?.btc_usd?.as_of_kst]
   ];
-  points.forEach(p => ap.appendChild(el('div', { class: 'action-item' }, [p])));
+  pointSources.forEach(([label,obj,asOf])=>{
+    const detail=Array.isArray(obj?.interpretation)&&obj.interpretation[0]?obj.interpretation[0]:'해석 미확인 — 원자료를 다시 확인하세요.';
+    ap.appendChild(el('div',{class:'action-item'},[`${label} · ${asOf||'기준시각 미확인'} | 가설: ${detail}`]));
+  });
 
   // Unverified
   const ul = document.getElementById('unverified-list');
@@ -703,14 +709,7 @@ function render(d) {
   const dg = document.getElementById('drivers-grid');
   dg.innerHTML = '';
   const driverSections = [
-    { title: '📈 주식 (지수·반도체)', obj: { facts: d.indices?.kospi?.why_it_moved?.facts || d.indices?.sp500?.why_it_moved?.facts || [
-      '미·중 무역휴전 6개월 연장(2027-07-10까지), 대중 반도체 수출통제 법안 보류 가능성.',
-      '엔비디아 +4.36% 등 반도체 강세로 SOX +1.75%, 나스닥 +1.14% 마감.',
-      '국내 장중 기관 1조 원대 순매수 vs 외국인 순매도 전환.'
-    ], interpretation: [
-      '연말 저유동성 속 AI·반도체 중심의 단기 위험선호가 지수를 지지.',
-      '금리 상방 압력(미 10년물 5.03%)이 남아 있어 대형 우량주·분할 리밸런싱이 유리.'
-    ]}},
+    { title: '📈 주식 (지수·반도체)', obj: { facts: [...(d.indices?.kospi?.why_it_moved?.facts || []), ...(d.indices?.sp500?.why_it_moved?.facts || []), ...(d.indices?.sox?.why_it_moved?.facts || [])], interpretation: [...(d.indices?.kospi?.why_it_moved?.interpretation || []), ...(d.indices?.sp500?.why_it_moved?.interpretation || []), ...(d.indices?.sox?.why_it_moved?.interpretation || [])] }},
     { title: '🥇 금 (Gold)', obj: d.gold?.why_it_moved },
     { title: '₿ 비트코인 (BTC)', obj: d.bitcoin?.why_it_moved },
     { title: '💱 환율 (USD/KRW · DXY)', obj: d.fx?.why_it_moved },
@@ -1124,74 +1123,40 @@ render = function(d) {
 async function fetchLive() {
   if (!CURRENT_DATA) return;
   const pill = document.getElementById('live-pill');
+  const strip = document.getElementById('live-quote-strip');
+  if (!strip) return;
+  const show = n => n !== null && n !== undefined && Number.isFinite(Number(n));
+  const at = v => {
+    if(!v) return '제공처 기준시각 미확인';
+    const t=new Date(v);
+    return Number.isNaN(t.getTime())?'제공처 기준시각 미확인':t.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',hour12:false})+' KST';
+  };
   try {
-    const res = await fetch('/api/live', { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const live = await res.json();
-    const d = JSON.parse(JSON.stringify(CURRENT_DATA));
-    let changed = false;
-    if (live.btc) {
-      d.bitcoin = d.bitcoin || {};
-      if (live.btc.usd) {
-        d.bitcoin.btc_usd = Object.assign({}, d.bitcoin.btc_usd, {
-          price_usd: live.btc.usd,
-          change_pct_24h: live.btc.change_pct_24h_krw ?? d.bitcoin.btc_usd?.change_pct_24h,
-          source: 'Live (Coinbase)',
-        });
-        changed = true;
-      }
-      if (live.btc.krw_upbit) {
-        d.bitcoin.btc_krw = Object.assign({}, d.bitcoin.btc_krw, {
-          domestic_exchange_upbit: live.btc.krw_upbit,
-          kimchi_premium_pct: live.btc.kimchi_premium_pct ?? d.bitcoin.btc_krw?.kimchi_premium_pct,
-        });
-        changed = true;
-      }
+    const res=await fetch('/api/live',{cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const q=await res.json(), lines=[];
+    const obtained=at(q.updated_at);
+    if(show(q.btc?.usd)||show(q.btc?.krw_upbit)){
+      const usd=show(q.btc?.usd)?'$'+fmt(q.btc.usd,2):'미확인';
+      const krw=show(q.btc?.krw_upbit)?fmtInt(q.btc.krw_upbit)+'원':'미확인';
+      const chg=show(q.btc?.change_pct_24h_krw)?' · 업비트 24h '+fmt(q.btc.change_pct_24h_krw,2)+'%':'';
+      lines.push('BTC: '+usd+' (Coinbase) / '+krw+' (Upbit)'+chg+' · 조회 '+obtained);
     }
-    if (live.gold?.xau_usd) {
-      d.gold = d.gold || {};
-      const prevClose = d.gold.international_spot_xauusd?.previous_close_usd;
-      const chgUsd = prevClose ? Math.round((live.gold.xau_usd - prevClose) * 100) / 100 : d.gold.international_spot_xauusd?.change_usd;
-      const chgPct = prevClose ? Math.round(((live.gold.xau_usd - prevClose) / prevClose) * 10000) / 100 : d.gold.international_spot_xauusd?.change_pct;
-      d.gold.international_spot_xauusd = Object.assign({}, d.gold.international_spot_xauusd, {
-        price_usd_per_oz: live.gold.xau_usd,
-        change_usd: chgUsd,
-        change_pct: chgPct,
-        source: 'Live (gold-api.com)',
-      });
-      if (live.gold.krw_per_g_est) {
-        d.gold.domestic_krx = Object.assign({}, d.gold.domestic_krx, {
-          price_krw_per_g: live.gold.krw_per_g_est,
-        });
-      }
-      changed = true;
+    if(show(q.gold?.xau_usd)){
+      lines.push('국제 금: $'+fmt(q.gold.xau_usd,2)+'/oz · gold-api.com '+at(q.gold.provider_updated_at)+(show(q.gold.krw_per_g_est)?' · 환율 단순환산 '+fmtInt(q.gold.krw_per_g_est)+'원/g (KRX 실제 시세 아님)':''));
     }
-    if (live.fx?.usd_krw) {
-      d.fx = d.fx || {};
-      d.fx.usd_krw = Object.assign({}, d.fx.usd_krw, {
-        value: live.fx.usd_krw,
-        source: 'Live (open.er-api.com)',
-      });
-      if (live.fx.jpy_krw_100) {
-        d.fx.jpy_krw_100 = Object.assign({}, d.fx.jpy_krw_100, {
-          value: live.fx.jpy_krw_100,
-        });
-      }
-      changed = true;
+    if(show(q.fx?.usd_krw)){
+      lines.push('원/달러: '+fmt(q.fx.usd_krw,2)+'원 · open.er-api.com 제공처 기준 '+at(q.fx.provider_updated_at)+' (지연 가능)');
     }
-    if (changed) {
-      render(d);
-      const t = new Date(live.updated_at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      if (pill) {
-        pill.textContent = `● LIVE ${t}`;
-        pill.className = 'tag oversold';
-      }
-    }
-  } catch (e) {
-    if (pill) {
-      pill.textContent = '정적 기준';
-      pill.className = 'tag';
-    }
+    strip.replaceChildren();
+    strip.appendChild(el('strong',{},['별도 시세 조회 · 분석/분할타이밍은 저장 시각 기준']));
+    if(!lines.length) strip.appendChild(el('div',{},['현재 조회 가능한 시세 없음.']));
+    lines.forEach(line=>strip.appendChild(el('div',{},[line])));
+    if(q.errors?.length) strip.appendChild(el('div',{},['일부 시세 미수신 · '+q.errors.join(', ')]));
+    if(pill){pill.textContent=lines.length?'시세 조회 '+obtained:'정적 기준';pill.className='tag';}
+  } catch(e) {
+    strip.textContent='별도 시세 조회 실패 — 아래 저장 시점 데이터만 표시합니다.';
+    if(pill){pill.textContent='정적 기준';pill.className='tag';}
   }
 }
 

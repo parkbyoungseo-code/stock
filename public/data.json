@@ -4,14 +4,14 @@
     "edition_date": "2026-12-31",
     "timezone": "Asia/Seoul (KST)",
     "collected_at_kst": "2026-12-31T07:16:00+09:00",
-    "updated_at": "2026-12-31T07:30:00+09:00",
+    "updated_at": "2026-12-31T10:26:00+09:00",
     "observed_at_kst": "2026-12-31T07:21:00+09:00",
-    "data_cutoff_note": "2026-12-31(목) 07:16~07:30 KST 수집. 한국거래소(12-30 수 확정 종가, 2026년 폐장일), 미국 증시(12-30 수 확정 종가, 한국시간 12-31 06:00 마감), 미 재무부 국채 수익률(12-30 CMT), KRX 금시장(12-30 종가)은 확정치. 원/달러·달러/엔·달러인덱스·BTC·XAU는 12-31 07:16~07:21 KST 실시간 시세. 12-31(목)은 한국 증시 휴장(다음 정규장 2027-01-04 10:00 KST). BTC 12-30 UTC 일봉은 09:00 KST 마감 전(진행 중). Farside 12-30 BTC 현물 ETF 행은 07:16 KST 현재 공란(미공표). 12-31 08:00 KST 한국 12월 CPI는 수집 시점 현재 미발표.",
+    "data_cutoff_note": "2026-12-31(목) 07:16~07:30 KST 수집. 한국거래소(12-30 수 확정 종가, 2026년 폐장일), 미국 증시(12-30 수 확정 종가, 한국시간 12-31 06:00 마감), 미 재무부 국채 수익률(12-30 CMT), KRX 금시장(12-30 종가)은 확정치. 원/달러·달러/엔·달러인덱스·BTC·XAU는 12-31 07:16~07:21 KST 실시간 시세. 12-31(목)은 한국 증시 휴장(다음 정규장 2027-01-04 10:00 KST). BTC 12-30 UTC 일봉은 09:00 KST 마감 전(진행 중). Farside 12-30 BTC 현물 ETF 행은 07:16 KST 현재 공란(미공표). 추가 발표 확인: 12월 CPI 전년동월 +2.9%, 전월 +0.4%, 근원(식료품·에너지 제외) +3.0% YoY, 연간 +2.7%. 국가데이터처 12/31 발표(2025년 기준 지수). 국내 증시는 휴장이라 반응 미확인. 가격 자료 수집 시각은 기존 07:16~07:21 유지.",
     "purpose": "투자 권유가 아닌 리서치·시황 정리 및 분할 타이밍 4자산(달러·삼성전자·금·아이온큐) 원자료 제공 목적. 확인된 사실(facts)과 기사 기반 시장 해석(interpretation)을 분리해 기록.",
     "disclaimer": "모든 수치는 공개 시세·기사에서 확인된 값이며 투자 판단의 근거로 사용하지 말 것. 확인하지 못한 값은 unverified 배열과 각 항목의 unconfirmed/note에 표시했다.",
     "holiday_schedule": [
       "2026-12-30(수) 2026년 최종 매매거래일(폐장일) — KOSPI 5,177.80(-1.16%)·KOSDAQ 779.11(+2.27%) 마감. 12-31 04:00 KST 미 12월 FOMC 의사록 공개.",
-      "2026-12-31(목) 한국 증시 휴장(결제일 제외). 08:00 KST 한국 12월 CPI · 10:30 KST 중국 12월 제조업·비제조업 PMI · 22:30 KST 미 신규 실업수당 청구 예정. 미국 증시는 정상 거래(23:30 KST 개장, 12-31 14:00 ET 마감).",
+      "2026-12-31(목) 한국 증시 휴장(결제일 제외). 08:00 KST 한국 12월 CPI 발표(+2.9% YoY) · 10:30 KST 중국 12월 제조업·비제조업 PMI · 22:30 KST 미 신규 실업수당 청구 예정. 미국 증시는 정상 거래(23:30 KST 개장, 12-31 14:00 ET 마감).",
       "2027-01-01(금) 한국·미국 등 주요국 휴장. 09:00 KST 한국 12월 수출 · 2027-01-01(미 동부) S.6088 서명 없는 자동 성립(한국시간 1-02 13:59경). 중국 희토류 수출통제 유예는 1-10 만료(연장 공고 미확인), 미중 무역휴전은 7-10까지.",
       "2027-01-04(월) 10:00 KST 새해 첫 정규장(개장식으로 1시간 연기) · 2027-01-04(미 개장 전) IONQ S&P MidCap 400 편입 · 2027-01-14 한국은행 금통위 · 2027-01-26~27 미 FOMC."
     ]
@@ -129,9 +129,9 @@
     "brief_baseline_summary": {
       "completed_scored": 4,
       "in_progress": 1,
-      "score_sum": 3.0,
+      "score_sum": 3,
       "max_score": 4,
-      "weighted_hit_rate_pct": 75.0,
+      "weighted_hit_rate_pct": 75,
       "note": "1번 BTC는 진행 중(부분 반증 0.5로 집계), 5번은 진행 중(제외). 3·4번 적중, 2번 부분."
     },
     "key_levels": {
@@ -164,7 +164,7 @@
       "us_treasury_10y_pct": {
         "current": 5.06,
         "support": [
-          5.0,
+          5,
           4.95
         ],
         "resistance": [
@@ -497,7 +497,7 @@
           "ma200": 896.64,
           "note": "20·50일선 위, 100일선(774.01) 상회, 200일선 아래. Yahoo 일봉 종가 자체 계산."
         },
-        "rsi14": 62.0,
+        "rsi14": 62,
         "rsi14_prev": 58.4,
         "note": "종가 779.11은 10월 21일 이후 가장 높은 종가. 3거래일 연속 상승. 외국인·기관 모두 3거래일 연속 순매수."
       },
@@ -582,7 +582,7 @@
           "note": "20일선 위, 50일선·200일선 아래. 3거래일 연속 하락."
         },
         "rsi14": 51.5,
-        "rsi14_prev": 55.0,
+        "rsi14_prev": 55,
         "record_note": "사상 최고(종가 7,818.93, 10-6) 대비 −6.23%. 3대 지수 모두 3거래일 연속 하락."
       },
       "why_it_moved": {
@@ -660,7 +660,7 @@
         "low_52w": 7082.65,
         "range_position_52w_pct": 31.8,
         "pct_below_52w_high": -35.24,
-        "ytd_change_pct_approx": 34.0,
+        "ytd_change_pct_approx": 34,
         "moving_averages": {
           "ma20": 9494.64,
           "ma50": 9878.75,
@@ -789,7 +789,7 @@
       "rsi14": 56.4,
       "rsi14_prev": 52.8,
       "percentiles": {
-        "d30": 90.0,
+        "d30": 90,
         "d90": 52.2,
         "d180": 39.1,
         "note": "Yahoo 일봉 종가 30/90/180개 중 현재가 미만 비율. 30일 백분위 90%는 11-25 저점($20.28) 이후 +67% 반등을 반영 — 단기 과열권."
@@ -837,7 +837,7 @@
       "apple": {
         "ticker": "AAPL",
         "close_usd": 339.98,
-        "change_pct": -1.0,
+        "change_pct": -1,
         "note": "삼성 메모리 30% 인상 보도."
       },
       "microsoft": {
@@ -933,7 +933,7 @@
       "previous_settle_usd_per_oz": 3564.2,
       "consecutive_down_days": 3,
       "lowest_since_date": "2026-11-20",
-      "yahoo_close_usd_per_oz": 3537.0,
+      "yahoo_close_usd_per_oz": 3537,
       "day_low_usd": 3531.7,
       "day_low_note": "KB국민은행/연합인포맥스 12-30 11:26 ET '오전 장 초반 3,531.70달러'.",
       "as_of_kst": "2026-12-31T06:00:00+09:00 (12-30 COMEX 정산)",
@@ -943,7 +943,7 @@
       "low_52w": 3425.2,
       "range_position_pct": 5.2,
       "pct_below_52w_high": -36.68,
-      "rsi14_gcf": 36.0,
+      "rsi14_gcf": 36,
       "rsi14_prev": 37.7,
       "moving_averages_gcf": {
         "ma20": 3689.94,
@@ -955,7 +955,7 @@
         "m1_pct": -3.51,
         "m3_pct": -15.52,
         "m6_pct": -13.36,
-        "ytd_pct": -18.0,
+        "ytd_pct": -18,
         "note": "ytd는 기사(뉴스핌 '18% 넘게 하락') 인용, 나머지는 Yahoo GC=F 종가 자체 계산."
       },
       "note": "선물·현물 모두 3일 연속 하락. 반증선 $3,500 이탈은 미발생(저가 $3,513.48)."
@@ -974,7 +974,7 @@
       "price_krw_per_don": 576713,
       "52week_high_krw": 269810,
       "52week_high_date": "2026-01-29",
-      "pct_below_high": -43.0,
+      "pct_below_high": -43,
       "as_of_kst": "2026-12-30T15:30:00+09:00 (12-31 휴장)",
       "source": "한국거래소 금시장 (캐시피드/투어코리아·메탈티커·헬프골드 교차)",
       "source_url": "https://www.cashfeed.co.kr/posts/16619035",
@@ -1065,7 +1065,7 @@
           "url": "https://marketlight.ai/ko/crypto/bitcoin/btc-usd"
         },
         {
-          "value": 48988.0,
+          "value": 48988,
           "as_of": "2026-12-31 07:05 KST",
           "source": "워뇨띠뷰(Binance USDT, 24h +1.93%)",
           "url": "https://wonyoview.com/btc-today"
@@ -1088,7 +1088,7 @@
       "global_converted_note": "49,545.54 × 1,335.07 = 66,146,764원 (07:21 KST)",
       "kimchi_premium_pct": 0.88,
       "kimchi_premium_bithumb_pct": 0.91,
-      "upbit_usdt_krw": 1346.0,
+      "upbit_usdt_krw": 1346,
       "usdt_premium_pct": 0.82,
       "as_of_kst": "2026-12-31T07:21:00+09:00",
       "source": "Upbit·Bithumb 공개 API + Yahoo KRW=X",
@@ -1177,7 +1177,7 @@
         "8JAN27": 9400.4,
         "15JAN27": 3833.7,
         "29JAN27": 85975.5,
-        "26FEB27": 29762.0,
+        "26FEB27": 29762,
         "26MAR27": 94377.3,
         "25JUN27": 40158.2,
         "24SEP27": 42802.9
@@ -1288,7 +1288,7 @@
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/KRW%3DX",
       "previous_session": {
         "date": "2026-12-30",
-        "seoul_close": 1333.0,
+        "seoul_close": 1333,
         "change": 2.7,
         "change_pct": 0.2,
         "day_open": 1330.5,
@@ -1303,16 +1303,16 @@
         "source_url": "https://ksureapi.einfomax.co.kr/datafeed/ksure/fxview?id=20261230164314042"
       },
       "trading_standard_rate": {
-        "2026-12-30": 1333.0
+        "2026-12-30": 1333
       },
       "cross_check": [
         {
-          "value": 1333.0,
+          "value": 1333,
           "source": "머니투데이 12-30 15:35",
           "url": "https://www.mt.co.kr/economy/2026/12/30/2026123015352754441"
         },
         {
-          "value": 1333.0,
+          "value": 1333,
           "source": "연합뉴스 12-30 16:13",
           "url": "https://www.yna.co.kr/view/AKR20261230139800002"
         },
@@ -1359,12 +1359,12 @@
         }
       },
       "percentiles": {
-        "d30": 60.0,
+        "d30": 60,
         "d90": 33.3,
         "d180": 22.9,
         "note": "Yahoo 일봉 종가 30/90/180개 중 1,335.07 미만 비율(자체 계산). 30일 백분위가 높은 것은 12-18~24 1,330원대 초중반 흐름 대비 현재가 위쪽이기 때문."
       },
-      "rsi14": 51.0,
+      "rsi14": 51,
       "rsi14_prev": 52.4,
       "moving_averages": {
         "ma20": 1329.44,
@@ -1402,7 +1402,7 @@
       "low_52w": 95.55,
       "range_position_52w_pct": 99.4,
       "pct_below_52w_high": -0.06,
-      "rsi14": 70.0,
+      "rsi14": 70,
       "rsi14_prev": 68.9,
       "note": "2026년 10여 년 만의 최대 연간 상승(뉴스핌). 12-30 서울 15:28 KST 106.76(전일 106.81 대비 하락) → 뉴욕장에서 재상승."
     },
@@ -1427,7 +1427,7 @@
   },
   "rates": {
     "fed_funds_target": {
-      "range_low_pct": 4.0,
+      "range_low_pct": 4,
       "range_high_pct": 4.25,
       "last_decision_date": "2026-12-09",
       "decision": "25bp 인상 (위원 12명 만장일치)",
@@ -1454,12 +1454,13 @@
       "last_decision_date": "2026-11-26",
       "decision": "25bp 인상 (3.00% → 3.25%, 찬성 5·동결 2)",
       "next_meeting": "2027-01-14",
-      "note": "연준 상단(4.25%)과의 격차 1.00%p. 12-31 08:00 KST 12월 소비자물가 발표 예정(11월 2.7%) — 수집 시점 현재 미발표.",
-      "source": "한국은행"
+      "note": "연준 상단 대비 격차 1.00%p. 12월 CPI 전년동월 +2.9%, 전월 +0.4%, 근원(식료품·에너지 제외) +3.0% YoY, 연간 +2.7%. 국가데이터처 12/31 발표(2025년 기준 지수). 국내 증시는 휴장이라 반응 미확인.",
+      "source": "한국은행",
+      "cpi_source_url": "https://www.korea.kr/briefing/pressReleaseList.do?trk=article-ssr-frontend-pulse_little-text-block"
     },
     "us_treasury_10y": {
       "yield_pct": 5.06,
-      "change_bp": -1.0,
+      "change_bp": -1,
       "previous_yield_pct": 5.07,
       "previous_date": "2026-12-29",
       "intraday_high_pct_yahoo_tnx": 5.093,
@@ -1477,7 +1478,7 @@
     },
     "us_treasury_2y": {
       "yield_pct": 4.83,
-      "change_bp": -2.0,
+      "change_bp": -2,
       "previous_yield_pct": 4.85,
       "as_of": "2026-12-30 (미 재무부 CMT)",
       "source": "U.S. Department of the Treasury",
@@ -1485,23 +1486,23 @@
     },
     "extra_curve": {
       "us_30y_pct": 5.5,
-      "us_30y_change_bp": 1.0,
+      "us_30y_change_bp": 1,
       "us_20y_pct": 5.5,
-      "us_20y_change_bp": 1.0,
+      "us_20y_change_bp": 1,
       "us_7y_pct": 4.95,
-      "us_7y_change_bp": -2.0,
+      "us_7y_change_bp": -2,
       "us_5y_pct": 4.87,
-      "us_5y_change_bp": -2.0,
+      "us_5y_change_bp": -2,
       "us_3y_pct": 4.84,
-      "us_3y_change_bp": -2.0,
+      "us_3y_change_bp": -2,
       "us_1y_pct": 4.74,
-      "us_1y_change_bp": -1.0,
+      "us_1y_change_bp": -1,
       "us_6m_pct": 4.62,
-      "us_6m_change_bp": -1.0,
+      "us_6m_change_bp": -1,
       "us_3m_pct": 4.46,
-      "us_3m_change_bp": -1.0,
+      "us_3m_change_bp": -1,
       "us_1m_pct": 4.33,
-      "us_1m_change_bp": -1.0,
+      "us_1m_change_bp": -1,
       "us_1_5m_pct": 4.43,
       "us_2m_pct": 4.44,
       "us_4m_pct": 4.55,
@@ -1767,7 +1768,7 @@
       {
         "symbol": "KOSDAQ",
         "name": "코스닥",
-        "value": 62.0,
+        "value": 62,
         "prev_value": 58.4,
         "prev_as_of": "2026-12-29 종가",
         "signal": "중립~강세",
@@ -1779,7 +1780,7 @@
         "symbol": "SPX",
         "name": "S&P 500",
         "value": 51.5,
-        "prev_value": 55.0,
+        "prev_value": 55,
         "prev_as_of": "2026-12-29 종가",
         "signal": "중립",
         "as_of_kst": "2026-12-31T06:00:00+09:00 (12-30 종가)",
@@ -1842,7 +1843,7 @@
       {
         "symbol": "005930",
         "name": "삼성전자",
-        "value": 43.0,
+        "value": 43,
         "prev_value": 46.3,
         "prev_as_of": "2026-12-29 종가",
         "signal": "중립~약세",
@@ -1854,7 +1855,7 @@
         "symbol": "000660",
         "name": "SK하이닉스",
         "value": 42.3,
-        "prev_value": 45.0,
+        "prev_value": 45,
         "prev_as_of": "2026-12-29 종가",
         "signal": "중립~약세",
         "as_of_kst": "2026-12-30T15:30:00+09:00",
@@ -1864,7 +1865,7 @@
       {
         "symbol": "GC=F",
         "name": "COMEX 금 (2월물)",
-        "value": 36.0,
+        "value": 36,
         "prev_value": 37.7,
         "prev_as_of": "2026-12-29 종가",
         "signal": "약세",
@@ -2011,11 +2012,6 @@
       "item": "BTC YTD 수익률",
       "status": "-43.4% 자체 계산 (Yahoo 2025-12-31 종가 $87,508.83 기준)",
       "reason": "전일 CoinGlass 표기 -44.94%(당시 $48,153)와 기준 가격·시각 차이."
-    },
-    {
-      "item": "한국 12월 CPI (12-31 08:00 KST)",
-      "status": "발표 전 (수집 시점 07:21 KST)",
-      "reason": "11월 2.7%. 발표 후 확인 필요."
     },
     {
       "item": "중국 12월 제조업·비제조업 PMI (12-31 10:30 KST)",
@@ -2552,7 +2548,7 @@
   },
   "daily_brief_2026_12_31": {
     "headline": "12월 FOMC 의사록 매파('거의 모두 추가 인상', 일부 50bp 거론)에 뉴욕 3일 연속 하락·다우 5만선 붕괴(SOX -1.49%)…코스피는 폐장일 -1.16% 5,177.80으로 연간 +22.9%, 코스닥 +2.27% 779.11…금 $3,526(3일째 하락)·BTC $49,545(+3.2%, 숏 청산)·원/달러 1,333.00(12-30)·S.6088 무서명 1-02 KST 자동 성립·중국 구체 보복 미발표",
-    "as_of_kst": "2026-12-31T07:30:00+09:00",
+    "as_of_kst": "2026-12-31T10:26:00+09:00",
     "key_numbers": [
       {
         "item": "코스피 / 코스닥 (12-30 폐장일)",
@@ -2663,9 +2659,15 @@
         "item": "전일 기준선 채점 (12/30)",
         "value": "BTC 부분 반증 · KOSPI 부분 반증 · USD/KRW 적중 · 금 적중 · S.6088/중국 진행 중",
         "note": "완료 4건 중 적중 2·부분 2 → 가중 75.0%. BTC는 09:00 KST 일봉 마감 대기."
+      },
+      {
+        "item": "한국 12월 CPI (08:00 발표)",
+        "value": "전년동월 +2.9% · 연간 +2.7%",
+        "note": "12월 CPI 전년동월 +2.9%, 전월 +0.4%, 근원(식료품·에너지 제외) +3.0% YoY, 연간 +2.7%. 국가데이터처 12/31 발표(2025년 기준 지수). 국내 증시는 휴장이라 반응 미확인.",
+        "source_url": "https://www.korea.kr/briefing/pressReleaseList.do?trk=article-ssr-frontend-pulse_little-text-block"
       }
     ],
-    "unconfirmed_count": 24,
+    "unconfirmed_count": 23,
     "unverified_ref": "unverified"
   }
 }

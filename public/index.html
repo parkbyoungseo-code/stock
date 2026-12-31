@@ -1568,15 +1568,32 @@ setInterval(fetchLive, 60000);
     }
   }
 
+  // Pickle 미니앱은 JSON 동반 파일을 받지 못하므로(js만 허용) chart-data.js → window.LWC_CHART_DATA로 폴백한다.
+  function loadChartDataViaScript() {
+    if (window.LWC_CHART_DATA) return Promise.resolve(window.LWC_CHART_DATA);
+    return new Promise((resolve, reject) => {
+      const sc = document.createElement('script');
+      sc.src = 'chart-data.js';
+      sc.onload = () => window.LWC_CHART_DATA ? resolve(window.LWC_CHART_DATA) : reject(new Error('chart-data.js에 LWC_CHART_DATA 없음'));
+      sc.onerror = () => reject(new Error('chart-data.json 로드 실패 · chart-data.js 없음'));
+      document.head.appendChild(sc);
+    });
+  }
+
   async function init() {
     if (S.inited || S.failed) return;
     S.inited = true;
     try {
       const t0 = performance.now();
-      const cd = await fetch('chart-data.json', { cache: 'no-store' }).then(r => {
-        if (!r.ok) throw new Error('chart-data.json HTTP ' + r.status);
-        return r.json();
-      });
+      let cd = null;
+      try {
+        cd = await fetch('chart-data.json', { cache: 'no-store' }).then(r => {
+          if (!r.ok) throw new Error('chart-data.json HTTP ' + r.status);
+          return r.json();
+        });
+      } catch (errFetch) {
+        cd = window.LWC_CHART_DATA || await loadChartDataViaScript();
+      }
       let ts = null;
       try {
         const r = await fetch('timing-signals.json', { cache: 'no-store' });

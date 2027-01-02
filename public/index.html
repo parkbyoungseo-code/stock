@@ -451,6 +451,18 @@
     #tab-timing .lwc-chip { min-height: 34px; padding: 0 10px; font-size: 12px; }
     #tab-timing .lwc-readout { text-align: left; flex-basis: 100%; }
   }
+  /* ✨ ↻ 새로고침 버튼 눌림·로딩 완료 효과(2027-01-02) — apt 56340a4 · radar cbbf560 새로고침과 동일한 촉각 피드백 */
+  #refresh-btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;white-space:nowrap;box-shadow:0 2px 6px rgba(3,7,16,.35);transition:scale 90ms ease,box-shadow 90ms ease,filter 90ms ease,background-color .15s ease,border-color .15s ease,color .15s ease;}
+  #refresh-btn:not(:disabled):not(.is-done):not(.is-fail):active,
+  #refresh-btn:not(:disabled):not(.is-done):not(.is-fail).is-pressing{scale:.96;filter:brightness(.96);box-shadow:0 1px 3px rgba(3,7,16,.45);}
+  #refresh-btn.is-busy{cursor:progress;border-color:rgba(56,189,248,.55);background:#102539;color:var(--blue);}
+  #refresh-btn.is-done{border-color:rgba(52,211,153,.62);background:#12302c;color:#d4f7f2;scale:none;filter:none;}
+  #refresh-btn.is-fail{border-color:rgba(251,113,133,.58);background:#3a1f28;color:#ffc9c4;scale:none;filter:none;}
+  @media (prefers-reduced-motion: reduce){
+    #refresh-btn{transition:background-color .15s ease,border-color .15s ease,color .15s ease;}
+    #refresh-btn:not(:disabled):not(.is-done):not(.is-fail):active,
+    #refresh-btn:not(:disabled):not(.is-done):not(.is-fail).is-pressing{scale:none;filter:none;opacity:.85;}
+  }
 </style>
 </head>
 <body>
@@ -461,7 +473,7 @@
       <div class="meta-line" id="meta-line">데이터 불러오는 중...</div>
       <div class="reflect-row"><span class="reflect-badge" id="last-reflected">최종 반영 확인 중</span></div>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;"><span id="live-pill" class="tag" style="font-size:11.5px;">정적 기준</span><button id="refresh-btn" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;cursor:pointer;">↻ 새로고침</button></div>
+    <div style="display:flex;align-items:center;gap:8px;"><span id="live-pill" class="tag" style="font-size:11.5px;">정적 기준</span><button id="refresh-btn" type="button">↻ 새로고침</button></div>
   </header>
   <div id="live-quote-strip" class="card" style="margin:0 0 12px;padding:12px;font-size:12.5px;line-height:1.65" aria-live="polite">별도 시세 조회: 대기 중 · 아래 분석은 저장 기준시각의 데이터입니다.</div>
 
@@ -1158,8 +1170,8 @@ function loadTiming() {
   if (window.TIMING_SEED) renderTiming(window.TIMING_SEED);
   return fetch('timing-signals.json', { cache: 'no-store' })
     .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-    .then(j => { if (j && j.assets) renderTiming(j); })
-    .catch(() => {});
+    .then(j => { if (!j || !j.assets) throw new Error('timing-signals.json assets 없음'); renderTiming(j); return true; })
+    .catch(() => false);
 }
 
 // Tabs
@@ -1185,10 +1197,15 @@ async function loadData() {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     render(data);
-    return;
+    return true;
   } catch (err) {
     const seed = getSeed();
-    if (seed) { render(seed); document.getElementById('last-reflected').textContent += ' · 내장본'; return; }
+    if (seed) {
+      render(seed);
+      const lr = document.getElementById('last-reflected');
+      if (lr && !/· 내장본/.test(lr.textContent)) lr.textContent += ' · 내장본';
+      return false;
+    }
     throw err;
   }
 }
@@ -1201,10 +1218,10 @@ render = function(d) {
 };
 
 async function fetchLive() {
-  if (!CURRENT_DATA) return;
+  if (!CURRENT_DATA) return false;
   const pill = document.getElementById('live-pill');
   const strip = document.getElementById('live-quote-strip');
-  if (!strip) return;
+  if (!strip) return false;
   const show = n => n !== null && n !== undefined && Number.isFinite(Number(n));
   const at = v => {
     if(!v) return '제공처 기준시각 미확인';
@@ -1234,17 +1251,84 @@ async function fetchLive() {
     lines.forEach(line=>strip.appendChild(el('div',{},[line])));
     if(q.errors?.length) strip.appendChild(el('div',{},['일부 시세 미수신 · '+q.errors.join(', ')]));
     if(pill){pill.textContent=lines.length?'시세 조회 '+obtained:'정적 기준';pill.className='tag';}
+    return !(q.errors && q.errors.length);
   } catch(e) {
     strip.textContent='별도 시세 조회 실패 — 아래 저장 시점 데이터만 표시합니다.';
     if(pill){pill.textContent='정적 기준';pill.className='tag';}
+    return false;
   }
 }
 
-document.getElementById('refresh-btn').addEventListener('click', async () => {
-  try { await loadData(); } catch (err) { document.getElementById('meta-line').textContent = '새로고침 오류(내장 시드 유지): ' + err.message; }
-  await loadTiming();
-  await fetchLive();
-});
+/* ✨ ↻ 새로고침 버튼 — data.json·timing-signals.json·/api/live 실제 재조회 완료 기준 + 눌림·완료·실패 상태 전환 (apt 56340a4 · radar cbbf560 새로고침과 동일 UX) */
+(function bindRefreshBtnFeedback() {
+  const btn = document.getElementById('refresh-btn');
+  if (!btn) return;
+  const LABEL_HTML = btn.innerHTML;
+  const BUSY_TEXT = '⏳ 새로고침 중…', DONE_TEXT = '✓ 최신 반영됨', FAIL_TEXT = '⚠️ 일부 실패';
+  const MIN_BUSY_MS = 350, DONE_MS = 900, FAIL_MS = 1400, PRESS_MS = 140;
+  let busy = false, pressTimer = 0, downAt = 0;
+
+  function pressClear() { if (pressTimer) { clearTimeout(pressTimer); pressTimer = 0; } btn.classList.remove('is-pressing'); }
+  function pressRelease() { const left = Math.max(0, PRESS_MS - (performance.now() - downAt)); if (pressTimer) clearTimeout(pressTimer); pressTimer = setTimeout(pressClear, left); }
+  btn.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (btn.disabled || btn.getAttribute('aria-disabled') === 'true') return;
+    if (pressTimer) { clearTimeout(pressTimer); pressTimer = 0; }
+    downAt = performance.now(); btn.classList.add('is-pressing');
+  }, { passive: true });
+  btn.addEventListener('pointerup', pressRelease, { passive: true });
+  btn.addEventListener('pointercancel', pressClear, { passive: true });
+  btn.addEventListener('pointerleave', function () { if (btn.classList.contains('is-pressing')) pressRelease(); }, { passive: true });
+  window.addEventListener('blur', pressClear);
+
+  function measureLabelW(txt) {
+    try {
+      const cs = getComputedStyle(btn);
+      const s = document.createElement('span');
+      s.textContent = txt;
+      s.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;white-space:nowrap;top:-9999px;left:-9999px;box-sizing:' + cs.boxSizing + ';font:' + cs.font + ';font-weight:' + cs.fontWeight + ';letter-spacing:' + cs.letterSpacing + ';padding:' + cs.padding + ';border:' + cs.border + ';';
+      document.body.appendChild(s);
+      const w = Math.ceil(s.getBoundingClientRect().width);
+      s.remove();
+      return w;
+    } catch (e) { return 0; }
+  }
+
+  async function run() {
+    if (busy) return;
+    busy = true;
+    try {
+      const baseW = Math.ceil(btn.getBoundingClientRect().width);
+      const lockW = Math.max(baseW, measureLabelW(BUSY_TEXT), measureLabelW(DONE_TEXT), measureLabelW(FAIL_TEXT));
+      btn.classList.remove('is-done', 'is-fail', 'is-pressing');
+      btn.classList.add('is-busy');
+      btn.setAttribute('aria-busy', 'true');
+      if (lockW > 0) btn.style.minWidth = lockW + 'px';
+      btn.textContent = BUSY_TEXT;
+      const started = performance.now();
+      const results = await Promise.allSettled([loadData(), loadTiming(), fetchLive()]);
+      const ok = results.every(function (r) { return r.status === 'fulfilled' && r.value === true; });
+      if (!ok && results[0].status === 'rejected') {
+        const err = results[0].reason;
+        document.getElementById('meta-line').textContent = '새로고침 오류(내장 시드 유지): ' + (err && err.message ? err.message : err);
+      }
+      const left = MIN_BUSY_MS - (performance.now() - started);
+      if (left > 0) await new Promise(function (r) { setTimeout(r, left); });
+      btn.classList.remove('is-busy');
+      btn.removeAttribute('aria-busy');
+      btn.classList.add(ok ? 'is-done' : 'is-fail');
+      btn.textContent = ok ? DONE_TEXT : FAIL_TEXT;
+      await new Promise(function (r) { setTimeout(r, ok ? DONE_MS : FAIL_MS); });
+    } finally {
+      btn.classList.remove('is-busy', 'is-done', 'is-fail', 'is-pressing');
+      btn.removeAttribute('aria-busy');
+      btn.style.minWidth = '';
+      btn.innerHTML = LABEL_HTML;
+      busy = false;
+    }
+  }
+  btn.addEventListener('click', run);
+})();
 
 loadRebal();
 loadTiming();
